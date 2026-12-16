@@ -1,0 +1,48 @@
+[
+  {
+    "slug": "yearwood",
+    "title": "Yearwood",
+    "category": "Databases",
+    "platforms": ["macOS", "Linux"],
+    "summary": "An embedded database that remembers every request. Fix a booking rule and replay the same ticket sale.",
+    "action": "Replay the sale",
+    "demo": "https://yearwood.nheer.io/#demo",
+    "repo": "https://github.com/niklas-heer/yearwood",
+    "story": "https://nheer.com/projects/yearwood/"
+  },
+  {
+    "slug": "zeile",
+    "title": "Zeile",
+    "category": "Developer tools",
+    "platforms": ["macOS", "Linux"],
+    "summary": "A native text editor you can change while it’s running. Edit the file switcher and see which files it finds.",
+    "action": "Try the editor",
+    "demo": "https://zeile.nheer.com/#studio",
+    "repo": "https://github.com/niklas-heer/zeile",
+    "story": "https://nheer.com/projects/zeile/",
+    "video": "https://youtu.be/-THCfU3mV8U"
+  },
+  {
+    "slug": "zdeck",
+    "title": "zdeck",
+    "category": "Developer tools",
+    "platforms": ["macOS", "Linux"],
+    "summary": "Search shell history, run a project task and jump to a failing line without leaving Bash or Zsh.",
+    "action": "Try the terminal",
+    "demo": "https://zdeck.nheer.com/",
+    "repo": "https://github.com/niklas-heer/zdeck",
+    "story": "https://nheer.com/projects/zdeck/"
+  },
+  {
+    "slug": "morrow",
+    "title": "Morrow",
+    "category": "Languages",
+    "platforms": ["macOS", "Linux", "WebAssembly"],
+    "summary": "A scripting language for adding rules to an app. Change the rules of a running game and play it again.",
+    "action": "Change the game",
+    "demo": "https://morrow-lang.org/#game",
+    "repo": "https://github.com/morrow-lang/morrow",
+    "story": "https://nheer.com/projects/morrow/",
+    "video": "https://youtu.be/xMgkaCNFiqE"
+  }
+]
