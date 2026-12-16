@@ -22,6 +22,15 @@
   --selected: light-dark(#e8e8e2, #444749);
   --sheet: light-dark(#fffdf2, #2d2c28);
   --focus: light-dark(#4749cc, #b2b4ff);
+  --accent-bg: light-dark(#e6f6ec, #1b3628);
+  --accent-ink: light-dark(#145c34, #8ce0ad);
+  --stable-bg: light-dark(#e7f0fb, #1e2d40);
+  --stable-ink: light-dark(#1d4b82, #9bc4f5);
+  --archive-bg: light-dark(#efeee8, #2e3032);
+  --archive-ink: light-dark(#585952, #b4b6ae);
+  --gold: light-dark(#d98a18, #f2b84b);
+  --stamp-bg: light-dark(#fff8dc, #2f2a1b);
+  --stamp-ink: light-dark(#7c4700, #ffd479);
   color: var(--ink);
   background: var(--paper);
   font:
@@ -164,6 +173,148 @@ h1 img {
 .filters {
   margin-top: 16px;
   gap: 10px 24px;
+}
+.explorer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+#passport-btn,
+#surprise {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 30px;
+  border: 1px solid var(--control);
+  background: var(--surface);
+  font-size: 13px;
+  font-weight: 600;
+}
+#passport-btn:hover,
+#surprise:hover {
+  border-color: var(--ink);
+}
+#passport-btn[aria-expanded="true"] {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+#passport-btn .meter {
+  width: 68px;
+  height: 7px;
+  border-radius: 99px;
+  background: var(--subtle);
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+#passport-btn[aria-expanded="true"] .meter {
+  background: #ffffff30;
+  border-color: #ffffff40;
+}
+#passport-bar {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--gold);
+  border-radius: 99px;
+  transition: width 260ms ease;
+}
+#passport-count {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+#surprise {
+  background: var(--sheet);
+  border-color: var(--ink);
+  box-shadow: 0 2px var(--ink);
+}
+#surprise:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px var(--ink);
+}
+#passport {
+  margin-top: 14px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  border: 1.5px solid var(--ink);
+  background: var(--sheet);
+  box-shadow: 3px 4px var(--ink);
+}
+.passport-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.passport-head h2 {
+  font-size: 20px;
+  margin: 0;
+}
+.passport-head p {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 450;
+}
+#passport-reset {
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--muted);
+  padding: 4px 0;
+}
+#passport-reset:hover {
+  color: var(--ink);
+}
+.passport-badges,
+.passport-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+.milestone {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 12px;
+  border: 1px dashed var(--control);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13px;
+}
+.milestone[data-earned="true"] {
+  border-style: solid;
+  border-color: var(--ink);
+  background: var(--stamp-bg);
+  color: var(--stamp-ink);
+  font-weight: 650;
+}
+.milestone svg {
+  width: 15px;
+  height: 15px;
+}
+.cat-chip {
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: var(--subtle);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+.cat-chip[data-complete="true"] {
+  background: var(--accent-bg);
+  color: var(--accent-ink);
+  border-color: transparent;
+  font-weight: 650;
 }
 .groups {
   gap: 7px;
@@ -309,6 +460,20 @@ article {
   border: 1px solid var(--line);
   box-shadow: 0 2px 3px #201d0d06;
 }
+article[data-status="archived"] {
+  background: light-dark(#fafaf6, #1d1f20);
+}
+article[data-status="archived"] .art img {
+  filter: saturate(0.82);
+}
+article[data-status="archived"]:hover .art img,
+article[data-status="archived"]:focus-within .art img {
+  filter: none;
+}
+article[data-spotlight="true"] {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--gold), 4px 6px var(--ink);
+}
 .cover {
   position: relative;
   display: grid;
@@ -317,6 +482,50 @@ article {
   overflow: hidden;
   background: #e8e8e3;
   container-type: inline-size;
+}
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle 240px at var(--gx, 50%) var(--gy, 50%),
+    light-dark(rgba(255, 255, 255, 0.34), rgba(255, 255, 255, 0.16)),
+    transparent 70%
+  );
+  transition: opacity 220ms ease;
+}
+article.tilting .cover::after {
+  opacity: 1;
+}
+.stamp {
+  position: absolute;
+  top: 13px;
+  left: 13px;
+  z-index: 2;
+  display: none;
+  align-items: center;
+  gap: 4px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 30px;
+  border: 1.5px solid #20201e;
+  background: #fff3c4;
+  color: #3a2300;
+  box-shadow: 0 2px #20201e;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  pointer-events: none;
+}
+.stamp svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 2.8;
+}
+article[data-tried="true"] .stamp {
+  display: inline-flex;
 }
 .art,
 .facts {
@@ -432,6 +641,13 @@ article {
     top: 9px;
     right: 9px;
   }
+  .stamp {
+    top: 9px;
+    left: 9px;
+    height: 27px;
+    padding: 0 8px;
+    font-size: 11px;
+  }
 }
 article:has(.facts[open]),
 article:focus-within {
@@ -440,23 +656,54 @@ article:focus-within {
 }
 @media (prefers-reduced-motion: no-preference) {
   article {
-    transition: box-shadow 180ms ease, border-color 180ms ease;
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      box-shadow 200ms ease, border-color 180ms ease;
+    will-change: transform;
+  }
+  article.tilting {
+    transition: transform 80ms linear, box-shadow 200ms ease, border-color 180ms ease;
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
+      translateY(-3px);
+    box-shadow: 4px 8px 18px light-dark(#201d0d1a, #00000055);
+  }
+  article.tilting .art img {
+    transform: translate3d(var(--px, 0px), var(--py, 0px), 0) scale(1.045);
+    transition: transform 90ms linear, filter 200ms ease;
+  }
+  article:not(.tilting):has(.facts[open]) {
+    transform: translateY(-2px);
   }
   .art img {
-    transition: transform 320ms ease;
+    transition: transform 340ms cubic-bezier(0.22, 1, 0.36, 1), filter 200ms ease;
   }
   .facts summary svg {
-    transition: transform 180ms ease;
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .facts[open] .sheet {
-    animation: unfold 200ms ease-out;
+    animation: unfold 220ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .cover:has(.facts[open]) img {
     transform: translateY(-18%) scale(1.035);
   }
+  article[data-tried="true"] .stamp {
+    transform: rotate(-4deg);
+    animation: stamp-in 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  article[data-spotlight="true"] {
+    animation: spotlight-pop 460ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
 }
 @keyframes unfold {
   from { transform: translateY(100%); }
+}
+@keyframes stamp-in {
+  from { opacity: 0; transform: scale(1.35) rotate(-14deg); }
+  to { opacity: 1; transform: scale(1) rotate(-4deg); }
+}
+@keyframes spotlight-pop {
+  0% { transform: scale(0.98); }
+  50% { transform: scale(1.02) translateY(-4px); }
+  100% { transform: scale(1); }
 }
 .detail {
   padding: clamp(17px, 4.8cqi, 26px);
@@ -483,11 +730,56 @@ h2 {
   padding: 4px 11px;
   border-radius: 22px;
 }
+.meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin-top: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
 .detail time {
   color: var(--muted);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
   margin-top: 5px;
+}
+.meta time {
+  margin-top: 0;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 650;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+.badge.active {
+  background: var(--accent-bg);
+  color: var(--accent-ink);
+}
+.badge.active::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.badge.stable {
+  background: var(--stable-bg);
+  color: var(--stable-ink);
+}
+.badge.archived {
+  background: var(--archive-bg);
+  color: var(--archive-ink);
+}
+.pulse {
+  font-size: 12px;
+  color: var(--muted);
 }
 .detail p {
   margin: 11px 0 24px;
@@ -646,6 +938,7 @@ footer details {
     border-top: 1px solid var(--line);
   }
   .list .art,
+  .list .stamp,
   .list .cover::before {
     display: none;
   }

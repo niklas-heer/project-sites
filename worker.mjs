@@ -45,47 +45,97 @@ const pushDate = new Intl.DateTimeFormat("en-GB", {
   day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
 });
 
-// Sort only complete cards from the static build. The binding supplies dates,
-// never HTML, URLs, project names or additional cards.
+const statusTier = { active: 0, stable: 1, archived: 2 };
+
+function parseEntry(raw) {
+  const pushed = typeof raw === "string" ? raw : raw?.pushed;
+  const ms = typeof pushed === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?Z$/.test(pushed)
+    ? Date.parse(pushed) : NaN;
+  if (!Number.isFinite(ms) || ms > Date.now()) return null;
+  const stamp = new Date(ms).toISOString();
+  // Date.parse rolls some impossible days over into the next month.
+  if (stamp.slice(0, 19) !== pushed.slice(0, 19)) return null;
+  const status = typeof raw === "object" && raw && raw.status in statusTier ? raw.status : "active";
+  const recentCommits = typeof raw === "object" && raw && Number.isFinite(raw.recentCommits) && raw.recentCommits > 0
+    ? Math.floor(raw.recentCommits) : 0;
+  return { ms, stamp, status, recentCommits, tier: statusTier[status] };
+}
+
+function renderMeta({ ms, stamp, status, recentCommits }) {
+  const parts = [];
+  if (status === "archived") parts.push('<span class="badge archived">Archived</span>');
+  else if (status === "stable") parts.push('<span class="badge stable">Stable</span>');
+  else if (recentCommits >= 5) parts.push('<span class="badge active">Active</span>');
+  parts.push(`<time datetime="${stamp}" title="Latest GitHub push · ${stamp.slice(11, 16)} UTC">Pushed ${pushDate.format(ms)}</time>`);
+  if (status === "active" && recentCommits > 0) {
+    const label = recentCommits === 1 ? "1 commit" : `${recentCommits} commits`;
+    parts.push(`<span class="pulse" title="Public commits in the last 30 days">${label} · 30d</span>`);
+  }
+  return `<div class="meta">${parts.join("")}</div>`;
+}
+
+// Sort only complete cards from the static build. The binding supplies activity
+// metadata, never HTML, URLs, project names or additional cards.
 export function withActivity(html, dates) {
   const block = /<!--project:([a-z][a-z0-9-]*)-->[\s\S]*?<!--\/project-->/g;
   const cards = Array.from(html.matchAll(block), ([card, slug]) => {
-    const value = dates?.[slug];
-    const ms = typeof value === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?Z$/.test(value)
-      ? Date.parse(value) : NaN;
-    if (!Number.isFinite(ms) || ms > Date.now()) return { card, ms: -Infinity };
-    const stamp = new Date(ms).toISOString();
-    // Date.parse rolls some impossible days over into the next month.
-    if (stamp.slice(0, 19) !== value.slice(0, 19))
-      return { card, ms: -Infinity };
-    const time = `<time datetime="${stamp}" title="Latest GitHub push · ${stamp.slice(11, 16)} UTC">Pushed ${pushDate.format(ms)}</time>`;
-    return { card: card.replace("<!--pushed-->", time), ms };
+    const entry = parseEntry(dates?.[slug]);
+    if (!entry) return { card, tier: 3, recentCommits: -1, ms: -Infinity };
+    const updated = card
+      .replace(`<article id="${slug}"`, `<article id="${slug}" data-status="${entry.status}"`)
+      .replace("<!--pushed-->", renderMeta(entry));
+    return { card: updated, tier: entry.tier, recentCommits: entry.recentCommits, ms: entry.ms };
   });
   if (!cards.some(item => Number.isFinite(item.ms))) return html;
-  cards.sort((a, b) => b.ms - a.ms);
+  cards.sort((a, b) =>
+    a.tier - b.tier ||
+    (a.tier === 0 ? b.recentCommits - a.recentCommits : 0) ||
+    b.ms - a.ms,
+  );
   let index = 0;
   return html.replace(block, () => cards[index++].card)
-    .replace("<!--latest-->", '<option value="latest">Latest activity</option>');
+    .replace("<!--latest-->", '<option value="latest">Most active</option>');
 }
 
 // Morrow belongs to a separate GitHub organization outside the personal
 // inventory. Never forward a visitor's headers or accept a caller-provided URL.
-async function morrowPush() {
+async function morrowActivity() {
+  const headers = {
+    "User-Agent": "nheer.io-catalogue",
+    "CF-Connecting-IP": "0.0.0.0",
+    "X-Forwarded-For": "0.0.0.0",
+  };
+  const cf = { cacheEverything: true, cacheTtlByStatus: { "200": 3600, "400-599": 60 } };
   try {
     const response = await fetch("https://api.github.com/repos/morrow-lang/morrow", {
-      headers: {
-        "User-Agent": "nheer.io-catalogue",
-        "CF-Connecting-IP": "0.0.0.0",
-        "X-Forwarded-For": "0.0.0.0",
-      },
+      headers,
       redirect: "manual",
       signal: AbortSignal.timeout(600),
-      cf: { cacheEverything: true, cacheTtlByStatus: { "200": 3600, "400-599": 60 } },
+      cf,
     });
     if (!response.ok) return;
     const repo = await response.json();
-    if (repo.node_id === "R_kgDOWJcv9Q" && repo.full_name === "morrow-lang/morrow" &&
-        repo.private === false) return repo.pushed_at;
+    if (repo.node_id !== "R_kgDOWJcv9Q" || repo.full_name !== "morrow-lang/morrow" ||
+        repo.private !== false) return;
+    let recentCommits = 0;
+    try {
+      const since = new Date(Date.now() - 30 * 86_400_000).toISOString().slice(0, 10) + "T00:00:00Z";
+      const commitsRes = await fetch(
+        `https://api.github.com/repos/morrow-lang/morrow/commits?since=${since}&per_page=100`,
+        { headers, redirect: "manual", signal: AbortSignal.timeout(600), cf },
+      );
+      if (commitsRes.ok) {
+        const list = await commitsRes.json();
+        if (Array.isArray(list)) recentCommits = list.length;
+      }
+    } catch {
+      // Fall back to 0 recent commits if the secondary commits call times out.
+    }
+    return {
+      pushed: repo.pushed_at,
+      status: repo.archived === true ? "archived" : "active",
+      recentCommits,
+    };
   } catch {
     // An unavailable external date affects only this card.
   }
@@ -98,12 +148,16 @@ async function latest(service) {
   if (recent && Date.now() < recent.expires) return recent.dates;
   let timer;
   try {
+    const call = typeof service.snapshot === "function" ? service.snapshot() : service.latest();
     let dates = await Promise.race([
-      service.latest(),
+      call,
       new Promise(resolve => { timer = setTimeout(resolve, 900); }),
     ]);
     if (dates && typeof dates === "object" && !Array.isArray(dates) && Object.keys(dates).length) {
-      if (!dates.morrow) dates = { ...dates, morrow: await morrowPush() };
+      if (!dates.morrow) {
+        const morrow = await morrowActivity();
+        if (morrow) dates = { ...dates, morrow };
+      }
       recent = { dates, expires: Date.now() + 10 * 60_000 };
       return dates;
     }

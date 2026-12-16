@@ -175,10 +175,34 @@ test("push order uses exact UTC instants and keeps ties and undated cards in rev
     assert.equal(withActivity(page, bad), page);
 });
 
+test("archived projects are deprioritized below active and stable ones even with newer pushes", () => {
+  const page = build(projects);
+  const [a, b, c, d] = projects.slice(0, 4).map((p) => p.slug);
+  const html = withActivity(page, {
+    [a]: { pushed: "2025-03-07T23:59:00Z", status: "archived", recentCommits: 99 },
+    [b]: { pushed: "2025-03-07T10:00:00Z", status: "stable", recentCommits: 50 },
+    [c]: { pushed: "2025-03-06T08:00:00Z", status: "active", recentCommits: 12 },
+    [d]: { pushed: "2025-03-07T09:00:00Z", status: "active", recentCommits: 40 },
+  });
+  const ids = [...html.matchAll(/<article id="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(ids.slice(0, 4), [d, c, b, a]);
+  assert.match(html, /data-status="archived"/);
+  assert.match(html, /data-status="stable"/);
+  assert.match(html, /40 commits · 30d/);
+  assert.match(html, />Archived<\/span>/);
+  assert.match(html, />Stable<\/span>/);
+  assert.match(html, />Active<\/span>/);
+});
+
 test("the homepage stays usable without the service and shares no request data with it", async t => {
-  const github = t.mock.method(globalThis, "fetch", async () => Response.json({
-    private: false, node_id: "R_kgDOWJcv9Q", full_name: "morrow-lang/morrow", pushed_at: "2025-03-16T13:40:00Z",
-  }));
+  const github = t.mock.method(globalThis, "fetch", async (url) => {
+    if (String(url).includes("/commits")) {
+      return Response.json([{ sha: "a" }, { sha: "b" }, { sha: "c" }]);
+    }
+    return Response.json({
+      private: false, archived: false, node_id: "R_kgDOWJcv9Q", full_name: "morrow-lang/morrow", pushed_at: "2025-03-16T13:40:00Z",
+    });
+  });
   const page = build(projects);
   const env = {
     ASSETS: { fetch: () => new Response(page, { headers: {
@@ -192,16 +216,19 @@ test("the homepage stays usable without the service and shares no request data w
   env.ACTIVITY.latest = () => new Promise(() => {});
   assert.equal(await (await get()).text(), page);
   const calls = [];
-  env.ACTIVITY.latest = (...args) => { calls.push(args); return dates; };
+  env.ACTIVITY = { snapshot: (...args) => { calls.push(args); return dates; } };
   assert.equal((await get("POST")).status, 405);
   const result = await get();
   assert.equal(result.headers.get("etag"), null);
   assert.equal(result.headers.get("content-security-policy"), "default-src 'self'");
-  const expected = withActivity(page, { ...dates, morrow: "2025-03-16T13:40:00Z" });
+  const expected = withActivity(page, {
+    ...dates,
+    morrow: { pushed: "2025-03-16T13:40:00Z", status: "active", recentCommits: 3 },
+  });
   assert.equal(await result.text(), expected);
   assert.equal(await (await get("HEAD")).text(), "");
   assert.equal(await (await get()).text(), expected);
-  assert.equal(github.mock.callCount(), 1);
+  assert.equal(github.mock.callCount(), 2);
   const [url, options] = github.mock.calls[0].arguments;
   assert.equal(url, "https://api.github.com/repos/morrow-lang/morrow");
   assert.deepEqual(options.headers, {

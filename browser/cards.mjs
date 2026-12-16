@@ -192,11 +192,64 @@ async function touch(browser, javaScriptEnabled) {
   await page.close();
 }
 
+async function passportAndTilt(browser) {
+  const page = await open(browser, 1440, { reducedMotion: "no-preference" }, {
+    [projects[0].slug]: { pushed: "2025-03-06T10:00:00Z", status: "active", recentCommits: 24 },
+    [projects.at(-1).slug]: { pushed: "2025-03-07T10:00:00Z", status: "archived", recentCommits: 50 },
+  });
+  // Active card ranks above archived card despite newer push on archived card.
+  const firstId = await page.locator("article").first().getAttribute("id");
+  assert.equal(firstId, projects[0].slug);
+
+  // Desktop mouse pointermove tilts a card and clears on pointerleave.
+  const card = page.locator("article").first();
+  const box = await card.boundingBox();
+  await page.mouse.move(box.x + box.width * 0.2, box.y + box.height * 0.2);
+  assert.ok(await card.evaluate((el) => el.classList.contains("tilting") && Boolean(el.style.getPropertyValue("--rx"))));
+  await page.mouse.move(0, 0);
+  assert.ok(await card.evaluate((el) => !el.classList.contains("tilting")));
+
+  // Explorer passport stamps cards locally without navigating.
+  await page.evaluate(() => {
+    document.addEventListener("click", (e) => {
+      if (e.target.closest("a")) e.preventDefault();
+    });
+  });
+  assert.equal(await page.textContent("#passport-rank"), "Window Shopper");
+  await card.locator(".action").click();
+  assert.equal(await card.getAttribute("data-tried"), "true");
+  assert.equal(await page.textContent("#passport-rank"), "Curious Visitor");
+  assert.equal(await page.textContent("#passport-count"), `1 / ${projects.length} tried`);
+  await page.click("#passport-btn");
+  assert.ok(await page.isVisible("#passport"));
+  assert.equal(await page.locator('.milestone[data-earned="true"]').count(), 1);
+  await page.reload();
+  assert.equal(await page.textContent("#passport-rank"), "Curious Visitor");
+  assert.equal(await page.locator("#" + projects[0].slug).getAttribute("data-tried"), "true");
+
+  // Surprise me spotlights an untried visible card and opens its Details sheet.
+  await page.click("#surprise");
+  const spotlighted = page.locator('article[data-spotlight="true"]');
+  assert.equal(await spotlighted.count(), 1);
+  assert.notEqual(await spotlighted.getAttribute("id"), projects[0].slug);
+  assert.ok(await spotlighted.locator(".facts").evaluate((d) => d.open));
+
+  // Reset clears stamps cleanly.
+  await page.click("#passport-btn");
+  await page.click("#passport-reset");
+  assert.equal(await page.textContent("#passport-rank"), "Window Shopper");
+  assert.equal(await page.locator('article[data-tried="true"]').count(), 0);
+  await page.keyboard.press("Escape");
+  assert.ok(await page.isHidden("#passport"));
+  await page.close();
+}
+
 for (const engine of [chromium, webkit]) {
   const browser = await engine.launch();
   try {
     await ordering(browser);
     await controls(browser);
+    await passportAndTilt(browser);
     await desktop(browser);
     await touch(browser, true);
     await touch(browser, false);

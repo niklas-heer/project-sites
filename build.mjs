@@ -112,6 +112,7 @@ function card(p, rank) {
   return `<!--project:${p.slug}--><article id="${p.slug}" data-rank="${rank}" data-category="${escape(p.category)}" data-stack="${escape(p.stack.join(" "))}" data-platforms="${escape(p.platforms.join("|"))}">
    <div class="cover">
     <a class="art" ${demo} tabindex="-1" aria-hidden="true"><img src="/catalogue/${p.slug}.svg" alt="" width="640" height="240"></a>
+    <span class="stamp" aria-hidden="true">${icon("check")}Tried</span>
     <details class="facts">
      <summary>Details<span class="sr"> for ${escape(p.title)}</span>${icon("plus")}</summary>
      <div class="sheet">
