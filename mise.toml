@@ -29,3 +29,7 @@ run = ["node links/config.mjs", "npx wrangler@4.173.1 deploy --config .wrangler/
 [tasks."links:verify"]
 depends = ["links:check"]
 run = "node links/check.mjs"
+
+[tasks."github:verify"]
+description = "Check live GitHub repository websites and profile demo links"
+run = "node links/github.mjs"

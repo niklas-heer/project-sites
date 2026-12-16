@@ -1,0 +1,46 @@
+import { execFileSync } from "node:child_process";
+import projects from "../projects.json" with { type: "json" };
+
+// Use the owner from the catalogue. Some projects live in organizations.
+function repositoryField(project, i) {
+  const match = /^https:\/\/github\.com\/([\w-]+)\/([\w.-]+)$/.exec(project.repo);
+  if (!match) throw Error("Expected a GitHub repository for " + project.slug);
+  return `p${i}: repository(owner:"${match[1]}", name:"${match[2]}") { homepageUrl }`;
+}
+
+export function checkLinks(project, homepage, profile) {
+  const errors = [];
+  const root = new URL("/", project.demo).href;
+  if (homepage !== root && homepage !== root.slice(0, -1))
+    errors.push(`${project.repo} Website: expected ${root}, found ${homepage || "(empty)"}`);
+
+  // A featured image or another project's link must not mask a stale row.
+  const row = profile.split("\n").find((line) =>
+    line.startsWith("|") && line.split("|")[1].includes(`](${project.repo})`),
+  );
+  if (!row?.includes(`](${project.demo})`))
+    errors.push(`${project.slug} profile row: expected ${project.demo}`);
+  return errors;
+}
+
+if (import.meta.main) {
+  const query = `query {
+    profile: repository(owner:"niklas-heer", name:"niklas-heer") {
+      object(expression:"HEAD:README.md") { ... on Blob { text } }
+    }
+    ${projects.map(repositoryField).join("\n")}
+  }`;
+  const result = execFileSync("gh", ["api", "graphql", "-f", "query=" + query], {
+    encoding: "utf8",
+  });
+  const { data } = JSON.parse(result);
+  const errors = projects.flatMap((project, i) =>
+    checkLinks(project, data["p" + i].homepageUrl, data.profile.object.text),
+  );
+  if (errors.length) {
+    console.error(errors.join("\n"));
+    process.exitCode = 1;
+  } else {
+    console.log(`Verified ${projects.length} GitHub websites and profile demo links.`);
+  }
+}

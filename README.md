@@ -36,6 +36,13 @@ node browser/cards.mjs
 1. Add the entry to [projects.json](projects.json) and a 640 by 240 SVG in `public/<slug>.svg`. Use a short action such as “Replay the sale”. Give every card a `highlight` of up to 90 characters that adds a useful fact or shortcut to the summary. In `stack`, name one to three technologies used in the project. List platforms for the software itself. The browser demo runs independently.
 2. Add `demo-<slug>` to the private receiver’s allowed events and report labels. Deploy the receiver first. Add the same event to [worker.mjs](worker.mjs).
 3. Run the checks and open every link, including the demo’s fragment. Tab through both layouts at desktop and phone widths. Combine Databases with WebAssembly to test the empty result and reset. Block `/_events/*` and confirm the demos still open.
+4. Once the site works in production, [check the GitHub links](#github-links). Repeat this step whenever the site moves or its demo link changes.
+
+## GitHub links
+
+Set **About → Website** to the live site root, such as [yearwood.nheer.io](https://yearwood.nheer.io/). Keep a project’s own domain when it has one. In the [GitHub profile README](https://github.com/niklas-heer/niklas-heer), link the project name to its repository. Link the action to the catalogue demo, including any fragment. For Yearwood, that opens the [ticket sale replay](https://yearwood.nheer.io/#demo).
+
+After pushing the profile change, run `mise run github:verify` with an authenticated GitHub CLI. It reads the published profile and repository websites for all entries in [projects.json](projects.json). It reports missing or mismatched links and makes no changes.
 
 ## Deploy
 

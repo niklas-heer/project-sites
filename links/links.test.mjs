@@ -2,7 +2,22 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { compile } from "./build.mjs";
+import { checkLinks } from "./github.mjs";
 import worker from "./worker.mjs";
+
+test("GitHub shows the site root and the profile row links to the exact demo", () => {
+  const repo = "https://github.com/example-org/sample";
+  const site = "https://sample.example.org";
+  const demo = site + "/#play";
+  const project = { slug: "sample", repo, demo };
+  const row = `| [Sample](${repo}) | [Play](${demo}) |`;
+  assert.deepEqual(checkLinks(project, site, row), []);
+  assert.deepEqual(checkLinks(project, site + "/", row), []);
+  for (const wrong of [null, demo, site + "/old", "https://old.example.org"])
+    assert.match(checkLinks(project, wrong, row)[0], /Website/);
+  const stale = row.replace("#play", "#old") + "\n" + row.replace(repo, repo + "2");
+  assert.match(checkLinks(project, site, stale)[0], /profile row/);
+});
 
 const expected = new Map([
   ["/sceno", "https://sceno.nheer.io/#demo"],
