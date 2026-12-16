@@ -59,6 +59,13 @@ Use these addresses in a talk, video or README. Each opens the destination direc
 | [nheer.me/morrow](https://nheer.me/morrow) | Change the rules of the game |
 | [nheer.me/morrow/video](https://nheer.me/morrow/video) | Watch the Morrow video |
 | [nheer.me/morrow/gh](https://nheer.me/morrow/gh) | Open the Morrow repository |
+| [nheer.me/focal](https://nheer.me/focal) | Review an edit in Focal |
+| [nheer.me/focal/video](https://nheer.me/focal/video) | Watch the Focal video |
+| [nheer.me/focal/gh](https://nheer.me/focal/gh) | Open the Focal repository |
+| [nheer.me/overhead-overdrive](https://nheer.me/overhead-overdrive) | Race an overhead projector |
+| [nheer.me/overhead-overdrive/gh](https://nheer.me/overhead-overdrive/gh) | Open the Overhead Overdrive repository |
+| [nheer.me/shoalow](https://nheer.me/shoalow) | Play Shoalow |
+| [nheer.me/shoalow/gh](https://nheer.me/shoalow/gh) | Open the Shoalow repository |
 
 Keep a published alias with its original project. Edit [aliases.json](links/aliases.json) to select a project’s demo, video or repository. The build looks up the current destination in [projects.json](projects.json). It generates a Cloudflare `_redirects` file and a matching route table in `links/dist/`. The Worker uses the table so it can reject queries and report daily counts. Only the Worker deploys. The catalogue has its own release command.
 

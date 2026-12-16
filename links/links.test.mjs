@@ -5,6 +5,13 @@ import { compile } from "./build.mjs";
 import worker from "./worker.mjs";
 
 const expected = new Map([
+  ["/focal", "https://focal.nheer.io/#demo"],
+  ["/focal/video", "https://www.youtube.com/watch?v=RAGhqeU2rJ0"],
+  ["/focal/gh", "https://github.com/niklas-heer/focal"],
+  ["/overhead-overdrive", "https://overhead-overdrive.nheer.io/"],
+  ["/overhead-overdrive/gh", "https://github.com/niklas-heer/overhead-overdrive"],
+  ["/shoalow", "https://shoalow.nheer.io/"],
+  ["/shoalow/gh", "https://github.com/niklas-heer/shoalow"],
   ["/morrow", "https://morrow-lang.org/#game"],
   ["/morrow/video", "https://www.youtube.com/watch?v=xMgkaCNFiqE"],
   ["/morrow/gh", "https://github.com/morrow-lang/morrow"],

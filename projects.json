@@ -23,6 +23,18 @@
     "video": "https://youtu.be/-THCfU3mV8U"
   },
   {
+    "slug": "focal",
+    "title": "Focal",
+    "category": "Developer tools",
+    "platforms": ["macOS", "Linux"],
+    "summary": "See what a coding agent changed in a Markdown file, word by word. Leave a note and copy your feedback.",
+    "action": "Review an edit",
+    "demo": "https://focal.nheer.io/#demo",
+    "repo": "https://github.com/niklas-heer/focal",
+    "story": "https://nheer.com/projects/focal/",
+    "video": "https://youtu.be/RAGhqeU2rJ0"
+  },
+  {
     "slug": "zdeck",
     "title": "zdeck",
     "category": "Developer tools",
@@ -45,5 +57,27 @@
     "repo": "https://github.com/morrow-lang/morrow",
     "story": "https://nheer.com/projects/morrow/",
     "video": "https://youtu.be/xMgkaCNFiqE"
+  },
+  {
+    "slug": "overhead-overdrive",
+    "title": "Overhead Overdrive",
+    "category": "Games",
+    "platforms": ["Browser"],
+    "summary": "Race a classroom projector through my old school. Drift around corners and boost the lamp without overheating it.",
+    "action": "Start a race",
+    "demo": "https://overhead-overdrive.nheer.io/",
+    "repo": "https://github.com/niklas-heer/overhead-overdrive",
+    "story": "https://nheer.com/projects/overhead-overdrive/"
+  },
+  {
+    "slug": "shoalow",
+    "title": "Shoalow",
+    "category": "Games",
+    "platforms": ["Browser"],
+    "summary": "Keep your score low in a deep-sea card game for 2 to 10 players. Play with friends or practice against bots.",
+    "action": "Play Shoalow",
+    "demo": "https://shoalow.nheer.io/",
+    "repo": "https://github.com/niklas-heer/shoalow",
+    "story": "https://nheer.com/projects/shoalow/"
   }
 ]

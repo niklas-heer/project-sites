@@ -447,6 +447,9 @@ details {
   .detail {
     padding: 18px 18px 13px;
   }
+  .groups button:first-child {
+    grid-column: 1 / -1;
+  }
   .groups {
     display: grid;
     grid-template-columns: 1fr 1fr;

@@ -8,5 +8,12 @@
   { "path": "/zdeck/gh", "target": "repo" },
   { "path": "/morrow", "target": "demo" },
   { "path": "/morrow/video", "target": "video" },
-  { "path": "/morrow/gh", "target": "repo" }
+  { "path": "/morrow/gh", "target": "repo" },
+  { "path": "/focal", "target": "demo" },
+  { "path": "/focal/video", "target": "video" },
+  { "path": "/focal/gh", "target": "repo" },
+  { "path": "/overhead-overdrive", "target": "demo" },
+  { "path": "/overhead-overdrive/gh", "target": "repo" },
+  { "path": "/shoalow", "target": "demo" },
+  { "path": "/shoalow/gh", "target": "repo" }
 ]
