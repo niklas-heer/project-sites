@@ -19,7 +19,30 @@ test("GitHub shows the site root and the profile row links to the exact demo", (
   assert.match(checkLinks(project, site, stale)[0], /profile row/);
 });
 
+test("a port shares the site root and profile row with the original project", () => {
+  const repo = "https://github.com/example/sample";
+  const port = { repo: repo + "-linux", slug: "linux" };
+  const site = "https://sample.example.org/";
+  const project = { slug: "sample", repo, port, demo: site + "#try" };
+  const row = `| [Sample](${repo}) | [Try](${project.demo}) · [Linux](${port.repo}) |`;
+  assert.deepEqual(checkLinks(project, site, row, site), []);
+  assert.match(checkLinks(project, site, row, null)[0], /Website/);
+  assert.match(checkLinks(project, site, row.replace(port.repo, repo), site)[0], /profile row/);
+  const alias = { path: "/sample/linux", target: "port" };
+  assert.equal(compile([alias], [project]).get(alias.path).href, port.repo);
+  assert.throws(() => compile([{ ...alias, path: "/sample/mac" }], [project]));
+  assert.throws(() => compile([{ ...alias, target: "repo" }], [project]));
+  assert.throws(() => compile([{ ...alias, path: "/sample" }], [project]));
+});
+
 const expected = new Map([
+  ["/spokn", "https://spokn.nheer.io/#demo"],
+  ["/spokn/gh", "https://github.com/niklas-heer/spokn-tts"],
+  ["/keywink", "https://keywink.nheer.io/#demo"],
+  ["/keywink/gh", "https://github.com/niklas-heer/Keywink"],
+  ["/keywink/omarchy", "https://github.com/niklas-heer/omarchy-keywink"],
+  ["/latchrun", "https://latchrun.nheer.io/#demo"],
+  ["/latchrun/gh", "https://github.com/niklas-heer/latchrun"],
   ["/sideporch", "https://sideporch.app/#try"],
   ["/sideporch/gh", "https://github.com/niklas-heer/sideporch"],
   ["/quirl", "https://www.quirl.dev/#try"],

@@ -69,6 +69,51 @@
     "video": "https://youtu.be/xMgkaCNFiqE"
   },
   {
+    "slug": "spokn",
+    "stack": ["Swift", "AppKit", "AVFoundation"],
+    "highlight": "On your Mac, select text in any app and press ⌘⇧S to hear it read aloud.",
+    "title": "Spokn",
+    "category": "Apps",
+    "platforms": ["macOS"],
+    "summary": "Listen to a short passage as Spokn highlights each word. Change the pace or click a word to start there.",
+    "action": "Listen along",
+    "demo": "https://spokn.nheer.io/#demo",
+    "repo": "https://github.com/niklas-heer/spokn-tts",
+    "story": "https://nheer.com/projects/spokn/"
+  },
+  {
+    "slug": "keywink",
+    "stack": ["SwiftUI", "QML", "Hyprland"],
+    "highlight": "Both launchers can read the same JSON file. Backspace takes you up one group.",
+    "title": "Keywink",
+    "category": "Apps",
+    "platforms": ["macOS", "Linux"],
+    "summary": "Press O then T to open a terminal. Switch between macOS and Omarchy to see how each desktop handles the same shortcuts.",
+    "action": "Try the keys",
+    "demo": "https://keywink.nheer.io/#demo",
+    "repo": "https://github.com/niklas-heer/Keywink",
+    "story": "https://nheer.com/projects/keywink/",
+    "port": {
+      "primary": "macOS",
+      "label": "Omarchy",
+      "slug": "omarchy",
+      "repo": "https://github.com/niklas-heer/omarchy-keywink"
+    }
+  },
+  {
+    "slug": "latchrun",
+    "stack": ["Rust", "SQLite", "1Password CLI"],
+    "highlight": "After a disconnect, use the operation ID to check the result without running it twice.",
+    "title": "Latchrun",
+    "category": "Developer tools",
+    "platforms": ["macOS", "Linux"],
+    "summary": "Run a command with a fictional secret. Change one argument and check the dashboard to see why Latchrun refused it.",
+    "action": "Try a session",
+    "demo": "https://latchrun.nheer.io/#demo",
+    "repo": "https://github.com/niklas-heer/latchrun",
+    "story": "https://nheer.com/projects/latchrun/"
+  },
+  {
     "slug": "sideporch",
     "stack": ["Rust", "SQLite", "Lua"],
     "highlight": "You can move a Sideporch server by copying a single data directory.",

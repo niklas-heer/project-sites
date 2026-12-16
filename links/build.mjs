@@ -6,16 +6,18 @@ import aliases from "./aliases.json" with { type: "json" };
 export function compile(entries, catalogue = projects) {
   const routes = new Map();
   for (const { path, target } of entries) {
-    if (!/^\/[a-z0-9]+(?:-[a-z0-9]+)*(?:\/(gh|video))?$/.test(path))
+    if (!/^\/[a-z0-9]+(?:-[a-z0-9]+)*(?:\/[a-z][a-z0-9-]*)?$/.test(path))
       throw Error("Invalid alias " + path);
     if (routes.has(path)) throw Error("Duplicate alias " + path);
     const [, slug, suffix] = path.split("/");
     const project = catalogue.find((p) => p.slug === slug);
-    const expected =
-      suffix === "gh" ? "repo" : suffix === "video" ? "video" : "demo";
-    if (target !== expected || !project?.[target])
-      throw Error("Unknown destination for " + path);
-    let href = project[target];
+    let href;
+    if (!suffix && target === "demo") href = project?.demo;
+    else if (suffix === "gh" && target === "repo") href = project?.repo;
+    else if (suffix === "video" && target === "video") href = project?.video;
+    else if (suffix && suffix === project?.port?.slug && target === "port")
+      href = project.port.repo;
+    if (!href) throw Error("Unknown destination for " + path);
     if (typeof href !== "string" || /[\s\\*]/.test(href))
       throw Error("Invalid destination for " + path);
     const url = new URL(href);

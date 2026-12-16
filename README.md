@@ -38,6 +38,8 @@ node browser/cards.mjs
 3. Run the checks and open every link, including the demo’s fragment. Tab through both layouts at desktop and phone widths. Combine Databases with WebAssembly to test the empty result and reset. Block `/_events/*` and confirm the demos still open.
 4. Once the site works in production, [check the GitHub links](#github-links). Repeat this step whenever the site moves or its demo link changes.
 
+For a shared site like Keywink, add a `port` object with the primary platform name (`primary`), the port’s `label`, `slug` and GitHub `repo`. Both source links appear on one card. Link both repositories from the same GitHub profile row and set both Website fields to the shared root. A `port` alias such as `/keywink/omarchy` opens the second repository.
+
 ## GitHub links
 
 Set **About → Website** to the live site root, such as [yearwood.nheer.io](https://yearwood.nheer.io/). Keep a project’s own domain when it has one. In the [GitHub profile README](https://github.com/niklas-heer/niklas-heer), link the project name to its repository. Link the action to the catalogue demo, including any fragment. For Yearwood, that opens the [ticket sale replay](https://yearwood.nheer.io/#demo).
@@ -78,6 +80,13 @@ Use these addresses in a talk, video or README. Each opens the destination direc
 | [nheer.me/morrow](https://nheer.me/morrow) | Change the rules of the game |
 | [nheer.me/morrow/video](https://nheer.me/morrow/video) | Watch the Morrow video |
 | [nheer.me/morrow/gh](https://nheer.me/morrow/gh) | Open the Morrow repository |
+| [nheer.me/spokn](https://nheer.me/spokn) | Listen to a passage in Spokn |
+| [nheer.me/spokn/gh](https://nheer.me/spokn/gh) | Open the Spokn repository |
+| [nheer.me/keywink](https://nheer.me/keywink) | Try Keywink on both desktops |
+| [nheer.me/keywink/gh](https://nheer.me/keywink/gh) | Open the Keywink for macOS repository |
+| [nheer.me/keywink/omarchy](https://nheer.me/keywink/omarchy) | Open the Keywink for Omarchy repository |
+| [nheer.me/latchrun](https://nheer.me/latchrun) | Try a Latchrun session |
+| [nheer.me/latchrun/gh](https://nheer.me/latchrun/gh) | Open the Latchrun repository |
 | [nheer.me/sideporch](https://nheer.me/sideporch) | Try a Sideporch thread and poll |
 | [nheer.me/sideporch/gh](https://nheer.me/sideporch/gh) | Open the Sideporch repository |
 | [nheer.me/quirl](https://nheer.me/quirl) | Run a Quirl pipeline |

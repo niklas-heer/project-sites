@@ -9,7 +9,7 @@ const projects = JSON.parse(readFileSync("projects.json", "utf8"));
 test("the built page links directly to the reviewed projects without scripts", () => {
   const html = build(projects);
   for (const p of projects) {
-    for (const url of [p.demo, p.repo, p.story, p.video].filter(Boolean))
+    for (const url of [p.demo, p.repo, p.port?.repo, p.story, p.video].filter(Boolean))
       assert.ok(html.includes('href="' + url.replaceAll("&", "&amp;") + '"'));
     assert.ok(html.includes('id="' + p.slug + '"'));
   }
@@ -25,6 +25,16 @@ test("the built page links directly to the reviewed projects without scripts", (
   assert.ok(
     build([{ ...projects[0], summary: "<script>" }]).includes("&lt;script&gt;"),
   );
+});
+
+test("the two source links on a shared card have distinct labels", () => {
+  const sample = projects[0];
+  const port = { primary: "Mac", label: "Linux", slug: "linux", repo: "https://github.com/example/linux" };
+  const html = build([{ ...sample, port }]);
+  assert.ok(html.includes(`aria-label="${sample.title} Mac"`));
+  assert.ok(html.includes(`aria-label="${sample.title} Linux"`));
+  for (const bad of [{ repo: sample.repo }, { repo: "javascript:alert(1)" }, { slug: "gh" }, { slug: undefined }])
+    assert.throws(() => build([{ ...sample, port: { ...port, ...bad } }]), /Invalid port/);
 });
 
 test("all cards have a native disclosure with escaped facts and platforms", () => {

@@ -55,6 +55,20 @@ export function validate(projects) {
       !p.stack.every((s) => typeof s === "string" && s.trim())
     )
       throw Error("Invalid stack for " + p.slug);
+    if ("port" in p) {
+      const port = p.port;
+      if (
+        !port ||
+        ![port.primary, port.label].every((v) => typeof v === "string" && v.trim()) ||
+        typeof port.slug !== "string" ||
+        !/^[a-z][a-z0-9-]*$/.test(port.slug) ||
+        ["gh", "video"].includes(port.slug) ||
+        typeof port.repo !== "string" ||
+        !/^https:\/\/github\.com\/[\w-]+\/[\w.-]+$/.test(port.repo) ||
+        port.repo === p.repo
+      )
+        throw Error("Invalid port for " + p.slug);
+    }
     if (p.highlight.length > 90)
       throw Error("Highlight exceeds 90 characters for " + p.slug);
     for (const key of [
@@ -102,7 +116,7 @@ function card(p) {
     <p>${escape(p.summary)}</p>
     <span class="support">${escape(p.platforms.join(" · "))}</span>
     <div class="links"><a class="action" ${demo}>${escape(p.action)} ${icon("out")}</a>
-    ${link(p.repo, "github", "Source", "git")}${link(p.story, "story", "Story", "book")}${p.video ? link(p.video, "video", "Video", "play") : ""}</div>
+    ${link(p.repo, "github", p.port?.primary ?? "Source", "git")}${p.port ? link(p.port.repo, "github", p.port.label, "git") : ""}${link(p.story, "story", "Story", "book")}${p.video ? link(p.video, "video", "Video", "play") : ""}</div>
    </div>
  </article>`;
 }

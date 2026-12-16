@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240">
+  <defs>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="1.8" fill="#e69f76"/>
+    </pattern>
+    <g id="ear">
+      <path d="M170 100a42 42 0 0 0 0 84" fill="#fb705b"/>
+      <rect x="162" y="88" width="32" height="106" rx="14" fill="#fa6659"/>
+      <rect x="181" y="84" width="25" height="114" rx="11" fill="#305b70"/>
+      <path d="M174 104v18" stroke="#ffe8b7"/>
+      <path d="M108 119v38m-18-55v71m-18-47v22m-18-35v47m-18-29v13" stroke-width="8" fill="none"/>
+      <path d="M128 64l-16-13m34-4-7-19m-24 55-16-4" fill="none"/>
+    </g>
+  </defs>
+  <rect width="640" height="240" fill="#ffc599"/>
+  <rect width="640" height="240" fill="url(#dots)"/>
+  <g transform="translate(58 27) scale(.82)" stroke="#253749" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M171 126C171-21 469-21 469 126h-21c0-121-256-121-256 0Z" fill="#305b70"/>
+    <path d="M224 53Q320-2 416 53" fill="none" stroke="#fa6659" stroke-width="11"/>
+    <use href="#ear"/>
+    <use href="#ear" transform="translate(640 0) scale(-1 1)"/>
+    <path d="M216 86q48-7 104 22 56-29 104-22v119q-54-9-104 16-50-25-104-16Z" fill="#253749"/>
+    <path d="M220 73q53-5 100 22 47-27 100-22v119q-46-5-100 19-54-24-100-19Z" fill="#fff9db"/>
+    <path d="M320 95v113" fill="none"/>
+    <path d="M240 101q30 0 60 14m-60 8q30 0 60 14m-60 8q30 0 60 14m-60 8q17 0 32 6" fill="none"/>
+    <path d="M341 124q24-11 60-13" fill="none" stroke="#ffd14d" stroke-width="22"/>
+    <path d="M341 102q28-12 60-13m-60 35 17-6m16-4 27-3m-60 35q28-12 60-13m-60 35 33-10" fill="none"/>
+    <path d="M370 104v27" stroke="#e64748" stroke-width="6"/>
+    <path d="m518 168 7 19 18 7-18 7-7 18-7-18-18-7 18-7Zm-400 2 6 14 14 6-14 5-6 15-6-15-14-5 14-6Z" fill="#fff6c1" stroke-width="4"/>
+  </g>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240">
+  <defs>
+    <pattern id="keys" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+      <rect x="4" y="4" width="40" height="40" rx="10" fill="none" stroke="#8bbec7" stroke-width="2"/>
+    </pattern>
+    <g id="cap">
+      <rect x="-55" y="-49" width="110" height="112" rx="21" fill="#233849"/>
+      <rect x="-55" y="-55" width="110" height="110" rx="21" fill="currentColor"/>
+      <path d="m-48 47 14-23m82 23L34 24" fill="none" stroke-width="4"/>
+      <rect x="-43" y="-52" width="86" height="84" rx="17" fill="#fff6e2"/>
+    </g>
+  </defs>
+  <rect width="640" height="240" fill="#abe0df"/>
+  <rect width="640" height="240" fill="url(#keys)"/>
+  <g transform="translate(77 35) scale(.74)" stroke="#233849" stroke-linejoin="round" stroke-linecap="round" stroke-width="5" fill="none">
+    <g transform="translate(163 119) rotate(-13)">
+      <use href="#cap" color="#fb916e"/>
+      <ellipse cy="-11" rx="17" ry="21" stroke-width="10"/>
+    </g>
+    <g transform="translate(295 132) rotate(7)">
+      <use href="#cap" color="#ffcc57"/>
+      <path d="M-19-32h38M0-32v42" stroke-width="10"/>
+    </g>
+    <path d="M225 55q30-29 69-7m-12-19 13 20-23 4m100 76h28m-11-12 12 12-12 12" stroke-width="7"/>
+    <g transform="translate(-8 25) rotate(-6 485 116)">
+      <rect x="421" y="57" width="143" height="131" rx="19" fill="#233849"/>
+      <rect x="415" y="49" width="143" height="131" rx="19" fill="#b5a3f6"/>
+      <rect x="415" y="49" width="143" height="119" rx="19" fill="#fff6e2"/>
+      <path d="M416 80h141m-124-15h1m13 0h1m13 0h1"/>
+      <path d="M458 106v13m36-11 18 6-18 6m-35 15q24 24 48-1" stroke-width="8"/>
+    </g>
+    <path d="M81 86 65 72m32-5-8-19M73 109l-23-1m525 25 16-7m-20 27 19 5"/>
+    <path d="m371 18 8 19 19 7-19 7-8 19-7-19-19-7 19-7Zm-3 155 6 14 14 5-14 6-6 14-5-14-14-6 14-5Z" fill="#ffcc57" stroke-width="4"/>
+  </g>
+</svg>
