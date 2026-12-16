@@ -5,6 +5,9 @@ import { compile } from "./build.mjs";
 import worker from "./worker.mjs";
 
 const expected = new Map([
+  ["/morrow", "https://morrow-lang.org/#game"],
+  ["/morrow/video", "https://www.youtube.com/watch?v=xMgkaCNFiqE"],
+  ["/morrow/gh", "https://github.com/morrow-lang/morrow"],
   ["/yearwood", "https://yearwood.nheer.io/#demo"],
   ["/zeile", "https://zeile.nheer.io/#studio"],
   ["/zeile/video", "https://www.youtube.com/watch?v=-THCfU3mV8U"],

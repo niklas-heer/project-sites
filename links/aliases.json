@@ -5,5 +5,8 @@
   { "path": "/zeile/gh", "target": "repo" },
   { "path": "/zdeck", "target": "demo" },
   { "path": "/zdeck/video", "target": "video" },
-  { "path": "/zdeck/gh", "target": "repo" }
+  { "path": "/zdeck/gh", "target": "repo" },
+  { "path": "/morrow", "target": "demo" },
+  { "path": "/morrow/video", "target": "video" },
+  { "path": "/morrow/gh", "target": "repo" }
 ]

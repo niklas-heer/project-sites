@@ -31,6 +31,8 @@ for (const [path, { href }] of Object.entries(routes)) {
 }
 for (const path of [
   "/unknown",
+  "/morrow/other",
+  "/morrow?code=test",
   "/zdeck/other",
   "/zdeck?ref=test",
   "/zeile/other",
@@ -39,5 +41,5 @@ for (const path of [
 ])
   await check(path, 404);
 if (origin.hostname === "nheer.me")
-  for (const path of ["/", "/yearwood", "/zeile/gh", "/zdeck/video", "/?ref=test"])
+  for (const path of ["/", "/yearwood", "/zeile/gh", "/zdeck/video", "/morrow/gh", "/?ref=test"])
     await check(path, 301, "https://nheer.me" + path, "https://www.nheer.me");
