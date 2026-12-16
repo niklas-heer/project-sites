@@ -20,6 +20,13 @@ test("GitHub shows the site root and the profile row links to the exact demo", (
 });
 
 const expected = new Map([
+  ["/sideporch", "https://sideporch.app/#try"],
+  ["/sideporch/gh", "https://github.com/niklas-heer/sideporch"],
+  ["/quirl", "https://www.quirl.dev/#try"],
+  ["/quirl/video", "https://www.quirl.dev/#video"],
+  ["/quirl/gh", "https://github.com/niklas-heer/quirl"],
+  ["/slateyard", "https://slateyard.nheer.io/#demo"],
+  ["/slateyard/gh", "https://github.com/niklas-heer/slateyard"],
   ["/hafenkrone", "https://hafenkrone.heer.family/"],
   ["/hafenkrone/gh", "https://github.com/niklas-heer/hafenkrone"],
   ["/kipferl", "https://www.kipferl.dev/#try"],

@@ -69,6 +69,46 @@
     "video": "https://youtu.be/xMgkaCNFiqE"
   },
   {
+    "slug": "sideporch",
+    "stack": ["Rust", "SQLite", "Lua"],
+    "highlight": "You can move a Sideporch server by copying a single data directory.",
+    "title": "Sideporch",
+    "category": "Apps",
+    "platforms": ["Browser"],
+    "summary": "Try a self-hosted team chat. Reply in a thread and rank your dinner picks to see how the votes transfer.",
+    "action": "Try the chat",
+    "demo": "https://sideporch.app/#try",
+    "repo": "https://github.com/niklas-heer/sideporch",
+    "story": "https://nheer.com/projects/sideporch/"
+  },
+  {
+    "slug": "quirl",
+    "stack": ["Rust", "Lua", "Reedline"],
+    "highlight": "Type mode data to work with rows and columns in the same shell session.",
+    "title": "Quirl",
+    "category": "Developer tools",
+    "platforms": ["macOS", "Linux"],
+    "summary": "Which service responds slowest? Filter JSON, sort response times and calculate an average in a sample shell session.",
+    "action": "Run a pipeline",
+    "demo": "https://www.quirl.dev/#try",
+    "repo": "https://github.com/niklas-heer/quirl",
+    "story": "https://nheer.com/projects/quirl/",
+    "video": "https://www.quirl.dev/#video"
+  },
+  {
+    "slug": "slateyard",
+    "stack": ["Rust", "Dioxus", "SQLite"],
+    "highlight": "Each agent works in a separate Git worktree so parallel edits stay apart.",
+    "title": "Slateyard",
+    "category": "Developer tools",
+    "platforms": ["macOS", "Linux"],
+    "summary": "Assign two simulated agents to update a train departures board. Answer a question and compare their changes.",
+    "action": "Assign a task",
+    "demo": "https://slateyard.nheer.io/#demo",
+    "repo": "https://github.com/niklas-heer/slateyard",
+    "story": "https://nheer.com/projects/slateyard/"
+  },
+  {
     "slug": "hafenkrone",
     "stack": ["TypeScript", "Three.js", "WebGL"],
     "highlight": "Play offline on an iPad or desktop, in German or English.",

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240">
+  <defs>
+    <pattern id="tiles" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 0h32v32" fill="none" stroke="#77b8a4" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="240" fill="#a1dfc4"/>
+  <rect width="640" height="240" fill="url(#tiles)"/>
+  <g stroke="#24363a" stroke-linejoin="round" stroke-linecap="round" stroke-width="5">
+    <g transform="rotate(-6 232 124)">
+      <path d="M138 51h176q28 0 28 28v73q0 28-28 28H206l-50 30 9-30h-27q-28 0-28-28V79q0-28 28-28Z" fill="#24363a"/>
+      <path d="M133 43h176q28 0 28 28v73q0 28-28 28H201l-50 30 9-30h-27q-28 0-28-28V71q0-28 28-28Z" fill="#fff9df"/>
+      <path d="M186 92q-10-12 3-20m22 13q-12-10 1-24" fill="none" stroke="#90b6a4"/>
+      <path d="m229 112 57-81m-44 83 63-65" stroke-width="7"/>
+      <path d="M159 107q15-24 34-10 17-21 34-1 22-9 40 11" fill="#ffd158"/>
+      <path d="M156 105h124q-10 45-51 49h-22q-41-4-51-49Z" fill="#f37156"/>
+      <path d="M164 121h107m-84 1 11 15m30-16-3 15" fill="none" stroke="#fff9df" stroke-width="6"/>
+      <path d="M156 105h124q-10 45-51 49h-22q-41-4-51-49Z" fill="none"/>
+    </g>
+    <g transform="rotate(6 418 132)">
+      <path d="M327 78h179q23 0 23 23v70q0 24-23 24h-16l8 24-43-24H327q-24 0-24-24v-70q0-23 24-23Z" fill="#24363a"/>
+      <path d="M322 70h179q23 0 23 23v70q0 24-23 24h-16l8 24-43-24H322q-24 0-24-24V93q0-23 24-23Z" fill="#fff9df"/>
+      <rect x="354" y="91" width="132" height="17" rx="8" fill="#f6b845"/>
+      <rect x="354" y="121" width="88" height="17" rx="8" fill="#55bfa2"/>
+      <rect x="354" y="151" width="50" height="17" rx="8" fill="#ef8765"/>
+      <path d="m319 99 7 7 13-16m-17 39h9m-9 30h9" fill="none"/>
+    </g>
+    <path d="M69 62 54 48m35-6-4-19M66 89l-20-4m509 47 16-10m-13 34 21 3" fill="none"/>
+    <path d="m417 13 8 18 18 7-18 7-8 17-7-17-18-7 18-7Z" fill="#ffcd52"/>
+  </g>
+</svg>

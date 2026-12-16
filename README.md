@@ -78,6 +78,13 @@ Use these addresses in a talk, video or README. Each opens the destination direc
 | [nheer.me/morrow](https://nheer.me/morrow) | Change the rules of the game |
 | [nheer.me/morrow/video](https://nheer.me/morrow/video) | Watch the Morrow video |
 | [nheer.me/morrow/gh](https://nheer.me/morrow/gh) | Open the Morrow repository |
+| [nheer.me/sideporch](https://nheer.me/sideporch) | Try a Sideporch thread and poll |
+| [nheer.me/sideporch/gh](https://nheer.me/sideporch/gh) | Open the Sideporch repository |
+| [nheer.me/quirl](https://nheer.me/quirl) | Run a Quirl pipeline |
+| [nheer.me/quirl/video](https://nheer.me/quirl/video) | Watch the Quirl video |
+| [nheer.me/quirl/gh](https://nheer.me/quirl/gh) | Open the Quirl repository |
+| [nheer.me/slateyard](https://nheer.me/slateyard) | Assign a task in Slateyard |
+| [nheer.me/slateyard/gh](https://nheer.me/slateyard/gh) | Open the Slateyard repository |
 | [nheer.me/hafenkrone](https://nheer.me/hafenkrone) | Play Hafenkrone |
 | [nheer.me/hafenkrone/gh](https://nheer.me/hafenkrone/gh) | Open the Hafenkrone repository |
 | [nheer.me/kipferl](https://nheer.me/kipferl) | Try a build in Kipferl |

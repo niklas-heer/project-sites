@@ -31,6 +31,9 @@ for (const [path, { href }] of Object.entries(routes)) {
 }
 for (const path of [
   "/unknown",
+  "/sideporch/video",
+  "/quirl?command=ignored",
+  "/slateyard/assign",
   "/hafenkrone/video",
   "/kipferl?script=ignored",
   "/repot/sync",
