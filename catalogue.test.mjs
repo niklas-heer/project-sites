@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import worker from "./worker.mjs";
+import worker, { withActivity } from "./worker.mjs";
 
 import { readFileSync } from "node:fs";
 import { build } from "./build.mjs";
@@ -150,4 +150,92 @@ test("only fixed same-origin events reach the counter service", async () => {
   await worker.fetch(request("view"), env);
   assert.deepEqual(calls, []);
   assert.equal((await worker.fetch(request("filter"), {})).status, 503);
+});
+
+const dates = {
+  [projects[0].slug]: "2025-03-05T13:56:59.000Z",
+  [projects[1].slug]: "2025-03-05T13:57:00Z",
+  [projects[2].slug]: "2025-03-05T13:57:00Z",
+};
+
+test("push order uses exact UTC instants and keeps ties and undated cards in reviewed order", () => {
+  const page = build(projects);
+  const html = withActivity(page, { ...dates,
+    [projects[3].slug]: "2025-02-31T12:00:00Z",
+    [projects[4].slug]: "2999-01-01T00:00:00Z",
+    [projects[5].slug]: '2025-03-06T00:00:00Z"><script>',
+    "unlisted-project": "2025-03-06T00:00:00Z",
+  });
+  const ids = [...html.matchAll(/<article id="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(ids, [projects[1], projects[2], projects[0], ...projects.slice(3)].map(p => p.slug));
+  assert.equal(html.match(/<time /g).length, 3);
+  assert.match(html, /Pushed 5 Mar 2025/);
+  assert.doesNotMatch(html, /unlisted-project|<script>/);
+  for (const bad of [null, {}, "unavailable", { [projects[0].slug]: "invalid" }])
+    assert.equal(withActivity(page, bad), page);
+});
+
+test("the homepage stays usable without the service and shares no request data with it", async t => {
+  const github = t.mock.method(globalThis, "fetch", async () => Response.json({
+    private: false, node_id: "R_kgDOWJcv9Q", full_name: "morrow-lang/morrow", pushed_at: "2025-03-16T13:40:00Z",
+  }));
+  const page = build(projects);
+  const env = {
+    ASSETS: { fetch: () => new Response(page, { headers: {
+      "Content-Security-Policy": "default-src 'self'", ETag: "static",
+    } }) },
+  };
+  const get = method => worker.fetch(new Request(origin + "/?v=1", { method }), env);
+  assert.equal(await (await get()).text(), page);
+  env.ACTIVITY = { latest() { throw Error("offline"); } };
+  assert.equal(await (await get()).text(), page);
+  env.ACTIVITY.latest = () => new Promise(() => {});
+  assert.equal(await (await get()).text(), page);
+  const calls = [];
+  env.ACTIVITY.latest = (...args) => { calls.push(args); return dates; };
+  assert.equal((await get("POST")).status, 405);
+  const result = await get();
+  assert.equal(result.headers.get("etag"), null);
+  assert.equal(result.headers.get("content-security-policy"), "default-src 'self'");
+  const expected = withActivity(page, { ...dates, morrow: "2025-03-16T13:40:00Z" });
+  assert.equal(await result.text(), expected);
+  assert.equal(await (await get("HEAD")).text(), "");
+  assert.equal(await (await get()).text(), expected);
+  assert.equal(github.mock.callCount(), 1);
+  const [url, options] = github.mock.calls[0].arguments;
+  assert.equal(url, "https://api.github.com/repos/morrow-lang/morrow");
+  assert.deepEqual(options.headers, {
+    "User-Agent": "nheer.io-catalogue",
+    "CF-Connecting-IP": "0.0.0.0",
+    "X-Forwarded-For": "0.0.0.0",
+  });
+  assert.equal(options.redirect, "manual");
+  assert.deepEqual(calls, [[]]);
+});
+
+test("an unavailable, private or replaced organization repo cannot affect other dates", async t => {
+  const page = build(projects);
+  const env = {
+    ASSETS: { fetch: () => new Response(page) },
+    ACTIVITY: { latest: () => dates },
+  };
+  const repo = {
+    private: false, node_id: "R_kgDOWJcv9Q",
+    full_name: "morrow-lang/morrow", pushed_at: "2025-03-16T13:40:00Z",
+  };
+  const replies = [
+    () => Response.json({ ...repo, private: true }),
+    () => Response.json({ ...repo, node_id: "unknown" }),
+    () => Response.json({ ...repo, full_name: "elsewhere/transfer" }),
+    () => new Response(null, { status: 429 }),
+    () => { throw Error("offline"); },
+  ];
+  t.mock.method(globalThis, "fetch", () => replies.shift()());
+  for (let i = 0; i < 5; i++) {
+    // Each import starts with a cold Worker cache.
+    const { default: cold } = await import("./worker.mjs?test=" + i);
+    const result = await cold.fetch(new Request(origin), env);
+    assert.equal(await result.text(), withActivity(page, dates));
+  }
+  assert.equal(replies.length, 0);
 });

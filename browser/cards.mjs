@@ -3,11 +3,13 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { chromium, webkit } from "playwright";
 
+import { withActivity } from "../worker.mjs";
+
 const projects = JSON.parse(readFileSync("projects.json", "utf8"));
 const origin = "https://nheer.io";
 const errors = [];
 
-async function open(browser, width, options = {}) {
+async function open(browser, width, options = {}, dates) {
   const page = await browser.newPage({
     viewport: { width, height: 900 },
     reducedMotion: "reduce",
@@ -21,6 +23,9 @@ async function open(browser, width, options = {}) {
       errors.push(pathname);
       return route.abort();
     }
+    if (pathname === "/" && dates) return route.fulfill({
+      contentType: "text/html", body: withActivity(readFileSync("dist/index.html", "utf8"), dates),
+    });
     return route.fulfill({
       path: "dist" + (pathname === "/" ? "/index.html" : pathname),
     });
@@ -49,7 +54,7 @@ async function desktop(browser) {
   assert.ok(await panel.isVisible());
   await page.keyboard.press(tab);
   assert.ok(await card.locator('[data-action="github"]').evaluate((a) => a.matches(":focus")));
-  await page.locator("select").focus();
+  await page.getByLabel("Platform").focus();
   assert.ok(await panel.isHidden());
   for (const width of [1920, 1440, 1280, 1024, 961, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
@@ -86,6 +91,36 @@ async function desktop(browser) {
   await page.close();
 }
 
+async function ordering(browser) {
+  const first = projects[0].slug;
+  const last = projects.at(-1).slug;
+  const dates = { [first]: "2025-02-12T10:00:00Z", [last]: "2025-03-06T10:00:00Z" };
+  const page = await open(browser, 390, {}, dates);
+  const ids = () => page.locator("article:visible").evaluateAll(els => els.map(el => el.id));
+  const select = page.getByLabel("Sort projects");
+  assert.equal(await select.inputValue(), "latest");
+  assert.deepEqual((await ids()).slice(0, 2), [last, first]);
+  assert.equal(await page.locator("article time").first().innerText(), "Pushed 6 Mar 2025");
+  await select.selectOption("featured");
+  assert.deepEqual(await ids(), projects.map(p => p.slug));
+  await page.click('[data-filter="Games"]');
+  await select.selectOption("name");
+  const names = [...projects].sort((a, b) => a.title.localeCompare(b.title, "en", { sensitivity: "base", numeric: true }));
+  assert.deepEqual(await ids(), names.filter(p => p.category === "Games").map(p => p.slug));
+  await page.click("#reset");
+  assert.deepEqual(await ids(), names.map(p => p.slug));
+  await page.reload();
+  assert.equal(await select.inputValue(), "name");
+  await select.selectOption("latest");
+  await page.reload();
+  assert.deepEqual((await ids()).slice(0, 2), [last, first]);
+  await page.close();
+  const plain = await open(browser, 320, {javaScriptEnabled: false}, dates);
+  assert.equal(await plain.locator("article").first().getAttribute("id"), last);
+  assert.equal(await plain.locator("article").count(), projects.length);
+  await plain.close();
+}
+
 async function controls(browser) {
   const page = await open(browser, 1280, {colorScheme: "dark"});
   const query = page.getByRole("searchbox");
@@ -101,7 +136,7 @@ async function controls(browser) {
   await query.fill("  TEA  windows ");
   assert.deepEqual(await results(), ["tdx"]);
   await page.click("#video");
-  await page.selectOption("select", "Windows");
+  await page.getByLabel("Platform").selectOption("Windows");
   assert.equal(await page.textContent('[data-filter="Developer tools"] span'), "1");
   await page.click('[data-filter="Games"]');
   assert.deepEqual(await results(), []);
@@ -160,6 +195,7 @@ async function touch(browser, javaScriptEnabled) {
 for (const engine of [chromium, webkit]) {
   const browser = await engine.launch();
   try {
+    await ordering(browser);
     await controls(browser);
     await desktop(browser);
     await touch(browser, true);

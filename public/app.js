@@ -35,7 +35,7 @@ const one = (selector) => document.querySelector(selector);
 const root = document.documentElement;
 const grid = one(".cards");
 const categories = [...document.querySelectorAll("[data-filter]")];
-const platform = one("select");
+const platform = one('select[aria-label="Platform"]');
 const search = one("input[type=search]");
 const video = one("#video");
 let category = "";
@@ -87,6 +87,33 @@ const cards = [...grid.querySelectorAll("article")].map(card => ({
     ...[...card.querySelectorAll('[data-action="github"]')].map(a => a.pathname.split("/").pop()),
   ].join(" ")),
 }));
+
+// The server sends the newest pushes first. Move the actual nodes so the
+// keyboard and screen reader order always follows the visual order.
+const sort = one("#sort");
+const byName = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
+const orders = {
+  latest: cards,
+  featured: [...cards].sort((a, b) => a.card.dataset.rank - b.card.dataset.rank),
+  name: [...cards].sort((a, b) => byName.compare(
+    a.card.querySelector("h2").textContent, b.card.querySelector("h2").textContent,
+  )),
+};
+function applyOrder() {
+  grid.replaceChildren(...orders[sort.value].map(item => item.card));
+}
+try {
+  const saved = localStorage.getItem("catalogue.sort");
+  if ([...sort.options].some(option => option.value === saved)) sort.value = saved;
+} catch { /* Use the server order if storage is blocked. */ }
+if (sort.selectedIndex > 0) applyOrder();
+sort.onchange = () => {
+  applyOrder();
+  try {
+    if (sort.value === "latest") localStorage.removeItem("catalogue.sort");
+    else localStorage.setItem("catalogue.sort", sort.value);
+  } catch { /* Keep this order for the current page. */ }
+};
 
 function render() {
   const terms = normalize(search.value).match(/\S+/g) ?? [];

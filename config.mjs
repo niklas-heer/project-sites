@@ -16,6 +16,7 @@ if (mode === "preview") {
     throw Error("Set COUNTER_SERVICE to the receiver Worker name");
   config.services = [
     { binding: "COUNTERS", service, entrypoint: "CatalogueMetrics" },
+    { binding: "ACTIVITY", service, entrypoint: "CatalogueActivity" },
   ];
   config.routes = [{ pattern: "nheer.io/*", zone_name: "nheer.io" }];
 }

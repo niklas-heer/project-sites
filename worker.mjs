@@ -1,4 +1,4 @@
-// The binding can increment one counter, but has no read or database access.
+// The counter binding can increment one counter, but has no read or database access.
 export const actions = new Set([
   "view",
   "filter",
@@ -38,9 +38,103 @@ export const actions = new Set([
   "video",
 ]);
 
+const pushDate = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric", month: "short", year: "numeric", timeZone: "UTC",
+});
+
+// Sort only complete cards from the static build. The binding supplies dates,
+// never HTML, URLs, project names or additional cards.
+export function withActivity(html, dates) {
+  const block = /<!--project:([a-z][a-z0-9-]*)-->[\s\S]*?<!--\/project-->/g;
+  const cards = Array.from(html.matchAll(block), ([card, slug]) => {
+    const value = dates?.[slug];
+    const ms = typeof value === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d{1,3})?Z$/.test(value)
+      ? Date.parse(value) : NaN;
+    if (!Number.isFinite(ms) || ms > Date.now()) return { card, ms: -Infinity };
+    const stamp = new Date(ms).toISOString();
+    // Date.parse rolls some impossible days over into the next month.
+    if (stamp.slice(0, 19) !== value.slice(0, 19))
+      return { card, ms: -Infinity };
+    const time = `<time datetime="${stamp}" title="Latest GitHub push · ${stamp.slice(11, 16)} UTC">Pushed ${pushDate.format(ms)}</time>`;
+    return { card: card.replace("<!--pushed-->", time), ms };
+  });
+  if (!cards.some(item => Number.isFinite(item.ms))) return html;
+  cards.sort((a, b) => b.ms - a.ms);
+  let index = 0;
+  return html.replace(block, () => cards[index++].card)
+    .replace("<!--latest-->", '<option value="latest">Latest activity</option>');
+}
+
+// Morrow belongs to a separate GitHub organization outside the personal
+// inventory. Never forward a visitor's headers or accept a caller-provided URL.
+async function morrowPush() {
+  try {
+    const response = await fetch("https://api.github.com/repos/morrow-lang/morrow", {
+      headers: {
+        "User-Agent": "nheer.io-catalogue",
+        "CF-Connecting-IP": "0.0.0.0",
+        "X-Forwarded-For": "0.0.0.0",
+      },
+      redirect: "manual",
+      signal: AbortSignal.timeout(600),
+      cf: { cacheEverything: true, cacheTtlByStatus: { "200": 3600, "400-599": 60 } },
+    });
+    if (!response.ok) return;
+    const repo = await response.json();
+    if (repo.node_id === "R_kgDOWJcv9Q" && repo.full_name === "morrow-lang/morrow" &&
+        repo.private === false) return repo.pushed_at;
+  } catch {
+    // An unavailable external date affects only this card.
+  }
+}
+
+// Cache only completed RPC results. A timeout must not hold up the catalogue
+// or share an in-flight request between Worker invocations.
+let recent;
+async function latest(service) {
+  if (recent && Date.now() < recent.expires) return recent.dates;
+  let timer;
+  try {
+    let dates = await Promise.race([
+      service.latest(),
+      new Promise(resolve => { timer = setTimeout(resolve, 900); }),
+    ]);
+    if (dates && typeof dates === "object" && !Array.isArray(dates) && Object.keys(dates).length) {
+      if (!dates.morrow) dates = { ...dates, morrow: await morrowPush() };
+      recent = { dates, expires: Date.now() + 10 * 60_000 };
+      return dates;
+    }
+  } catch {
+    // Serve the reviewed order if the private service is unavailable.
+  } finally {
+    clearTimeout(timer);
+  }
+  return null;
+}
+
+async function homepage(request, env) {
+  if (!env.ACTIVITY) return env.ASSETS.fetch(request);
+  // Never reuse a conditional response or ETag for a different card order.
+  const [asset, dates] = await Promise.all([
+    env.ASSETS.fetch(new Request(request.url)), latest(env.ACTIVITY),
+  ]);
+  if (asset.status !== 200) return asset;
+  const headers = new Headers(asset.headers);
+  for (const header of ["etag", "last-modified", "content-length", "content-encoding"])
+    headers.delete(header);
+  headers.set("Cache-Control", "public, max-age=0, must-revalidate");
+  const body = request.method === "HEAD" ? null : withActivity(await asset.text(), dates);
+  return new Response(body, { headers });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/" && env.ASSETS) {
+      if (!["GET", "HEAD"].includes(request.method))
+        return new Response(null, { status: 405, headers: { Allow: "GET, HEAD" } });
+      return homepage(request, env);
+    }
     // Static assets take precedence. Keep old article URLs on the personal site.
     if (!url.pathname.startsWith("/_events/")) {
       if (url.pathname.startsWith("/catalogue/") || url.pathname === "/")

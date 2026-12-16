@@ -25,6 +25,16 @@ Search by name, description, technology or platform. Try `Rust Linux` to find pr
 
 The grid fits up to four cards per row. Compact grid fits up to five. List view puts one project on each row. The monitor button follows the browser’s light or dark preference. The sun and moon override it. The browser remembers those choices locally. Search text stays on the page and never goes to the counter.
 
+## Sort by activity
+
+**Latest activity** shows the most recent GitHub push first. A card with several repositories uses the newest push across them, including ports and talk sessions. Dates use UTC. A push can include a documentation edit or an automated update. Visits to a demo have no effect on the order.
+
+**Featured** follows the order in [projects.json](projects.json). It also breaks ties and keeps projects without dates together at the end of the activity view. **Name A–Z** sorts by title. The browser remembers the choice locally. Clearing filters keeps the chosen order.
+
+The homepage Worker calls `CatalogueActivity.latest()` over a private service binding. The service reads the hourly GitHub snapshot and returns UTC timestamps keyed by reviewed project slugs. The Worker can reuse a response for ten minutes. The Worker sorts the built cards before sending the HTML, so the first view also works without JavaScript. If the private service fails or takes over 900 ms, the page opens in Featured order. Local builds and unbound previews use the same fallback.
+
+Morrow belongs to a separate organization outside that snapshot. For this card the Worker checks the public GitHub repository directly, allowing an hour of caching. The lookup uses a fixed URL, sends no browser headers or credentials and stops after 600 ms. If GitHub cannot confirm the public repository’s identity, the card stays in the catalogue without a date.
+
 ## Card details
 
 Hover over a card or tab to its links to see a project fact, the tools behind it and the supported platforms. Escape closes the panel. On a phone, tap **Details**. This disclosure also works without JavaScript. Opening it sends no tracking request.
@@ -40,7 +50,7 @@ node browser/cards.mjs
 ## Add a project
 
 1. Add the entry to [projects.json](projects.json) and a 640 by 240 SVG in `public/<slug>.svg`. Use a short action such as “Replay the sale”. Give every card a `highlight` of up to 90 characters that adds a useful fact or shortcut to the summary. In `stack`, name one to three technologies used in the project. List platforms for the software itself. The browser demo runs independently.
-2. Add `demo-<slug>` to the private receiver’s allowed events and report labels. Deploy the receiver first. Add the same event to [worker.mjs](worker.mjs).
+2. Add `demo-<slug>` to the private receiver’s allowed events and report labels. Register the public repository and any ports or sessions under the same slug in the activity service. Deploy the receiver first. Add the same event to [worker.mjs](worker.mjs).
 3. Run the checks and open every link, including the demo’s fragment. Tab through both layouts at desktop and phone widths. Combine Databases with WebAssembly to test the empty result and reset. Block `/_events/*` and confirm the demos still open.
 4. Once the site works in production, [check the GitHub links](#github-links). Repeat this step whenever the site moves or its demo link changes.
 
@@ -64,9 +74,11 @@ node config.mjs preview
 npx wrangler@4.173.1 deploy -c .wrangler/preview.json
 ```
 
-Check the preview, then set `COUNTER_SERVICE` to the Worker that exposes the private `CatalogueMetrics` entrypoint. Run `mise run publish`. Keep generated configuration out of Git. Remove the temporary preview with `npx wrangler@4.173.1 delete -c .wrangler/preview.json`.
+Check the preview, then set `COUNTER_SERVICE` to the Worker that exposes the private `CatalogueMetrics` and `CatalogueActivity` entrypoints. Run `mise run publish`. Keep generated configuration out of Git. Remove the temporary preview with `npx wrangler@4.173.1 delete -c .wrangler/preview.json`.
 
-Cloudflare serves the static homepage and assets on the `nheer.io/*` route. The zone redirects HTTP and www to the HTTPS root, preserving paths and queries. The Worker forwards old paths such as `/posts/?ref=test` to the matching page on nheer.com. A missing file under `/catalogue/` returns 404. Leave the existing proxied DNS records in place. Roll back a release by deploying the last working commit. Restore the original zone redirect before removing the route.
+Check that the first card has the newest push date and that choosing Featured restores the reviewed order. Check the homepage with JavaScript disabled and verify that old links still redirect.
+
+Cloudflare serves the homepage and static assets on the `nheer.io/*` route. The zone redirects HTTP and www to the HTTPS root, preserving paths and queries. The Worker forwards old paths such as `/posts/?ref=test` to the matching page on nheer.com. A missing file under `/catalogue/` returns 404. Leave the existing proxied DNS records in place. Roll back a release by deploying the last working commit. Restore the original zone redirect before removing the route.
 
 ## Counters
 

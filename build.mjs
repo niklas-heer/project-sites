@@ -105,11 +105,11 @@ export function validate(projects) {
   }
 }
 
-function card(p) {
+function card(p, rank) {
   const demo = `href="${escape(p.demo)}" data-action="demo-${p.slug}"`;
   const link = (href, event, label, symbol) =>
     `<a href="${escape(href)}" data-action="${event}" aria-label="${escape(p.title)} ${label}">${icon(symbol)}${label}</a>`;
-  return `<article id="${p.slug}" data-category="${escape(p.category)}" data-stack="${escape(p.stack.join(" "))}" data-platforms="${escape(p.platforms.join("|"))}">
+  return `<!--project:${p.slug}--><article id="${p.slug}" data-rank="${rank}" data-category="${escape(p.category)}" data-stack="${escape(p.stack.join(" "))}" data-platforms="${escape(p.platforms.join("|"))}">
    <div class="cover">
     <a class="art" ${demo} tabindex="-1" aria-hidden="true"><img src="/catalogue/${p.slug}.svg" alt="" width="640" height="240"></a>
     <details class="facts">
@@ -125,12 +125,13 @@ function card(p) {
    </div>
    <div class="detail">
     <div class="title"><h2>${escape(p.title)}</h2><span>${escape(p.category)}</span></div>
+    <!--pushed-->
     <p>${escape(p.summary)}</p>
     <span class="support">${escape(p.platforms.join(" · "))}</span>
     <div class="links"><a class="action" ${demo}>${escape(p.action)} ${icon("out")}</a>
     ${link(p.repo, "github", p.port?.primary ?? "Source", "git")}${p.port ? link(p.port.repo, "github", p.port.label, "git") : ""}${link(p.story, "story", "Story", "book")}${p.video ? link(p.video, "video", "Video", "play") : ""}</div>
    </div>
- </article>`;
+ </article><!--/project-->`;
 }
 
 export function build(projects) {

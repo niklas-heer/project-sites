@@ -51,6 +51,14 @@
           <input type="search" aria-label="Search projects" placeholder="Search projects or tools" autocomplete="off" spellcheck="false">
         </label>
         <label><select aria-label="Platform"><option value="">All platforms</option><!--platforms--></select><svg aria-hidden="true"><use href="#down"/></svg></label>
+        <label class="sorting">
+          <select id="sort" aria-label="Sort projects">
+            <!--latest-->
+            <option value="featured">Featured</option>
+            <option value="name">Name A–Z</option>
+          </select>
+          <svg aria-hidden="true"><use href="#down"/></svg>
+        </label>
         <button id="video" title="With video" aria-label="With video" aria-pressed="false"><svg aria-hidden="true"><use href="#play"/></svg><span>With video</span></button>
         <div class="views layouts" role="group" aria-label="Layout">
           <button aria-pressed="true" aria-label="Grid view" title="Grid view" data-layout="grid"><svg aria-hidden="true"><use href="#grid"/></svg></button>
