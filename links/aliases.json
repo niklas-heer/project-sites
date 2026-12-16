@@ -2,5 +2,8 @@
   { "path": "/yearwood", "target": "demo" },
   { "path": "/zeile", "target": "demo" },
   { "path": "/zeile/video", "target": "video" },
-  { "path": "/zeile/gh", "target": "repo" }
+  { "path": "/zeile/gh", "target": "repo" },
+  { "path": "/zdeck", "target": "demo" },
+  { "path": "/zdeck/video", "target": "video" },
+  { "path": "/zdeck/gh", "target": "repo" }
 ]

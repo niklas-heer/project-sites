@@ -9,6 +9,9 @@ const expected = new Map([
   ["/zeile", "https://zeile.nheer.io/#studio"],
   ["/zeile/video", "https://www.youtube.com/watch?v=-THCfU3mV8U"],
   ["/zeile/gh", "https://github.com/niklas-heer/zeile"],
+  ["/zdeck", "https://zdeck.nheer.io/#demo"],
+  ["/zdeck/video", "https://nheer.com/assets/projects/zdeck/demo.mp4"],
+  ["/zdeck/gh", "https://github.com/niklas-heer/zdeck"],
 ]);
 
 function dispatch(

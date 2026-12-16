@@ -29,7 +29,7 @@
     "platforms": ["macOS", "Linux"],
     "summary": "Search shell history, run a project task and jump to a failing line without leaving Bash or Zsh.",
     "action": "Try the terminal",
-    "demo": "https://zdeck.nheer.com/",
+    "demo": "https://zdeck.nheer.io/#demo",
     "repo": "https://github.com/niklas-heer/zdeck",
     "story": "https://nheer.com/projects/zdeck/",
     "video": "https://nheer.com/assets/projects/zdeck/demo.mp4"
