@@ -35,7 +35,29 @@ test("a port shares the site root and profile row with the original project", ()
   assert.throws(() => compile([{ ...alias, path: "/sample" }], [project]));
 });
 
+test("sessions have explicit short links and a matching GitHub destination", () => {
+  const repo = "https://github.com/example/session";
+  const demo = "https://archive.example.org/#notes";
+  const alias = { path: "/archive/notes", target: "session" };
+  const archive = { slug: "archive", demo: "https://archive.example.org/#demo",
+    sessions: [{ slug: "notes", repo }] };
+  assert.equal(compile([alias], [archive]).get(alias.path).href, demo);
+  assert.throws(() => compile([{ ...alias, path: "/archive/other" }], [archive]));
+  const session = { slug: "notes", repo, session: true, demo };
+  const row = `| [Notes](${repo}) | [Read](${demo}) |`;
+  assert.deepEqual(checkLinks(session, demo, row), []);
+  assert.match(checkLinks(session, archive.demo, row)[0], /Website/);
+});
+
 const expected = new Map([
+  ["/learning-r", "https://learning-r.nheer.io/#demo"],
+  ["/learning-r/gh", "https://github.com/niklas-heer/learning-r"],
+  ["/simpleshot", "https://simpleshot.nheer.io/#demo"],
+  ["/simpleshot/gh", "https://github.com/niklas-heer/simpleShot"],
+  ["/talks", "https://talks.nheer.io/#demo"],
+  ["/talks/gh", "https://github.com/niklas-heer/awesome-presentation"],
+  ["/talks/dvocc16", "https://talks.nheer.io/#dvocc16"],
+  ["/talks/dvoc17", "https://talks.nheer.io/#dvoc17"],
   ["/names", "https://names.nheer.io/#demo"],
   ["/names/gh", "https://github.com/niklas-heer/project-name-generator"],
   ["/pocketcasts-stats", "https://pocketcasts-stats.nheer.io/#demo"],

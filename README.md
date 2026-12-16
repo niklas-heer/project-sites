@@ -46,6 +46,8 @@ node browser/cards.mjs
 
 For a shared site like Keywink, add a `port` object with the primary platform name (`primary`), the port’s `label`, `slug` and GitHub `repo`. Both source links appear on one card. Link both repositories from the same GitHub profile row and set both Website fields to the shared root. A `port` alias such as `/keywink/omarchy` opens the second repository.
 
+For a talk with its own repository, add its `slug` and `repo` to the archive’s `sessions` array. Use the same slug in the player and in a `session` alias. Link the session’s own profile row and Website field to its fragment, for example [Caddy in 2017](https://talks.nheer.io/#dvoc17).
+
 ## GitHub links
 
 Set **About → Website** to the live site root, such as [yearwood.nheer.io](https://yearwood.nheer.io/). Keep a project’s own domain when it has one. In the [GitHub profile README](https://github.com/niklas-heer/niklas-heer), link the project name to its repository. Link the action to the catalogue demo, including any fragment. For Yearwood, that opens the [ticket sale replay](https://yearwood.nheer.io/#demo).
@@ -86,6 +88,14 @@ Use these addresses in a talk, video or README. Each opens the destination direc
 | [nheer.me/morrow](https://nheer.me/morrow) | Change the rules of the game |
 | [nheer.me/morrow/video](https://nheer.me/morrow/video) | Watch the Morrow video |
 | [nheer.me/morrow/gh](https://nheer.me/morrow/gh) | Open the Morrow repository |
+| [nheer.me/learning-r](https://nheer.me/learning-r) | Run the Learning R experiment |
+| [nheer.me/learning-r/gh](https://nheer.me/learning-r/gh) | Open the R notebooks |
+| [nheer.me/simpleshot](https://nheer.me/simpleshot) | Crop an illustrated desktop |
+| [nheer.me/simpleshot/gh](https://nheer.me/simpleshot/gh) | Open the simpleShot repository |
+| [nheer.me/talks](https://nheer.me/talks) | Browse the talks |
+| [nheer.me/talks/gh](https://nheer.me/talks/gh) | Open the presentation repository |
+| [nheer.me/talks/dvocc16](https://nheer.me/talks/dvocc16) | Read the 2016 Caddy session |
+| [nheer.me/talks/dvoc17](https://nheer.me/talks/dvoc17) | Read the 2017 Caddy session |
 | [nheer.me/names](https://nheer.me/names) | Compare project names |
 | [nheer.me/names/gh](https://nheer.me/names/gh) | Open the Project Name Generator repository |
 | [nheer.me/pocketcasts-stats](https://nheer.me/pocketcasts-stats) | Explore a Pocket Casts listening diary |

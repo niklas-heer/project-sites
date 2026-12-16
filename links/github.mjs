@@ -10,8 +10,8 @@ function repositoryField(project, i) {
 
 export function checkLinks(project, homepage, profile, portHomepage) {
   const errors = [];
-  const root = new URL("/", project.demo).href;
-  if (homepage !== root && homepage !== root.slice(0, -1))
+  const root = project.session ? project.demo : new URL("/", project.demo).href;
+  if (homepage !== root && (project.session || homepage !== root.slice(0, -1)))
     errors.push(`${project.repo} Website: expected ${root}, found ${homepage || "(empty)"}`);
 
   // A featured image or another project's link must not mask a stale row.
@@ -30,11 +30,17 @@ export function checkLinks(project, homepage, profile, portHomepage) {
 }
 
 if (import.meta.main) {
+  const entries = projects.flatMap(project => [
+    project,
+    ...(project.sessions ?? []).map(({ slug, repo }) => ({
+      slug, repo, session: true, demo: new URL("#" + slug, project.demo).href,
+    })),
+  ]);
   const query = `query {
     profile: repository(owner:"niklas-heer", name:"niklas-heer") {
       object(expression:"HEAD:README.md") { ... on Blob { text } }
     }
-    ${projects.flatMap((p, i) => [
+    ${entries.flatMap((p, i) => [
       repositoryField(p, i),
       ...(p.port ? [repositoryField(p.port, i + "port")] : []),
     ]).join("\n")}
@@ -43,14 +49,14 @@ if (import.meta.main) {
     encoding: "utf8",
   });
   const { data } = JSON.parse(result);
-  const errors = projects.flatMap((project, i) =>
+  const errors = entries.flatMap((project, i) =>
     checkLinks(project, data["p" + i].homepageUrl, data.profile.object.text, data["p" + i + "port"]?.homepageUrl),
   );
   if (errors.length) {
     console.error(errors.join("\n"));
     process.exitCode = 1;
   } else {
-    const websites = projects.length + projects.filter((p) => p.port).length;
-    console.log(`Verified ${websites} GitHub websites and ${projects.length} profile demo links.`);
+    const websites = entries.length + entries.filter((p) => p.port).length;
+    console.log(`Verified ${websites} GitHub websites and ${entries.length} profile demo links.`);
   }
 }

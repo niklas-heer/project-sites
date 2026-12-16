@@ -55,6 +55,18 @@ export function validate(projects) {
       !p.stack.every((s) => typeof s === "string" && s.trim())
     )
       throw Error("Invalid stack for " + p.slug);
+    if ("sessions" in p) {
+      const reserved = new Set(["gh", "video", p.port?.slug]);
+      if (!Array.isArray(p.sessions) || !p.sessions.length)
+        throw Error("Invalid sessions for " + p.slug);
+      for (const session of p.sessions) {
+        if (typeof session?.slug !== "string" ||
+            !/^[a-z][a-z0-9-]*$/.test(session.slug) || reserved.has(session.slug) ||
+            !/^https:\/\/github\.com\/[\w-]+\/[\w.-]+$/.test(session.repo))
+          throw Error("Invalid session for " + p.slug);
+        reserved.add(session.slug);
+      }
+    }
     if ("port" in p) {
       const port = p.port;
       if (

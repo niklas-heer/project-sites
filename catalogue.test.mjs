@@ -27,6 +27,13 @@ test("the built page links directly to the reviewed projects without scripts", (
   );
 });
 
+test("session aliases cannot shadow source links or point outside GitHub", () => {
+  const session = { slug: "notes", repo: "https://github.com/example/notes" };
+  for (const sessions of [[], [session, session], [{ ...session, slug: "gh" }],
+    [{ ...session, repo: "https://elsewhere.example/notes" }]])
+    assert.throws(() => build([{ ...projects[0], sessions }]), /session/);
+});
+
 test("the two source links on a shared card have distinct labels", () => {
   const sample = projects[0];
   const port = { primary: "Mac", label: "Linux", slug: "linux", repo: "https://github.com/example/linux" };

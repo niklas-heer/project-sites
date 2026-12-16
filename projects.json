@@ -69,6 +69,46 @@
     "video": "https://youtu.be/xMgkaCNFiqE"
   },
   {
+    "slug": "learning-r",
+    "stack": ["R", "Jupyter", "JavaScript"],
+    "highlight": "The original R notebook counted 68,587 hits in 100,000 draws.",
+    "title": "Learning R",
+    "category": "Learning",
+    "platforms": ["macOS", "Linux", "Windows"],
+    "summary": "Draw random samples and see how often a value lands between −1 and 1. Compare two runs as the sample grows.",
+    "action": "Run the experiment",
+    "demo": "https://learning-r.nheer.io/#demo",
+    "repo": "https://github.com/niklas-heer/learning-r",
+    "story": "https://nheer.com/projects/learning-r/"
+  },
+  {
+    "slug": "simpleshot",
+    "stack": ["Go", "ImageMagick", "xclip"],
+    "highlight": "The original Linux tool copied the link to your clipboard after an FTP upload.",
+    "title": "simpleShot",
+    "category": "Apps",
+    "platforms": ["Linux"],
+    "summary": "Select a patch of an illustrated desktop, generate a filename and preview the share link. Nothing gets uploaded.",
+    "action": "Crop a screenshot",
+    "demo": "https://simpleshot.nheer.io/#demo",
+    "repo": "https://github.com/niklas-heer/simpleShot",
+    "story": "https://nheer.com/projects/simpleshot/"
+  },
+  {
+    "slug": "talks",
+    "stack": ["HTML", "reveal.js", "JavaScript"],
+    "highlight": "The archive has 117 slides in German and two Caddy sessions in English.",
+    "title": "Talks",
+    "category": "Learning",
+    "platforms": ["Browser"],
+    "summary": "Step through four slide decks on Git, C++, Linux and transactions. Read the notes from two Caddy sessions.",
+    "action": "Browse the talks",
+    "demo": "https://talks.nheer.io/#demo",
+    "repo": "https://github.com/niklas-heer/awesome-presentation",
+    "story": "https://nheer.com/projects/talks/",
+    "sessions": [{"slug": "dvocc16", "repo": "https://github.com/niklas-heer/dvocc16"}, {"slug": "dvoc17", "repo": "https://github.com/niklas-heer/dvoc17"}]
+  },
+  {
     "slug": "names",
     "stack": ["TypeScript", "Bun", "SQLite"],
     "highlight": "The CLI can use a separate AI model to judge the names it generates.",

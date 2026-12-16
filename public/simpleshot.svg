@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240">
+  <defs>
+    <pattern id="dashes" width="47" height="32" patternUnits="userSpaceOnUse">
+      <path d="M12 12h10" stroke="#db9a79" stroke-width="3" stroke-linecap="round"/>
+    </pattern>
+    <clipPath id="frame"><rect x="192" y="34" width="246" height="164" rx="12"/></clipPath>
+  </defs>
+  <rect width="640" height="240" fill="#ffd7a3"/>
+  <rect width="640" height="240" fill="url(#dashes)"/>
+  <g stroke="#202945" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" fill="none">
+    <rect x="197" y="42" width="246" height="164" rx="12" fill="#202945"/>
+    <g clip-path="url(#frame)">
+      <rect x="192" y="34" width="246" height="164" fill="#9adfff"/>
+      <circle cx="375" cy="90" r="29" fill="#ffdf72" stroke="none"/>
+      <path d="M216 78h36m-20-13h34m89 60h63" stroke="white" stroke-width="9"/>
+      <path d="M184 156h267v48H184Z" fill="#3889be"/>
+      <path d="m258 174 15-81h38l15 81Z" fill="#fff9e8"/>
+      <path d="m267 123 49-13 4 22-57 14Z" fill="#ff704f" stroke-width="4"/>
+      <path d="M272 72h40v22h-40z" fill="#ffe080"/>
+      <path d="m264 72 28-23 28 23Zm-4 23h64" fill="#ff664c"/>
+      <path d="M169 196q46-53 96-36 33-15 78 7l37 39H169Z" fill="#78cb95"/>
+      <path d="M202 184h34m133-12h43" stroke="#fff9e8" stroke-width="4"/>
+    </g>
+    <rect x="192" y="34" width="246" height="164" rx="12"/>
+    <path d="M176 57V18h40m199 0h39v39M176 173v41h40" stroke-width="8"/>
+    <path d="m398 142 6 72 17-17 13 29 19-9-15-29 26-4Z" fill="#fffbed"/>
+  </g>
+</svg>

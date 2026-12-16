@@ -17,6 +17,8 @@ export function compile(entries, catalogue = projects) {
     else if (suffix === "video" && target === "video") href = project?.video;
     else if (suffix && suffix === project?.port?.slug && target === "port")
       href = project.port.repo;
+    else if (target === "session" && suffix && project?.sessions?.some(s => s.slug === suffix))
+      href = new URL("#" + suffix, project.demo).href;
     if (!href) throw Error("Unknown destination for " + path);
     if (typeof href !== "string" || /[\s\\*]/.test(href))
       throw Error("Invalid destination for " + path);
