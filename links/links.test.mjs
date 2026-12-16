@@ -50,6 +50,12 @@ test("sessions have explicit short links and a matching GitHub destination", () 
 });
 
 const expected = new Map([
+  ["/pin", "https://pin.nheer.io/#demo"],
+  ["/pin/gh", "https://github.com/niklas-heer/pin-generator"],
+  ["/php7-check", "https://php7-check.nheer.io/#demo"],
+  ["/php7-check/gh", "https://github.com/niklas-heer/php7-compatibility-checker"],
+  ["/tasks-evolved", "https://tasks-evolved.nheer.io/#demo"],
+  ["/tasks-evolved/gh", "https://github.com/niklas-heer/Google-Tasks-Evolved"],
   ["/learning-r", "https://learning-r.nheer.io/#demo"],
   ["/learning-r/gh", "https://github.com/niklas-heer/learning-r"],
   ["/simpleshot", "https://simpleshot.nheer.io/#demo"],

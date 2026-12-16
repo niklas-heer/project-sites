@@ -31,6 +31,9 @@ for (const [path, { href }] of Object.entries(routes)) {
 }
 for (const path of [
   "/unknown",
+  "/pin?secret=ignored",
+  "/php7-check/scan",
+  "/tasks-evolved?task=ignored",
   "/learning-r?seed=7",
   "/simpleshot/upload",
   "/talks/unknown",

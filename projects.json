@@ -69,6 +69,45 @@
     "video": "https://youtu.be/xMgkaCNFiqE"
   },
   {
+    "slug": "pin",
+    "stack": ["JavaScript", "CoffeeScript", "HTML"],
+    "highlight": "Add your encrypted digits and one secret PIN column by column, dropping any carry.",
+    "title": "PIN Generator",
+    "category": "Apps",
+    "platforms": ["Browser"],
+    "summary": "Hide a PIN behind one secret PIN so you can write it on paper. Step through the digit math and preview a printable card.",
+    "action": "Try the math",
+    "demo": "https://pin.nheer.io/#demo",
+    "repo": "https://github.com/niklas-heer/pin-generator",
+    "story": "https://nheer.com/projects/pin-generator/"
+  },
+  {
+    "slug": "php7-check",
+    "stack": ["Docker", "Makefile", "PHP"],
+    "highlight": "The Docker image bundles PHPCompatibility, php7cc and PhpCodeFixer behind one Makefile.",
+    "title": "PHP7 Compatibility Checker",
+    "category": "Developer tools",
+    "platforms": ["macOS", "Linux"],
+    "summary": "Scan sample PHP 5 files across three migration tools, compare PHP 7.0 to 7.2 findings and toggle the migrated code.",
+    "action": "Scan a snippet",
+    "demo": "https://php7-check.nheer.io/#demo",
+    "repo": "https://github.com/niklas-heer/php7-compatibility-checker",
+    "story": "https://nheer.com/projects/php7-compatibility-checker/"
+  },
+  {
+    "slug": "tasks-evolved",
+    "stack": ["JavaScript", "CoffeeScript", "Chrome"],
+    "highlight": "The toolbar badge counts unfinished tasks across every list, not just the default.",
+    "title": "Google Tasks Evolved",
+    "category": "Apps",
+    "platforms": ["Browser"],
+    "summary": "Open a simulated Chrome popup with Google Tasks' canvas view. Check off tasks and watch the toolbar badge update.",
+    "action": "Open the popup",
+    "demo": "https://tasks-evolved.nheer.io/#demo",
+    "repo": "https://github.com/niklas-heer/Google-Tasks-Evolved",
+    "story": "https://nheer.com/projects/google-tasks-evolved/"
+  },
+  {
     "slug": "learning-r",
     "stack": ["R", "Jupyter", "JavaScript"],
     "highlight": "The original R notebook counted 68,587 hits in 100,000 draws.",

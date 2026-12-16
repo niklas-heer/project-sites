@@ -100,6 +100,12 @@ Use these addresses in a talk, video or README. Each opens the destination direc
 | [nheer.me/morrow](https://nheer.me/morrow) | Change the rules of the game |
 | [nheer.me/morrow/video](https://nheer.me/morrow/video) | Watch the Morrow video |
 | [nheer.me/morrow/gh](https://nheer.me/morrow/gh) | Open the Morrow repository |
+| [nheer.me/pin](https://nheer.me/pin) | Try PIN Generator |
+| [nheer.me/pin/gh](https://nheer.me/pin/gh) | Open the PIN Generator repository |
+| [nheer.me/php7-check](https://nheer.me/php7-check) | Scan a PHP 5 snippet |
+| [nheer.me/php7-check/gh](https://nheer.me/php7-check/gh) | Open the PHP7 Compatibility Checker repository |
+| [nheer.me/tasks-evolved](https://nheer.me/tasks-evolved) | Open the Google Tasks Evolved popup |
+| [nheer.me/tasks-evolved/gh](https://nheer.me/tasks-evolved/gh) | Open the Google Tasks Evolved repository |
 | [nheer.me/learning-r](https://nheer.me/learning-r) | Run the Learning R experiment |
 | [nheer.me/learning-r/gh](https://nheer.me/learning-r/gh) | Open the R notebooks |
 | [nheer.me/simpleshot](https://nheer.me/simpleshot) | Crop an illustrated desktop |

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240">
+  <defs>
+    <pattern id="diag" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M0 28 28 0" stroke="#9fd8c4" stroke-width="3"/>
+    </pattern>
+  </defs>
+  <rect width="640" height="240" fill="#c7f0e2"/>
+  <rect width="640" height="240" fill="url(#diag)"/>
+  <g stroke="#202945" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="132" y="28" width="384" height="44" rx="12" fill="#fffaf0"/>
+    <rect x="150" y="42" width="256" height="16" rx="8" fill="#dce6f7" stroke-width="4"/>
+    <rect x="448" y="36" width="30" height="28" rx="6" fill="#4f8ef7" stroke-width="4"/>
+    <path d="m456 50 5 5 10-10" fill="none" stroke="#fffaf0" stroke-width="4"/>
+    <rect x="466" y="48" width="26" height="20" rx="10" fill="#ff5a4f" stroke-width="4"/>
+    <rect x="166" y="84" width="320" height="132" rx="14" fill="#202945"/>
+    <rect x="158" y="76" width="320" height="132" rx="14" fill="#fffaf0"/>
+    <path d="M256 76v132" stroke="#202945"/>
+    <rect x="172" y="96" width="70" height="18" rx="6" fill="#dce6f7" stroke-width="4"/>
+    <rect x="172" y="126" width="70" height="18" rx="6" fill="#ffdf72" stroke-width="4"/>
+    <rect x="172" y="156" width="70" height="18" rx="6" fill="#dce6f7" stroke-width="4"/>
+    <rect x="278" y="96" width="22" height="22" rx="5" fill="#78cb95" stroke-width="4"/>
+    <path d="m283 107 4 4 8-9" fill="none" stroke="#202945" stroke-width="4"/>
+    <path d="M316 107h136" stroke="#202945" stroke-width="7"/>
+    <rect x="278" y="132" width="22" height="22" rx="5" fill="#fffaf0" stroke-width="4"/>
+    <path d="M316 143h118" stroke="#202945" stroke-width="7"/>
+    <rect x="278" y="168" width="22" height="22" rx="5" fill="#fffaf0" stroke-width="4"/>
+    <path d="M316 179h96" stroke="#202945" stroke-width="7"/>
+  </g>
+</svg>
