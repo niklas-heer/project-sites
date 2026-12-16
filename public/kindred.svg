@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240">
+  <defs>
+    <pattern id="seeds" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M4 13Q3 4 13 4Q13 13 4 13M21 21Q30 21 30 30Q21 30 21 21" fill="#dea085"/>
+    </pattern>
+    <g id="portrait">
+      <circle cy="5" r="44" fill="#392f41"/>
+      <circle r="44" fill="#fffae4"/>
+      <path d="M-29 26C-27 4 27 4 29 26Q0 51-29 26Z"/>
+      <circle cy="-9" r="16" fill="#fffae4"/>
+    </g>
+    <path id="leaf" d="M0 0Q-34 2-36-35Q-2-34 0 0Z" fill="#78ab81"/>
+  </defs>
+  <rect width="640" height="240" fill="#ffd7b8"/>
+  <rect width="640" height="240" fill="url(#seeds)"/>
+  <path d="M139 240C110 164 156-6 320-17C480-6 520 156 501 240" fill="#f3ac85"/>
+  <g stroke="#392f41" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M220 60H420M320 60V181M219 194Q318 216 320 147Q322 216 421 194" fill="none" stroke-width="6"/>
+    <use href="#portrait" x="226" y="60" fill="#8794db"/>
+    <use href="#portrait" x="414" y="60" fill="#eb927a"/>
+    <use href="#portrait" x="320" y="173" fill="#78ab81"/>
+    <use href="#leaf" x="248" y="197"/>
+    <use href="#leaf" x="280" y="184" transform="rotate(21 280 184)"/>
+    <g transform="translate(640 0) scale(-1 1)">
+      <use href="#leaf" x="248" y="197"/>
+      <use href="#leaf" x="280" y="184" transform="rotate(21 280 184)"/>
+    </g>
+    <path d="M320 80 298 59C280 38 310 25 320 44C330 25 360 38 342 59Z" fill="#e65851"/>
+    <path d="m144 89 6 16 16 6-16 6-6 16-6-16-16-6 16-6Zm352 0 6 16 16 6-16 6-6 16-6-16-16-6 16-6Z" fill="#fffae4"/>
+  </g>
+</svg>

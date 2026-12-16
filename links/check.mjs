@@ -31,6 +31,9 @@ for (const [path, { href }] of Object.entries(routes)) {
 }
 for (const path of [
   "/unknown",
+  "/tdx?task=ignored",
+  "/kindred/tree",
+  "/speed-comparison?language=ignored",
   "/focal?note=ignored",
   "/overhead-overdrive/video",
   "/shoalow?table=ignored",

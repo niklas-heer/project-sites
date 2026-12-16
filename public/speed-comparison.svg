@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240">
+  <defs>
+    <pattern id="stripes" width="28" height="28" patternTransform="rotate(32)" patternUnits="userSpaceOnUse">
+      <path stroke="#dea52c" stroke-width="3" d="M0 0V28"/>
+    </pattern>
+    <path id="tick" d="M0-66v9"/>
+  </defs>
+  <rect width="640" height="240" fill="#ffdb75"/>
+  <rect width="640" height="240" fill="url(#stripes)"/>
+  <g stroke="#272840" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(0 6) skewX(-12)">
+      <rect x="163" y="60" width="220" height="26" rx="12" fill="#ff8259"/>
+      <rect x="193" y="105" width="200" height="26" rx="12" fill="#ac96e0"/>
+      <rect x="228" y="150" width="175" height="26" rx="12" fill="#5ed5bc"/>
+      <path d="M135 73h-26m56 45h-46m82 45h-18m-24 0h-10"/>
+    </g>
+    <g transform="translate(371 131) rotate(12)">
+      <path d="M-10-81v-22h20v22m38 12 18-20 18 17-17 19" fill="#fffef0"/>
+      <rect x="-21" y="-115" width="42" height="18" rx="5" fill="#ff8259"/>
+      <circle cy="6" r="89" fill="#272840"/>
+      <circle r="89" fill="#ac96e0"/>
+      <circle r="74" fill="#fffeef"/>
+      <path d="M0 0V-71A71 71 0 0 1 61.5-35.5Z" fill="#ffaf7c" stroke="none"/>
+      <use href="#tick"/><use href="#tick" transform="rotate(45)"/><use href="#tick" transform="rotate(90)"/>
+      <use href="#tick" transform="rotate(135)"/><use href="#tick" transform="rotate(180)"/>
+      <use href="#tick" transform="rotate(225)"/><use href="#tick" transform="rotate(270)"/><use href="#tick" transform="rotate(315)"/>
+      <path d="M-4 0 48-30 3 6Z" fill="#ff8259"/>
+      <circle r="8" fill="#ff8259"/>
+    </g>
+    <path d="m492 62 17-15m-5 38 25-2m-27 27 18 9" fill="none"/>
+  </g>
+</svg>

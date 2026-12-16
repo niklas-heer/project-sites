@@ -59,6 +59,42 @@
     "video": "https://youtu.be/xMgkaCNFiqE"
   },
   {
+    "slug": "tdx",
+    "title": "tdx",
+    "category": "Developer tools",
+    "platforms": ["macOS", "Linux", "Windows"],
+    "summary": "Check off a task in the terminal and watch the matching line in todo.md change. Filter the list or undo the edit.",
+    "action": "Try the checklist",
+    "demo": "https://tdx.nheer.io/#demo",
+    "repo": "https://github.com/niklas-heer/tdx",
+    "story": "https://nheer.com/projects/tdx/",
+    "video": "https://youtu.be/Z2-yN1zXzK4"
+  },
+  {
+    "slug": "kindred",
+    "title": "Kindred",
+    "category": "Apps",
+    "platforms": ["Browser"],
+    "summary": "A family tree you can host yourself. Follow the branches of two fictional families and explore their stories.",
+    "action": "Explore the tree",
+    "demo": "https://kindred.nheer.io/",
+    "repo": "https://github.com/niklas-heer/kindred",
+    "story": "https://nheer.com/projects/kindred/",
+    "video": "https://youtu.be/UoeDqWzIjes"
+  },
+  {
+    "slug": "speed-comparison",
+    "title": "Speed comparison",
+    "category": "Languages",
+    "platforms": ["Browser"],
+    "summary": "How fast can different programs calculate π? Compare recorded times, inspect the code and check how each run was measured.",
+    "action": "Compare timings",
+    "demo": "https://speed-comparison.nheer.io/",
+    "repo": "https://github.com/niklas-heer/speed-comparison",
+    "story": "https://nheer.com/projects/speed-comparison/",
+    "video": "https://youtu.be/MXUVgy7btSo"
+  },
+  {
     "slug": "overhead-overdrive",
     "title": "Overhead Overdrive",
     "category": "Games",

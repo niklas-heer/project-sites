@@ -5,6 +5,15 @@ import { compile } from "./build.mjs";
 import worker from "./worker.mjs";
 
 const expected = new Map([
+  ["/tdx", "https://tdx.nheer.io/#demo"],
+  ["/tdx/video", "https://www.youtube.com/watch?v=Z2-yN1zXzK4"],
+  ["/tdx/gh", "https://github.com/niklas-heer/tdx"],
+  ["/kindred", "https://kindred.nheer.io/"],
+  ["/kindred/video", "https://www.youtube.com/watch?v=UoeDqWzIjes"],
+  ["/kindred/gh", "https://github.com/niklas-heer/kindred"],
+  ["/speed-comparison", "https://speed-comparison.nheer.io/"],
+  ["/speed-comparison/video", "https://www.youtube.com/watch?v=MXUVgy7btSo"],
+  ["/speed-comparison/gh", "https://github.com/niklas-heer/speed-comparison"],
   ["/focal", "https://focal.nheer.io/#demo"],
   ["/focal/video", "https://www.youtube.com/watch?v=RAGhqeU2rJ0"],
   ["/focal/gh", "https://github.com/niklas-heer/focal"],

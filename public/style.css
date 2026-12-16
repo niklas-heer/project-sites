@@ -457,6 +457,9 @@ details {
   }
 }
 @media (max-width: 375px) {
+  h2 {
+    font-size: 28px;
+  }
   nav svg {
     display: none;
   }

@@ -59,6 +59,15 @@ Use these addresses in a talk, video or README. Each opens the destination direc
 | [nheer.me/morrow](https://nheer.me/morrow) | Change the rules of the game |
 | [nheer.me/morrow/video](https://nheer.me/morrow/video) | Watch the Morrow video |
 | [nheer.me/morrow/gh](https://nheer.me/morrow/gh) | Open the Morrow repository |
+| [nheer.me/tdx](https://nheer.me/tdx) | Try the checklist in tdx |
+| [nheer.me/tdx/video](https://nheer.me/tdx/video) | Watch the tdx video |
+| [nheer.me/tdx/gh](https://nheer.me/tdx/gh) | Open the tdx repository |
+| [nheer.me/kindred](https://nheer.me/kindred) | Explore Kindred’s sample tree |
+| [nheer.me/kindred/video](https://nheer.me/kindred/video) | Watch the Kindred video |
+| [nheer.me/kindred/gh](https://nheer.me/kindred/gh) | Open the Kindred repository |
+| [nheer.me/speed-comparison](https://nheer.me/speed-comparison) | Compare benchmark results |
+| [nheer.me/speed-comparison/video](https://nheer.me/speed-comparison/video) | Watch the Speed comparison video |
+| [nheer.me/speed-comparison/gh](https://nheer.me/speed-comparison/gh) | Open the Speed comparison repository |
 | [nheer.me/focal](https://nheer.me/focal) | Review an edit in Focal |
 | [nheer.me/focal/video](https://nheer.me/focal/video) | Watch the Focal video |
 | [nheer.me/focal/gh](https://nheer.me/focal/gh) | Open the Focal repository |

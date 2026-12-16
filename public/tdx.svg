@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+      <path d="M32 0H0V32" fill="none" stroke="#61aaa2" stroke-width="2"/>
+    </pattern>
+    <rect id="pane" x="-142" y="-86" width="284" height="172" rx="14"/>
+  </defs>
+  <rect width="640" height="240" fill="#9ce3ce"/>
+  <rect width="640" height="240" fill="url(#grid)"/>
+  <g stroke="#152d3b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(308 118) rotate(-6)">
+      <use href="#pane" x="-5" y="7" fill="#152d3b"/>
+      <use href="#pane" fill="#203f4a"/>
+      <path d="M-142-50V-72Q-142-86-128-86H128Q142-86 142-72V-50Z" fill="#fffbed"/>
+      <path d="M-121-68h1m13 0h1m13 0h1" stroke-width="8"/>
+      <g stroke="#8be7bf" fill="none">
+        <path d="M-108-28h-8v19h8m26-19h8v19h-8m-19-16 12 13m0-13-12 13"/>
+        <path d="M-50-19H69"/>
+      </g>
+      <rect x="-128" y="0" width="256" height="35" rx="5" stroke="none" fill="#ffda75"/>
+      <path d="M-108 8h-8v19h8m26-19h8v19h-8m32-10H40M58 9v17" fill="none"/>
+      <path d="M-108 46h-8v19h8m26-19h8v19h-8m32-10H9" stroke="#e5f5ec" fill="none"/>
+    </g>
+    <g transform="translate(442 162) rotate(12)">
+      <rect x="-43" y="-36" width="85" height="85" rx="20" fill="#152d3b"/>
+      <rect x="-43" y="-43" width="85" height="85" rx="20" fill="#fcfff3"/>
+      <path d="m-23 0 16 17 30-36" fill="none" stroke="#157968" stroke-width="12"/>
+    </g>
+    <path d="m127 72-20-9m32-7-10-19m356 18 18-13m-10 34 22-1" fill="none"/>
+  </g>
+</svg>
