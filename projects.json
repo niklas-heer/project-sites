@@ -69,6 +69,47 @@
     "video": "https://youtu.be/xMgkaCNFiqE"
   },
   {
+    "slug": "sceno",
+    "stack": ["Go", "KDL"],
+    "highlight": "Sceno checks a suggested repair before you accept the change.",
+    "title": "Sceno",
+    "category": "Developer tools",
+    "platforms": ["macOS", "Linux"],
+    "summary": "Drag a yellow note over the Orders database. Review the suggested move in KDL, apply it and download the SVG.",
+    "action": "Repair a diagram",
+    "demo": "https://sceno.nheer.io/#demo",
+    "repo": "https://github.com/niklas-heer/sceno",
+    "story": "https://nheer.com/projects/sceno/"
+  },
+  {
+    "slug": "takewise",
+    "stack": ["Rust", "GPUI", "whisper.cpp"],
+    "highlight": "Takewise checks each line on your Mac and exports one synced track.",
+    "title": "Takewise",
+    "category": "Apps",
+    "platforms": ["macOS"],
+    "summary": "Record voiceover to picture on a Mac. Listen to two takes of the same line, spot the missing word and choose one to keep.",
+    "action": "Compare takes",
+    "demo": "https://takewise.nheer.io/#demo",
+    "repo": "https://github.com/niklas-heer/takewise",
+    "story": "https://nheer.com/projects/takewise/",
+    "video": "https://youtu.be/6kujiHjqDhg"
+  },
+  {
+    "slug": "vrdx",
+    "stack": ["Rust", "Markdown", "TOML"],
+    "highlight": "The graph comes from the Markdown files, so it travels with your Git repo.",
+    "title": "vrdx",
+    "category": "Developer tools",
+    "platforms": ["macOS", "Linux"],
+    "summary": "Follow a decision from the original proposal to its replacement. Open the Markdown records to see why the team changed course.",
+    "action": "Trace a decision",
+    "demo": "https://vrdx.nheer.io/#demo",
+    "repo": "https://github.com/niklas-heer/vrdx",
+    "story": "https://nheer.com/projects/vrdx/",
+    "video": "https://vrdx.nheer.io/#video"
+  },
+  {
     "slug": "tdx",
     "stack": ["Go", "Bubble Tea"],
     "highlight": "Type 3j to jump three tasks, then press Space to check one off.",

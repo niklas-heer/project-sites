@@ -1,0 +1,27 @@
+<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="film" width="31" height="23" patternUnits="userSpaceOnUse">
+      <rect x="5" y="4" width="20" height="15" rx="3" fill="#ffd65d"/>
+    </pattern>
+    <path id="voice" d="M0 0v4m13-13v21m13-30v36m13-50v64m13-46v28m13-19v10m13-27v44m13-65v86m13-73v60m13-49v38m13-26v14m13-9v4"/>
+  </defs>
+  <rect width="640" height="240" fill="#ffd65d"/>
+  <g transform="translate(320 120) rotate(-6)">
+    <rect x="-380" y="-69" width="760" height="138" fill="#252532"/>
+    <path d="M-380-69h760v23h-760zM-380 46h760v23h-760z" fill="url(#film)"/>
+    <g stroke="#fff1ba" stroke-width="6" stroke-linecap="round">
+      <use href="#voice" transform="translate(-231 0) scale(1 .8)"/>
+      <use href="#voice" transform="translate(231 0) scale(-1 .8)"/>
+      <use href="#voice" transform="translate(252 0) scale(1 .5)"/>
+      <use href="#voice" transform="translate(-252 0) scale(-1 .5)"/>
+    </g>
+  </g>
+  <g transform="translate(320 120) rotate(8)" stroke="#252532" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cy="6" r="94" fill="#252532"/>
+    <circle r="94" fill="#ff805c"/>
+    <circle r="82" fill="none" stroke="#ffb28d" stroke-width="3"/>
+    <path d="M-45-7v8a45 45 0 0 0 90 0v-8M0 47v15m-23 0h46" fill="none" stroke-width="8"/>
+    <rect x="-29" y="-63" width="58" height="93" rx="29" fill="#fffbeb"/>
+    <path d="M-29-35h15m-15 15h15m-15 15h15m43-30H14m15 15H14M29-5H14" fill="none"/>
+  </g>
+</svg>

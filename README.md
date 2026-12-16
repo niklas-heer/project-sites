@@ -71,6 +71,14 @@ Use these addresses in a talk, video or README. Each opens the destination direc
 | [nheer.me/morrow](https://nheer.me/morrow) | Change the rules of the game |
 | [nheer.me/morrow/video](https://nheer.me/morrow/video) | Watch the Morrow video |
 | [nheer.me/morrow/gh](https://nheer.me/morrow/gh) | Open the Morrow repository |
+| [nheer.me/sceno](https://nheer.me/sceno) | Repair a diagram in Sceno |
+| [nheer.me/sceno/gh](https://nheer.me/sceno/gh) | Open the Sceno repository |
+| [nheer.me/takewise](https://nheer.me/takewise) | Compare takes in Takewise |
+| [nheer.me/takewise/video](https://nheer.me/takewise/video) | Watch the Takewise video |
+| [nheer.me/takewise/gh](https://nheer.me/takewise/gh) | Open the Takewise repository |
+| [nheer.me/vrdx](https://nheer.me/vrdx) | Trace a decision in vrdx |
+| [nheer.me/vrdx/video](https://nheer.me/vrdx/video) | Watch the vrdx video |
+| [nheer.me/vrdx/gh](https://nheer.me/vrdx/gh) | Open the vrdx repository |
 | [nheer.me/tdx](https://nheer.me/tdx) | Try the checklist in tdx |
 | [nheer.me/tdx/video](https://nheer.me/tdx/video) | Watch the tdx video |
 | [nheer.me/tdx/gh](https://nheer.me/tdx/gh) | Open the tdx repository |

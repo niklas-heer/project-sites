@@ -1,0 +1,28 @@
+<svg viewBox="0 0 640 240" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <pattern id="lines" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+      <path d="M0 0v22" stroke="#c1a8e7" stroke-width="4"/>
+    </pattern>
+    <g id="record">
+      <path d="M-53-66h70l36 36V69H-53Z" fill="#302347" transform="translate(-3 6)"/>
+      <path d="M-53-66h70l36 36V69H-53Z" fill="#fffcef"/>
+      <path d="M17-66v36h36" fill="#b397ec"/>
+      <path d="M-33-40h26M-33-9h65M-33 10h65M-33 29H3" fill="none"/>
+    </g>
+  </defs>
+  <rect width="640" height="240" fill="#e1cffb"/>
+  <rect width="640" height="240" fill="url(#lines)"/>
+  <g stroke="#302347" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 143h221q44 0 44-44t44-44h41m-91 70q12 60 51 60h244" fill="none" stroke-dasharray="9 12"/>
+    <path d="M219 143h42q44 0 44-44t44-44h66m-13-13 13 13-13 13" fill="none" stroke-width="8"/>
+    <circle cx="295" cy="131" r="13" fill="#f7ad5b"/>
+    <circle cx="375" cy="185" r="10" fill="#fffcef"/>
+    <use href="#record" transform="translate(197 131) rotate(-10)"/>
+    <use href="#record" transform="translate(461 101) rotate(9)"/>
+    <circle cx="227" cy="173" r="26" fill="#ff9678"/>
+    <path d="m216 175 22-4" stroke-width="8"/>
+    <circle cx="488" cy="152" r="34" fill="#302347"/>
+    <circle cx="488" cy="147" r="34" fill="#7ae2a0"/>
+    <path d="m472 146 12 12 21-25" fill="none" stroke-width="8"/>
+  </g>
+</svg>

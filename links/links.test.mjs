@@ -5,6 +5,14 @@ import { compile } from "./build.mjs";
 import worker from "./worker.mjs";
 
 const expected = new Map([
+  ["/sceno", "https://sceno.nheer.io/#demo"],
+  ["/sceno/gh", "https://github.com/niklas-heer/sceno"],
+  ["/takewise", "https://takewise.nheer.io/#demo"],
+  ["/takewise/video", "https://www.youtube.com/watch?v=6kujiHjqDhg"],
+  ["/takewise/gh", "https://github.com/niklas-heer/takewise"],
+  ["/vrdx", "https://vrdx.nheer.io/#demo"],
+  ["/vrdx/video", "https://vrdx.nheer.io/#video"],
+  ["/vrdx/gh", "https://github.com/niklas-heer/vrdx"],
   ["/tdx", "https://tdx.nheer.io/#demo"],
   ["/tdx/video", "https://www.youtube.com/watch?v=Z2-yN1zXzK4"],
   ["/tdx/gh", "https://github.com/niklas-heer/tdx"],
