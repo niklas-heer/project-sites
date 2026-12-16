@@ -27,6 +27,24 @@ test("the built page links directly to the reviewed projects without scripts", (
   );
 });
 
+test("all cards have a native disclosure with escaped facts and platforms", () => {
+  const html = build(projects);
+  assert.equal(html.match(/<details class="facts">/g)?.length, projects.length);
+  for (const p of projects) {
+    const card = html.split('<article id="' + p.slug + '"')[1].split("</article>")[0];
+    assert.ok(card.includes("Details<span") && card.includes(p.stack.join(" · ")));
+    assert.ok(card.includes(p.platforms.join(" · ")));
+  }
+  const first = projects[0];
+  const sample = build([{ ...first, highlight: "<i> & facts", stack: ["A&B"] }]);
+  assert.ok(sample.includes("&lt;i&gt; &amp; facts"));
+  assert.ok(sample.includes("A&amp;B"));
+  for (const stack of [undefined, [], [""], "Rust", ["a", "b", "c", "d"]])
+    assert.throws(() => build([{ ...first, stack }]), /stack/);
+  for (const highlight of [undefined, "", "a".repeat(91)])
+    assert.throws(() => build([{ ...first, highlight }]), /highlight/i);
+});
+
 test("old links keep their path and query on the personal site", async () => {
   for (const path of [
     "/posts/?ref=test",

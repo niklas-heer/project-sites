@@ -19,9 +19,21 @@ Open the local address Wrangler prints. The build uses Node.js built-ins. It wri
 
 Run `mise run ci` with Docker running for the same Linux check as GitHub Actions. The tests reject duplicate slugs, check links in the generated HTML and exercise the Worker with synthetic requests.
 
+## Card details
+
+Hover over a card or tab to its links to see a project fact, the tools behind it and the supported platforms. Escape closes the panel. On a phone, tap **Details**. This disclosure also works without JavaScript. Opening it sends no tracking request.
+
+To test the built cards in Chromium and WebKit, run the following after `mise run check`. The browser checks use the local build and block outside requests.
+
+```sh
+npm install --prefix browser --no-save --package-lock=false playwright@1.63.0
+browser/node_modules/.bin/playwright install chromium webkit
+node browser/cards.mjs
+```
+
 ## Add a project
 
-1. Add the entry to [projects.json](projects.json) and a 640 by 240 SVG in `public/<slug>.svg`. Use a short action such as “Replay the sale”. List platforms for the software itself. The browser demo runs independently.
+1. Add the entry to [projects.json](projects.json) and a 640 by 240 SVG in `public/<slug>.svg`. Use a short action such as “Replay the sale”. Give every card a `highlight` of up to 90 characters that adds a useful fact or shortcut to the summary. In `stack`, name one to three technologies used in the project. List platforms for the software itself. The browser demo runs independently.
 2. Add `demo-<slug>` to the private receiver’s allowed events and report labels. Deploy the receiver first. Add the same event to [worker.mjs](worker.mjs).
 3. Run the checks and open every link, including the demo’s fragment. Tab through both layouts at desktop and phone widths. Combine Databases with WebAssembly to test the empty result and reset. Block `/_events/*` and confirm the demos still open.
 

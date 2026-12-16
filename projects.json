@@ -1,6 +1,8 @@
 [
   {
     "slug": "yearwood",
+    "stack": ["Rust", "redb", "Morrow"],
+    "highlight": "One rule gives a buyer all three seats. Another gives three buyers one each.",
     "title": "Yearwood",
     "category": "Databases",
     "platforms": ["macOS", "Linux"],
@@ -12,6 +14,8 @@
   },
   {
     "slug": "zeile",
+    "stack": ["Rust", "Morrow"],
+    "highlight": "The file switcher is itself a plugin. You can change it inside Zeile.",
     "title": "Zeile",
     "category": "Developer tools",
     "platforms": ["macOS", "Linux"],
@@ -24,6 +28,8 @@
   },
   {
     "slug": "focal",
+    "stack": ["Rust", "GPUI"],
+    "highlight": "Focal turns your margin notes into one prompt you can copy to your agent.",
     "title": "Focal",
     "category": "Developer tools",
     "platforms": ["macOS", "Linux"],
@@ -36,6 +42,8 @@
   },
   {
     "slug": "zdeck",
+    "stack": ["Rust", "Ratatui"],
+    "highlight": "Compare two runs side by side to see which errors disappeared.",
     "title": "zdeck",
     "category": "Developer tools",
     "platforms": ["macOS", "Linux"],
@@ -48,6 +56,8 @@
   },
   {
     "slug": "morrow",
+    "stack": ["Rust", "WebAssembly"],
+    "highlight": "Change a single rule in the demo and two survivors can become five.",
     "title": "Morrow",
     "category": "Languages",
     "platforms": ["macOS", "Linux", "WebAssembly"],
@@ -60,6 +70,8 @@
   },
   {
     "slug": "tdx",
+    "stack": ["Go", "Bubble Tea"],
+    "highlight": "Type 3j to jump three tasks, then press Space to check one off.",
     "title": "tdx",
     "category": "Developer tools",
     "platforms": ["macOS", "Linux", "Windows"],
@@ -72,6 +84,8 @@
   },
   {
     "slug": "kindred",
+    "stack": ["TypeScript", "React", "SQLite"],
+    "highlight": "Take your tree with you as a Markdown archive or a GEDCOM file.",
     "title": "Kindred",
     "category": "Apps",
     "platforms": ["Browser"],
@@ -84,6 +98,8 @@
   },
   {
     "slug": "speed-comparison",
+    "stack": ["Python", "Dagger", "Astro"],
+    "highlight": "Every program uses the same formula. Switch compilers to see what changes.",
     "title": "Speed comparison",
     "category": "Languages",
     "platforms": ["Browser"],
@@ -96,6 +112,8 @@
   },
   {
     "slug": "overhead-overdrive",
+    "stack": ["TypeScript", "Three.js"],
+    "highlight": "On a phone, turn on tilt steering and hold GO to drive.",
     "title": "Overhead Overdrive",
     "category": "Games",
     "platforms": ["Browser"],
@@ -107,6 +125,8 @@
   },
   {
     "slug": "shoalow",
+    "stack": ["Svelte", "TypeScript"],
+    "highlight": "Your browser only learns what a hidden card is when it turns over.",
     "title": "Shoalow",
     "category": "Games",
     "platforms": ["Browser"],

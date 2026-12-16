@@ -21,6 +21,7 @@ const icon = (name) =>
 const required = [
   "title",
   "summary",
+  "highlight",
   "category",
   "action",
   "slug",
@@ -47,6 +48,15 @@ export function validate(projects) {
       )
     )
       throw Error("Invalid platforms");
+    if (
+      !Array.isArray(p.stack) ||
+      !p.stack.length ||
+      p.stack.length > 3 ||
+      !p.stack.every((s) => typeof s === "string" && s.trim())
+    )
+      throw Error("Invalid stack for " + p.slug);
+    if (p.highlight.length > 90)
+      throw Error("Highlight exceeds 90 characters for " + p.slug);
     for (const key of [
       "repo",
       "demo",
@@ -74,7 +84,19 @@ function card(p) {
   const link = (href, event, label, symbol) =>
     `<a href="${escape(href)}" data-action="${event}" aria-label="${escape(p.title)} ${label}">${icon(symbol)}${label}</a>`;
   return `<article id="${p.slug}" data-category="${escape(p.category)}" data-platforms="${escape(p.platforms.join("|"))}">
-   <a class="art" ${demo} tabindex="-1" aria-hidden="true"><img src="/catalogue/${p.slug}.svg" alt="" width="640" height="240"></a>
+   <div class="cover">
+    <a class="art" ${demo} tabindex="-1" aria-hidden="true"><img src="/catalogue/${p.slug}.svg" alt="" width="640" height="240"></a>
+    <details class="facts">
+     <summary>Details<span class="sr"> for ${escape(p.title)}</span>${icon("plus")}</summary>
+     <div class="sheet">
+      <p>${escape(p.highlight)}</p>
+      <div class="specs">
+       <span>${icon("layers")}<span class="sr">Built with </span>${escape(p.stack.join(" · "))}</span>
+       <span>${icon("screen")}<span class="sr">Runs on </span>${escape(p.platforms.join(" · "))}</span>
+      </div>
+     </div>
+    </details>
+   </div>
    <div class="detail">
     <div class="title"><h2>${escape(p.title)}</h2><span>${escape(p.category)}</span></div>
     <p>${escape(p.summary)}</p>

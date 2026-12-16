@@ -76,3 +76,49 @@ for (const button of layouts)
   };
 one(".tools").hidden = false;
 render();
+
+// A preview follows the pointer or keyboard focus. A tap or key press on
+// the native disclosure works independently, including without JavaScript.
+const compact = matchMedia("(max-width: 760px)");
+let timer;
+for (const card of cards) {
+  const details = card.querySelector(".facts");
+
+  function show() {
+    if (details.open || card.hidden || (compact.matches && card.closest(".list")))
+      return;
+    details.open = true;
+    details.dataset.preview = "";
+  }
+  function hide() {
+    clearTimeout(timer);
+    if (details.hasAttribute("data-preview")) details.open = false;
+    delete details.dataset.preview;
+  }
+  card.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse") timer = setTimeout(show, 170);
+  });
+  card.addEventListener("pointerleave", () => {
+    clearTimeout(timer);
+    if (!card.querySelector(":focus-visible")) hide();
+  });
+  card.addEventListener("focusin", (event) => {
+    if (event.target.matches("a:focus-visible")) show();
+  });
+  card.addEventListener("focusout", (event) => {
+    if (!card.contains(event.relatedTarget) && !card.matches(":hover")) hide();
+  });
+  details.querySelector("summary").addEventListener("click", () => {
+    clearTimeout(timer);
+    delete details.dataset.preview;
+  });
+}
+
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  clearTimeout(timer);
+  for (const details of document.querySelectorAll(".facts[open]")) {
+    details.open = false;
+    delete details.dataset.preview;
+  }
+});
