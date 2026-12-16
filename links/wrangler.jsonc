@@ -1,0 +1,10 @@
+{
+  "name": "nheer-short-links",
+  "compatibility_date": "2026-12-01",
+  "main": "./worker.mjs",
+  "workers_dev": true,
+  "preview_urls": false,
+  "ratelimits": [
+    { "name": "LIMIT", "namespace_id": "16122027", "simple": { "limit": 120, "period": 60 } }
+  ]
+}

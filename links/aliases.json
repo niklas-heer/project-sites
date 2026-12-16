@@ -1,0 +1,6 @@
+[
+  { "path": "/yearwood", "target": "demo" },
+  { "path": "/zeile", "target": "demo" },
+  { "path": "/zeile/video", "target": "video" },
+  { "path": "/zeile/gh", "target": "repo" }
+]

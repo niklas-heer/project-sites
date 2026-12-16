@@ -42,3 +42,24 @@ Cloudflare serves the static homepage and assets on the `nheer.io/*` route. The 
 ## Counters
 
 The production page sends fixed action names to its own Worker. The private receiver stores daily totals. Each action can count once per page load. Demo clicks have separate counts by destination. Filter use, source clicks, write-ups and videos have one count each across the page. No filter values, URLs or visitor IDs go to the receiver. Local previews, browser automation, Do Not Track and Global Privacy Control skip counting.
+
+## Short links
+
+Use these addresses in a talk, video or README. Each opens the destination directly.
+
+| Short link | Destination |
+| --- | --- |
+| [nheer.me/yearwood](https://nheer.me/yearwood) | Replay the ticket sale |
+| [nheer.me/zeile](https://nheer.me/zeile) | Try the file switcher |
+| [nheer.me/zeile/video](https://nheer.me/zeile/video) | Watch the Zeile video on YouTube |
+| [nheer.me/zeile/gh](https://nheer.me/zeile/gh) | Open the Zeile repository |
+
+Keep a published alias with its original project. Edit [aliases.json](links/aliases.json) to select a project’s demo, video or repository. The build looks up the current destination in [projects.json](projects.json). It generates a Cloudflare `_redirects` file and a matching route table in `links/dist/`. The Worker uses the table so it can reject queries and report daily counts. Only the Worker deploys. The catalogue has its own release command.
+
+1. For a new alias, add its event to the private receiver and update the [expected destinations](links/links.test.mjs). Deploy the receiver first. Keep aliases explicit. Never accept a destination from a visitor.
+2. Run `mise run links:check`. Review `links/dist/_redirects` and open each changed destination. Verify that fragments still land on the interactive section.
+3. Set `COUNTER_SERVICE` to the Worker that exposes `ShortLinkMetrics`. Run `mise run links:publish` to deploy just the short links, then `mise run links:verify` to check public responses. Roll back by publishing the last working revision.
+
+Netlify keeps the root redirect to nheer.com and sends www to the bare domain. It forwards other paths internally to the Cloudflare Worker. Both slash variants return 302. Unknown aliases and aliases with query parameters return 404. See the [routing decision](decisions/2026-12-16_011147474_keep-nheer-me-short-links-stable-and-deploy-them-separately.md).
+
+The Worker counts browser navigations by alias and UTC day. Repeat visits can count again. Browsers that omit navigation headers go uncounted. The counter receives a fixed event name and no request data. The Worker skips HEAD requests, known crawlers, prefetches, Do Not Track and Global Privacy Control. A counter outage leaves the redirect usable.

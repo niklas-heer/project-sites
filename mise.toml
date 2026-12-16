@@ -6,7 +6,7 @@ dagger = "0.21.9"
 run = "node build.mjs"
 
 [tasks.check]
-run = ["node --check public/app.js", "node build.mjs", "node --test catalogue.test.mjs"]
+run = ["node --check public/app.js", "node build.mjs", "node links/build.mjs", "node --test catalogue.test.mjs links/links.test.mjs"]
 
 [tasks.dev]
 depends = ["build"]
@@ -18,3 +18,14 @@ run = ["node config.mjs production", "npx wrangler@4.173.1 deploy --config .wran
 
 [tasks.ci]
 run = "dagger call check"
+
+[tasks."links:check"]
+run = ["node links/build.mjs", "node --test links/links.test.mjs"]
+
+[tasks."links:publish"]
+depends = ["links:check"]
+run = ["node links/config.mjs", "npx wrangler@4.173.1 deploy --config .wrangler/short-links.json"]
+
+[tasks."links:verify"]
+depends = ["links:check"]
+run = "node links/check.mjs"

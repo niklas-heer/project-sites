@@ -2,7 +2,7 @@
 type ProjectSites {
   pub source: Directory! @defaultPath("/") @ignorePatterns([
     "*", "!index.html", "!public", "!_headers", "!projects.json",
-    "!build.mjs", "!worker.mjs", "!catalogue.test.mjs",
+    "!build.mjs", "!worker.mjs", "!catalogue.test.mjs", "!links", "links/dist", "links/.wrangler",
   ])
 
   pub check: String! {
@@ -12,7 +12,8 @@ type ProjectSites {
       .withDirectory("/site", source)
       .withExec(["node", "--check", "public/app.js"])
       .withExec(["node", "build.mjs"])
-      .withExec(["node", "--test", "catalogue.test.mjs"])
+      .withExec(["node", "links/build.mjs"])
+      .withExec(["node", "--test", "catalogue.test.mjs", "links/links.test.mjs"])
       .stdout
   }
 }

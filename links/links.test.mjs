@@ -1,0 +1,132 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { compile } from "./build.mjs";
+import worker from "./worker.mjs";
+
+const expected = new Map([
+  ["/yearwood", "https://yearwood.nheer.io/#demo"],
+  ["/zeile", "https://zeile.nheer.com/#studio"],
+  ["/zeile/video", "https://www.youtube.com/watch?v=-THCfU3mV8U"],
+  ["/zeile/gh", "https://github.com/niklas-heer/zeile"],
+]);
+
+function dispatch(
+  path,
+  { method = "GET", headers = {}, success = true, offline = false } = {},
+) {
+  const calls = [];
+  const tasks = [];
+  const req = new Request("https://nheer.me" + path, {
+    method,
+    headers: {
+      "X-Short-Link-Host": "nheer.me",
+      "Sec-Fetch-Mode": "navigate",
+      "Sec-Fetch-Dest": "document",
+      ...headers,
+    },
+  });
+  const res = worker.fetch(
+    req,
+    {
+      LIMIT: { limit: async () => ({ success }) },
+      COUNTERS: {
+        record: async (event) => {
+          if (offline) throw Error("unavailable");
+          calls.push(event);
+        },
+      },
+    },
+    { waitUntil: (promise) => tasks.push(promise) },
+  );
+  return Promise.all(tasks).then(() => ({ res, calls }));
+}
+
+test("the Worker and generated redirect list agree on both spellings of every link", async () => {
+  const actual = readFileSync(
+    new URL("./dist/_redirects", import.meta.url),
+    "utf8",
+  )
+    .trim()
+    .split("\n");
+  assert.equal(actual.length, expected.size * 2);
+  for (const [path, href] of expected)
+    for (const suffix of ["", "/"]) {
+      const { res, calls } = await dispatch(path + suffix);
+      assert.equal(res.status, 302);
+      assert.equal(res.headers.get("Location"), href);
+      assert.match(res.headers.get("Cache-Control"), /no-store/);
+      assert.deepEqual(calls, ["short-" + path.slice(1).replaceAll("/", "-")]);
+      assert.ok(actual.includes(path + suffix + " " + href + " 302"));
+    }
+});
+
+test("reject unknown or ambiguous requests without counting", async () => {
+  for (const path of [
+    "/unknown",
+    "/Zeile",
+    "/zeile//",
+    "/zeile/more",
+    "/zeile%2Fgh",
+    "/zeile?url=https://example.com",
+    "/zeile/video?v=other",
+    "/yearwood/?next=other",
+  ]) {
+    const { res, calls } = await dispatch(path);
+    assert.equal(res.status, 404, path);
+    assert.equal(res.headers.get("Location"), null);
+    assert.deepEqual(calls, []);
+  }
+  const { res, calls } = await dispatch("/yearwood", { method: "POST" });
+  assert.equal(res.status, 405);
+  assert.deepEqual(calls, []);
+});
+
+test("redirect without counting on privacy signals, automated traffic or counter failure", async () => {
+  for (const options of [
+    { method: "HEAD" },
+    { headers: { "Sec-Fetch-Mode": "", "Sec-Fetch-Dest": "" } },
+    { headers: { "Sec-Fetch-Mode": "cors" } },
+    { headers: { "Sec-Fetch-Dest": "image" } },
+    { success: false },
+    { offline: true },
+    ...[
+      { DNT: "1" },
+      { "Sec-GPC": "1" },
+      { "User-Agent": "ExampleBot" },
+      { Purpose: "prefetch" },
+      { "Sec-Purpose": "prefetch;prerender" },
+      { "X-Short-Link-Host": "preview" },
+    ].map((headers) => ({ headers })),
+  ]) {
+    const { res, calls } = await dispatch("/yearwood", options);
+    assert.equal(res.status, 302);
+    assert.equal(res.headers.get("Location"), expected.get("/yearwood"));
+    assert.deepEqual(calls, []);
+  }
+});
+
+test("reject duplicate names, unknown targets, unsafe URLs and loops at build time", () => {
+  const alias = { path: "/yearwood", target: "demo" };
+  assert.throws(() => compile([alias, alias]), /Duplicate/);
+  for (const path of [
+    "/",
+    "/yearwood/",
+    "//yearwood",
+    "/missing",
+    "/yearwood/gh",
+    "/yearwood/next",
+  ])
+    assert.throws(() => compile([{ ...alias, path }]));
+  for (const demo of [
+    "https://nheer.me/zeile",
+    "https://WWW.NHEER.ME./other",
+    "https://nheer-short-links.niklas-heer.workers.dev/zeile",
+    "javascript:alert(1)",
+    "http://example.org",
+    "https://a@b.test/",
+    "https://example.org/\n/next",
+  ]) {
+    assert.throws(() => compile([alias], [{ slug: "yearwood", demo }]));
+  }
+});

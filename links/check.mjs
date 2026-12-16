@@ -1,0 +1,38 @@
+// Exercise the deployed proxy with HEAD so checks do not increment counters.
+import assert from "node:assert/strict";
+import routes from "./dist/routes.json" with { type: "json" };
+const origin = new URL(process.argv[2] || "https://nheer.me");
+if (
+  origin.protocol !== "https:" ||
+  origin.port ||
+  origin.username ||
+  origin.password
+)
+  throw Error("Use an HTTPS origin");
+async function check(path, status, target = null, host = origin) {
+  const res = await fetch(new URL(path, host), {
+    method: "HEAD",
+    headers: { DNT: "1" },
+    redirect: "manual",
+    signal: AbortSignal.timeout(15000),
+  });
+  assert.equal(res.status, status, path);
+  assert.equal(res.headers.get("location"), target, path);
+  console.log(status, path, target || "");
+}
+await check("/", 301, "https://nheer.com/");
+await check("/?ref=test", 301, "https://nheer.com/?ref=test");
+for (const [path, { href }] of Object.entries(routes)) {
+  await check(path, 302, href);
+  await check(path + "/", 302, href);
+}
+for (const path of [
+  "/unknown",
+  "/zeile/other",
+  "/zeile?url=https://example.org",
+  "/zeile/video?v=other",
+])
+  await check(path, 404);
+if (origin.hostname === "nheer.me")
+  for (const path of ["/", "/yearwood", "/zeile/gh", "/?ref=test"])
+    await check(path, 301, "https://nheer.me" + path, "https://www.nheer.me");
