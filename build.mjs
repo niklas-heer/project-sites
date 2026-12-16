@@ -97,7 +97,7 @@ function card(p) {
   const demo = `href="${escape(p.demo)}" data-action="demo-${p.slug}"`;
   const link = (href, event, label, symbol) =>
     `<a href="${escape(href)}" data-action="${event}" aria-label="${escape(p.title)} ${label}">${icon(symbol)}${label}</a>`;
-  return `<article id="${p.slug}" data-category="${escape(p.category)}" data-platforms="${escape(p.platforms.join("|"))}">
+  return `<article id="${p.slug}" data-category="${escape(p.category)}" data-stack="${escape(p.stack.join(" "))}" data-platforms="${escape(p.platforms.join("|"))}">
    <div class="cover">
     <a class="art" ${demo} tabindex="-1" aria-hidden="true"><img src="/catalogue/${p.slug}.svg" alt="" width="640" height="240"></a>
     <details class="facts">
@@ -127,7 +127,7 @@ export function build(projects) {
   const platforms = unique(projects.flatMap((p) => p.platforms));
   const groups = ["", ...categories].map(
     (c) =>
-      `<button data-filter="${escape(c)}" aria-pressed="${!c}">${escape(c || "All projects")}</button>`,
+      `<button data-filter="${escape(c)}" aria-pressed="${!c}">${escape(c || "All")}</button>`,
   );
   const options = platforms.map((s) => `<option>${escape(s)}</option>`);
   return readFileSync("index.html", "utf8")

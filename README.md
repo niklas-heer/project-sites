@@ -19,6 +19,12 @@ Open the local address Wrangler prints. The build uses Node.js built-ins. It wri
 
 Run `mise run ci` with Docker running for the same Linux check as GitHub Actions. The tests reject duplicate slugs, check links in the generated HTML and exercise the Worker with synthetic requests.
 
+## Find a project
+
+Search by name, description, technology or platform. Try `Rust Linux` to find projects that match both words. Combine search with **With video**, a platform and a category. Each category shows how many matches it has. Click the active category again to remove it, or use **Clear filters** to start over.
+
+The grid fits up to four cards per row. Compact grid fits up to five. List view puts one project on each row. The monitor button follows the browser’s light or dark preference. The sun and moon override it. The browser remembers those choices locally. Search text stays on the page and never goes to the counter.
+
 ## Card details
 
 Hover over a card or tab to its links to see a project fact, the tools behind it and the supported platforms. Escape closes the panel. On a phone, tap **Details**. This disclosure also works without JavaScript. Opening it sends no tracking request.

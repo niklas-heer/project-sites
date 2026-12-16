@@ -32,48 +32,117 @@ document.addEventListener("click", (e) => {
 });
 
 const one = (selector) => document.querySelector(selector);
-const cards = [...document.querySelectorAll("article")];
+const root = document.documentElement;
+const grid = one(".cards");
 const categories = [...document.querySelectorAll("[data-filter]")];
-const layouts = [...document.querySelectorAll("[data-layout]")];
 const platform = one("select");
+const search = one("input[type=search]");
+const video = one("#video");
 let category = "";
+
+function preference(group, key, initial, apply) {
+  const buttons = [...group.querySelectorAll("button")];
+  const storageKey = "catalogue." + key;
+  function select(value) {
+    for (const button of buttons)
+      button.setAttribute("aria-pressed", button.dataset[key] === value);
+    apply(value);
+  }
+  let saved;
+  try {
+    saved = localStorage.getItem(storageKey);
+  } catch { /* Use the default when storage is disabled. */ }
+  select(buttons.some(b => b.dataset[key] === saved) ? saved : initial);
+  for (const button of buttons) {
+    button.onclick = () => {
+      const value = button.dataset[key];
+      select(value);
+      try {
+        if (value === initial) localStorage.removeItem(storageKey);
+        else localStorage.setItem(storageKey, value);
+      } catch { /* Keep the choice for this page. */ }
+    };
+  }
+  group.hidden = false;
+}
+
+preference(one(".theme"), "mode", "system", value => {
+  if (value === "system") delete root.dataset.theme;
+  else root.dataset.theme = value;
+});
+preference(one(".layouts"), "layout", "grid", value => {
+  grid.classList.toggle("list", value === "list");
+  grid.classList.toggle("compact", value === "compact");
+});
+
+const normalize = text => text.toLowerCase().replace(/[-_]/g, " ");
+const cards = [...grid.querySelectorAll("article")].map(card => ({
+  card,
+  platforms: card.dataset.platforms.split("|"),
+  hasVideo: Boolean(card.querySelector('[data-action="video"]')),
+  text: normalize([
+    card.id, card.dataset.category, card.dataset.platforms, card.dataset.stack,
+    card.querySelector("h2").textContent, card.querySelector(".detail p").textContent,
+    card.querySelector(".sheet p").textContent,
+    ...[...card.querySelectorAll('[data-action="github"]')].map(a => a.pathname.split("/").pop()),
+  ].join(" ")),
+}));
+
 function render() {
-  for (const button of categories)
-    button.setAttribute("aria-pressed", button.dataset.filter === category);
+  const terms = normalize(search.value).match(/\S+/g) ?? [];
+  const withVideo = video.getAttribute("aria-pressed") === "true";
+  const totals = new Map();
   let shown = 0;
-  for (const card of cards) {
-    card.hidden = Boolean(
-      (category && card.dataset.category !== category) ||
-      (platform.value &&
-        !card.dataset.platforms.split("|").includes(platform.value)),
-    );
+  let matches = 0;
+  for (const { card, platforms, hasVideo, text } of cards) {
+    const group = card.dataset.category;
+    const match = (!platform.value || platforms.includes(platform.value)) &&
+      (!withVideo || hasVideo) && terms.every(term => text.includes(term));
+    if (match) {
+      matches++;
+      totals.set(group, (totals.get(group) ?? 0) + 1);
+    }
+    card.hidden = !match || Boolean(category && group !== category);
     if (!card.hidden) shown++;
   }
+  for (const button of categories) {
+    const group = button.dataset.filter;
+    button.setAttribute("aria-pressed", group === category);
+    button.querySelector("span").textContent = group ? (totals.get(group) ?? 0) : matches;
+  }
   one("#empty").hidden = shown !== 0;
-  one("[role=status]").textContent =
-    shown + " project" + (shown === 1 ? "" : "s") + " shown";
+  one("#reset").hidden = !(category || platform.value || withVideo || search.value);
+  one("[role=status]").textContent = shown + " of " + cards.length + " projects";
 }
-for (const button of categories)
+
+for (const button of categories) {
+  button.append(document.createElement("span"));
   button.onclick = () => {
-    category = button.dataset.filter;
+    category = button.dataset.filter === category ? "" : button.dataset.filter;
     if (category) count("filter");
     render();
   };
+}
+search.oninput = () => {
+  if (search.value.trim()) count("filter");
+  render();
+};
 platform.onchange = () => {
   if (platform.value) count("filter");
   render();
 };
-one("#empty button").onclick = () => {
-  platform.value = category = "";
+video.onclick = () => {
+  const enabled = video.getAttribute("aria-pressed") !== "true";
+  video.setAttribute("aria-pressed", enabled);
+  if (enabled) count("filter");
   render();
-  categories[0].focus();
 };
-for (const button of layouts)
-  button.onclick = () => {
-    one(".cards").classList.toggle("list", button.dataset.layout === "list");
-    for (const choice of layouts)
-      choice.setAttribute("aria-pressed", choice === button);
-  };
+one("#reset").onclick = one("#empty button").onclick = () => {
+  search.value = platform.value = category = "";
+  video.setAttribute("aria-pressed", false);
+  render();
+  search.focus();
+};
 one(".tools").hidden = false;
 render();
 
@@ -81,7 +150,7 @@ render();
 // the native disclosure works independently, including without JavaScript.
 const compact = matchMedia("(max-width: 760px)");
 let timer;
-for (const card of cards) {
+for (const { card } of cards) {
   const details = card.querySelector(".facts");
 
   function show() {

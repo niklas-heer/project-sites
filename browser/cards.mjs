@@ -51,14 +51,22 @@ async function desktop(browser) {
   assert.ok(await card.locator('[data-action="github"]').evaluate((a) => a.matches(":focus")));
   await page.locator("select").focus();
   assert.ok(await panel.isHidden());
-  for (const width of [1440, 1024, 961, 768, 390, 320]) {
+  for (const width of [1920, 1440, 1280, 1024, 961, 768, 390, 320]) {
     await page.setViewportSize({ width, height: 900 });
-    for (const layout of ["grid", "list"]) {
+    for (const layout of ["grid", "compact", "list"]) {
       await page.locator('[data-layout="' + layout + '"]').click();
       const bounds = () => page.locator("article").evaluateAll((cards) =>
         cards.map((c) => [c.offsetTop, c.offsetHeight]),
       );
       const before = await bounds();
+      assert.ok(await page.evaluate(() =>
+        [document.documentElement, ...document.querySelectorAll("article, .links, .tools")]
+          .every(el => el.scrollWidth <= el.clientWidth + 1)), width + " " + layout);
+      const columns = before.filter(([top]) => top === before[0][0]).length;
+      if (layout === "list" || width <= 390) assert.equal(columns, 1);
+      else if (width === 1920) assert.equal(columns, layout === "compact" ? 5 : 4);
+      else if (width === 1280) assert.equal(columns, layout === "compact" ? 4 : 3);
+      else assert.ok(columns > 1);
       await page.locator(".facts").evaluateAll((list) => {
         for (const item of list) item.open = true;
       });
@@ -76,6 +84,57 @@ async function desktop(browser) {
     }
   }
   await page.close();
+}
+
+async function controls(browser) {
+  const page = await open(browser, 1280, {colorScheme: "dark"});
+  const query = page.getByRole("searchbox");
+  const results = () => page.locator("article:visible").evaluateAll(els => els.map(el => el.id));
+  const color = () => page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
+  const dark = await color();
+  await page.emulateMedia({ colorScheme: "light" });
+  const light = await color();
+  assert.notEqual(light, dark);
+  await page.click("[data-mode=dark]");
+  assert.equal(await color(), dark);
+  await page.click("[data-layout=compact]");
+  await query.fill("  TEA  windows ");
+  assert.deepEqual(await results(), ["tdx"]);
+  await page.click("#video");
+  await page.selectOption("select", "Windows");
+  assert.equal(await page.textContent('[data-filter="Developer tools"] span'), "1");
+  await page.click('[data-filter="Games"]');
+  assert.deepEqual(await results(), []);
+  assert.ok(await page.isVisible("#empty"));
+  await page.click("#empty button");
+  assert.equal((await results()).length, projects.length);
+  assert.ok(await query.evaluate(el => document.activeElement === el));
+  await page.click("#video");
+  assert.deepEqual(await results(), projects.filter(p => p.video).map(p => p.slug));
+  await page.click("#reset");
+  await query.fill("project-name-generator");
+  assert.deepEqual(await results(), ["names"]);
+  await page.reload();
+  assert.equal(await color(), dark);
+  assert.ok(await page.isVisible(".cards.compact"));
+  assert.equal(await query.inputValue(), "");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.click("[data-mode=light]");
+  assert.equal(await color(), light);
+  await page.click("[data-mode=system]");
+  assert.equal(await color(), dark);
+  await page.close();
+
+  const blocked = await open(browser, 375);
+  await blocked.addInitScript(() => Object.defineProperty(window, "localStorage", {
+    get() { throw new Error("storage blocked"); },
+  }));
+  await blocked.reload();
+  await blocked.click("[data-mode=dark]");
+  assert.equal(await blocked.evaluate(() => document.documentElement.dataset.theme), "dark");
+  await blocked.click("[data-layout=list]");
+  assert.ok(await blocked.isVisible(".cards.list"));
+  await blocked.close();
 }
 
 async function touch(browser, javaScriptEnabled) {
@@ -101,6 +160,7 @@ async function touch(browser, javaScriptEnabled) {
 for (const engine of [chromium, webkit]) {
   const browser = await engine.launch();
   try {
+    await controls(browser);
     await desktop(browser);
     await touch(browser, true);
     await touch(browser, false);

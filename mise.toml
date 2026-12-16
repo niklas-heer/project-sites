@@ -6,7 +6,7 @@ dagger = "0.21.9"
 run = "node build.mjs"
 
 [tasks.check]
-run = ["node --check public/app.js", "node build.mjs", "node links/build.mjs", "node --test catalogue.test.mjs links/links.test.mjs"]
+run = ["node --check public/theme.js", "node --check public/app.js", "node build.mjs", "node links/build.mjs", "node --test catalogue.test.mjs links/links.test.mjs"]
 
 [tasks.dev]
 depends = ["build"]

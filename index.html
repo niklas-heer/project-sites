@@ -8,11 +8,17 @@
   <link rel="canonical" href="https://nheer.io/">
   <link rel="icon" href="/catalogue/spark.svg">
   <link rel="preload" href="/catalogue/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="color-scheme" content="light dark">
+  <script src="/catalogue/theme.js"></script>
   <link rel="stylesheet" href="/catalogue/style.css">
   <script defer src="/catalogue/app.js"></script>
 </head>
 <body>
   <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+    <symbol id="compact" viewBox="0 0 24 24"><path stroke-width="4" d="M4 4h.1M12 4h.1M20 4h.1M4 12h.1M12 12h.1M20 12h.1M4 20h.1M12 20h.1M20 20h.1"/></symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
     <symbol id="layers" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/></symbol>
     <symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4m-5 0h10"/></symbol>
@@ -25,30 +31,47 @@
     <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   </svg>
   <header>
-    <a class="brand" href="https://nheer.com/"><img src="/catalogue/niklas.png" width="46" height="46" alt="">Niklas Heer</a>
+    <a class="brand" aria-label="Niklas Heer" href="https://nheer.com/"><img src="/catalogue/niklas.png" width="46" height="46" alt=""><span>Niklas Heer</span></a>
     <nav><a href="https://nheer.com/posts/">Writing <svg aria-hidden="true"><use href="#out"/></svg></a>
-    <a href="https://github.com/niklas-heer">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a></nav>
+    <a href="https://github.com/niklas-heer">GitHub <svg aria-hidden="true"><use href="#out"/></svg></a>
+      <div class="views theme" role="group" aria-label="Color theme" hidden>
+        <button data-mode="system" aria-label="System theme" title="Use system theme"><svg aria-hidden="true"><use href="#screen"/></svg></button>
+        <button data-mode="light" aria-label="Light theme" title="Light theme"><svg aria-hidden="true"><use href="#sun"/></svg></button>
+        <button data-mode="dark" aria-label="Dark theme" title="Dark theme"><svg aria-hidden="true"><use href="#moon"/></svg></button>
+      </div>
+    </nav>
   </header>
   <main>
     <h1>Project catalogue<img src="/catalogue/spark.svg" width="58" height="58" alt=""></h1>
     <p class="intro">Software I build, with demos you can try in your browser.</p>
     <div class="tools" hidden>
-      <div class="groups" role="group" aria-label="Category"><!--groups--></div>
-      <div class="right">
+      <div class="controls">
+        <label class="search">
+          <svg aria-hidden="true"><use href="#search"/></svg>
+          <input type="search" aria-label="Search projects" placeholder="Search projects or tools" autocomplete="off" spellcheck="false">
+        </label>
         <label><select aria-label="Platform"><option value="">All platforms</option><!--platforms--></select><svg aria-hidden="true"><use href="#down"/></svg></label>
-        <div class="views" role="group" aria-label="Layout">
+        <button id="video" title="With video" aria-label="With video" aria-pressed="false"><svg aria-hidden="true"><use href="#play"/></svg><span>With video</span></button>
+        <div class="views layouts" role="group" aria-label="Layout">
           <button aria-pressed="true" aria-label="Grid view" title="Grid view" data-layout="grid"><svg aria-hidden="true"><use href="#grid"/></svg></button>
+          <button aria-pressed="false" aria-label="Compact grid" title="Compact grid" data-layout="compact"><svg aria-hidden="true"><use href="#compact"/></svg></button>
           <button aria-pressed="false" aria-label="List view" title="List view" data-layout="list"><svg aria-hidden="true"><use href="#rows"/></svg></button>
         </div>
       </div>
+      <div class="filters">
+        <div class="groups" role="group" aria-label="Category"><!--groups--></div>
+        <div class="results">
+          <span role="status"></span>
+          <button id="reset" hidden>Clear filters</button>
+        </div>
+      </div>
     </div>
-    <div class="sr" role="status"></div>
     <section class="cards" aria-label="Projects"><!--cards--></section>
     <div id="empty" hidden><h2>No projects match these filters.</h2><button>Clear filters</button></div>
   </main>
   <footer>
     <a href="https://nheer.com/projects/">Project write-ups ↗</a>
-    <details><summary>Privacy</summary><p>I count visible page loads, filter use and clicks on demos, source code, stories and videos. Each action counts once per page load. Each demo has its own counter. I store daily totals without cookies or visitor IDs. I skip counting when you enable Do Not Track or Global Privacy Control.</p></details>
+    <details><summary>Privacy</summary><p>I count visible page loads, filter use and clicks on demos, source code, stories and videos. Each action counts once per page load. Each demo has its own counter. Search text stays on this page. Your browser remembers your theme and layout. I store daily totals without cookies or visitor IDs. I skip counting when you enable Do Not Track or Global Privacy Control.</p></details>
     <a href="https://nheer.com/imprint/">Imprint</a>
   </footer>
 </body>
