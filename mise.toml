@@ -1,0 +1,20 @@
+[tools]
+node = "24.21.0"
+dagger = "0.21.9"
+
+[tasks.build]
+run = "node build.mjs"
+
+[tasks.check]
+run = ["node --check public/app.js", "node build.mjs", "node --test catalogue.test.mjs"]
+
+[tasks.dev]
+depends = ["build"]
+run = "npx wrangler@4.173.1 dev --local"
+
+[tasks.publish]
+depends = ["check"]
+run = ["node config.mjs production", "npx wrangler@4.173.1 deploy --config .wrangler/production.json"]
+
+[tasks.ci]
+run = "dagger call check"

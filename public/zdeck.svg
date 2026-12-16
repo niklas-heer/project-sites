@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240">
+<defs><pattern id="grid" width="35" height="35" patternUnits="userSpaceOnUse" patternTransform="skewX(-20)"><path d="M0 35V0h35" stroke="#9486db" fill="none" stroke-width="1.5"/></pattern>
+<rect id="pane" width="264" height="152" rx="13" stroke="#211c3e" stroke-width="4"/></defs>
+<path fill="#b8afff" d="M0 0h640v240H0z"/><path fill="url(#grid)" d="M0 0h640v240H0z"/>
+<ellipse cx="320" cy="130" rx="266" ry="51" transform="rotate(-13 320 130)" fill="none" stroke="#fff4e3" stroke-width="3"/>
+<g transform="translate(164 65) skewY(-4)">
+<use href="#pane" x="47" y="21" fill="#514986"/><use href="#pane" x="47" y="15" fill="#9381f0"/>
+<use href="#pane" x="23" y="7" fill="#ffe6cb"/><use href="#pane" y="-6" fill="#24213e"/>
+<path d="M0 28H264" stroke="#746e9b" stroke-width="2"/>
+<circle cx="18" cy="12" r="5" fill="#ff9278"/><circle cx="36" cy="12" r="5" fill="#ffdb7c"/><circle cx="54" cy="12" r="5" fill="#82e7c2"/>
+<path d="m36 60 28 25-28 25M83 112h43" fill="none" stroke="#83efd1" stroke-width="11" stroke-linejoin="round"/>
+<path stroke="#ada5e6" stroke-width="7" stroke-linecap="round" d="M158 66h70m-70 20h40m-40 20h55"/>
+</g>
+<g fill="#ffdf6e" stroke="#211c3e" stroke-width="3" stroke-linejoin="round"><path d="m117 35-33 49h22l-5 34 35-51h-24zM526 111l7 24 24 7-24 7-7 24-7-24-24-7 24-7z"/><circle cx="549" cy="63" r="9" fill="#fa8a69"/><circle cx="111" cy="184" r="8" fill="#8fead3"/></g></svg>

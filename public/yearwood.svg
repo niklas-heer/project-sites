@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240">
+<defs>
+<path id="pine" d="M0 0L-14 34l7-3-15 28 10-5-17 33 11-5-18 33h32v18h8v-18h32L18 82l11 5-17-33 10 5L7 31l7 3Z"/>
+<g id="grove"><use href="#pine" transform="translate(0 35) scale(.8)"/><use href="#pine" x="41"/><use href="#pine" transform="translate(80 20) scale(.9)"/><use href="#pine" transform="translate(111 52) scale(.65)"/></g>
+<path id="ticket" d="M-120-55H120V-15a15 15 0 0 0 0 30V55H-120V15a15 15 0 0 0 0-30Z" stroke="#192e2a" stroke-width="4" stroke-linejoin="round"/>
+</defs>
+<path fill="#ace1d7" d="M0 0h640v240H0z"/>
+<circle cx="488" cy="85" r="52" fill="#ff8758"/>
+<path fill="#fff3cd" d="M0 64h66a17 17 0 0 1 32-7 26 26 0 0 1 51 3h47l12 6H0zM457 90h70q6-19 28-11a27 27 0 0 1 51-1h34v15H457z"/>
+<path fill="#76bcb0" d="m0 65 96 71 50-42 107 49 85-22 52 16 73-43 50 32 65-42 62 25v131H0z"/>
+<path fill="#3c9082" d="M0 97q104-2 246 89l139-9 93-47 40 14 122-37v133H0z"/>
+<path fill="#ffe2a2" d="M210 186h282l-74 17h36l-60 12h75l-107 25H130z"/>
+<g fill="#21675c"><use href="#grove" transform="translate(77 110) scale(.75)"/><use href="#grove" transform="translate(476 114) scale(.78)"/><path d="M0 155q136 17 354 85H0zm640 16-235 69h235z"/></g>
+<g fill="#103f38"><use href="#grove" transform="translate(3 23) scale(1.7)"/><use href="#grove" transform="translate(664 18) scale(-1.6 1.8)"/><path d="M0 197q165 9 250 43H0zm640 0-185 43h185z"/></g>
+<g stroke="#143f38" stroke-width="3" fill="none" stroke-linecap="round"><path d="M110 32q10-2 18 7 3-10 15-13m14 21q8-2 13 5 5-8 12-9m323 74q8-2 12 4 4-7 11-9"/></g>
+<g transform="translate(333 110) rotate(12)"><use href="#ticket" fill="#ff8156"/><path d="M-98-40H98V40H-98Z" stroke="#192e2a" stroke-width="2" fill="none"/></g>
+<g transform="translate(310 122) rotate(-13)">
+<use href="#ticket" fill="#192e2a" y="6"/><use href="#ticket" fill="#fff5da"/>
+<path d="M54-52V54" stroke="#192e2a" stroke-width="3" stroke-dasharray="6 5"/>
+<g stroke="#192e2a" stroke-width="3" fill="none"><circle cx="-57" r="32" fill="#ff885e"/><path d="M-10-23h47M-10-12h47M-10 15h34M-10 24H8M69-33v66m9-66v66m4-66v66m13-66v66m6-66v66"/><path stroke-width="5" d="M88-33v66"/></g>
+<path fill="#192e2a" d="m-57-23 6 16 17 1-13 11 4 17-14-10-15 10 5-17-13-11 17-1z"/></g>
+</svg>

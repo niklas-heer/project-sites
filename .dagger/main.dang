@@ -1,0 +1,18 @@
+"""Build the static catalogue and test redirects and website counters."""
+type ProjectSites {
+  pub source: Directory! @defaultPath("/") @ignorePatterns([
+    "*", "!index.html", "!public", "!_headers", "!projects.json",
+    "!build.mjs", "!worker.mjs", "!catalogue.test.mjs",
+  ])
+
+  pub check: String! {
+    container
+      .from("node:24.21.0-bookworm-slim")
+      .withWorkdir("/site")
+      .withDirectory("/site", source)
+      .withExec(["node", "--check", "public/app.js"])
+      .withExec(["node", "build.mjs"])
+      .withExec(["node", "--test", "catalogue.test.mjs"])
+      .stdout
+  }
+}
