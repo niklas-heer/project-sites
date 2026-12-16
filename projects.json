@@ -69,6 +69,47 @@
     "video": "https://youtu.be/xMgkaCNFiqE"
   },
   {
+    "slug": "hafenkrone",
+    "stack": ["TypeScript", "Three.js", "WebGL"],
+    "highlight": "Play offline on an iPad or desktop, in German or English.",
+    "title": "Hafenkrone",
+    "category": "Games",
+    "platforms": ["Browser"],
+    "summary": "Grow a trading post into a harbour town. Follow a cart to see why the weavers are waiting for wool.",
+    "action": "Open the game",
+    "demo": "https://hafenkrone.heer.family/",
+    "repo": "https://github.com/niklas-heer/hafenkrone",
+    "story": "https://nheer.com/projects/hafenkrone/"
+  },
+  {
+    "slug": "kipferl",
+    "stack": ["Rust", "PocketPy"],
+    "highlight": "The person running the finished tool doesn’t need Python installed.",
+    "title": "Kipferl",
+    "category": "Languages",
+    "platforms": ["macOS", "Linux"],
+    "summary": "Change the size of a bakery order, run a Python-style script and see how to package it as a standalone command.",
+    "action": "Try a build",
+    "demo": "https://www.kipferl.dev/#try",
+    "repo": "https://github.com/niklas-heer/kipferl",
+    "story": "https://nheer.com/projects/kipferl/",
+    "video": "https://www.kipferl.dev/#demo"
+  },
+  {
+    "slug": "repot",
+    "stack": ["Rust", "Ratatui", "Git"],
+    "highlight": "repot skips checkouts with uncommitted changes or diverging histories.",
+    "title": "repot",
+    "category": "Developer tools",
+    "platforms": ["macOS", "Linux"],
+    "summary": "Inspect four sample Git repositories. Preview a sync, then watch two branches fast-forward while the others stay put.",
+    "action": "Preview a sync",
+    "demo": "https://repot.nheer.io/#demo",
+    "repo": "https://github.com/niklas-heer/repot",
+    "story": "https://nheer.com/projects/repot/",
+    "video": "https://nheer.com/assets/projects/repot/demo.mp4"
+  },
+  {
     "slug": "sceno",
     "stack": ["Go", "KDL"],
     "highlight": "Sceno checks a suggested repair before you accept the change.",

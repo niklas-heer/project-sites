@@ -78,6 +78,14 @@ Use these addresses in a talk, video or README. Each opens the destination direc
 | [nheer.me/morrow](https://nheer.me/morrow) | Change the rules of the game |
 | [nheer.me/morrow/video](https://nheer.me/morrow/video) | Watch the Morrow video |
 | [nheer.me/morrow/gh](https://nheer.me/morrow/gh) | Open the Morrow repository |
+| [nheer.me/hafenkrone](https://nheer.me/hafenkrone) | Play Hafenkrone |
+| [nheer.me/hafenkrone/gh](https://nheer.me/hafenkrone/gh) | Open the Hafenkrone repository |
+| [nheer.me/kipferl](https://nheer.me/kipferl) | Try a build in Kipferl |
+| [nheer.me/kipferl/video](https://nheer.me/kipferl/video) | Watch the Kipferl video |
+| [nheer.me/kipferl/gh](https://nheer.me/kipferl/gh) | Open the Kipferl repository |
+| [nheer.me/repot](https://nheer.me/repot) | Preview a sync in repot |
+| [nheer.me/repot/video](https://nheer.me/repot/video) | Watch the repot video |
+| [nheer.me/repot/gh](https://nheer.me/repot/gh) | Open the repot repository |
 | [nheer.me/sceno](https://nheer.me/sceno) | Repair a diagram in Sceno |
 | [nheer.me/sceno/gh](https://nheer.me/sceno/gh) | Open the Sceno repository |
 | [nheer.me/takewise](https://nheer.me/takewise) | Compare takes in Takewise |

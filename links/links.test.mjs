@@ -20,6 +20,14 @@ test("GitHub shows the site root and the profile row links to the exact demo", (
 });
 
 const expected = new Map([
+  ["/hafenkrone", "https://hafenkrone.heer.family/"],
+  ["/hafenkrone/gh", "https://github.com/niklas-heer/hafenkrone"],
+  ["/kipferl", "https://www.kipferl.dev/#try"],
+  ["/kipferl/video", "https://www.kipferl.dev/#demo"],
+  ["/kipferl/gh", "https://github.com/niklas-heer/kipferl"],
+  ["/repot", "https://repot.nheer.io/#demo"],
+  ["/repot/video", "https://nheer.com/assets/projects/repot/demo.mp4"],
+  ["/repot/gh", "https://github.com/niklas-heer/repot"],
   ["/sceno", "https://sceno.nheer.io/#demo"],
   ["/sceno/gh", "https://github.com/niklas-heer/sceno"],
   ["/takewise", "https://takewise.nheer.io/#demo"],

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240">
+  <defs>
+    <g id="house" stroke="#293952" stroke-width="4" stroke-linejoin="round">
+      <path d="M0 0h46v44H0z" fill="#ffefc2"/>
+      <path d="M46 0h38v44H46z" fill="#e8ad75"/>
+      <path d="M-5 3 23-26 52 3Z" fill="#ffefc2"/>
+      <path d="M23-26h39L90 3H51Z" fill="#e95645"/>
+      <path d="M-5 3 23-26m-2 40h6v30h-6zM61 14h7v10h-7z" fill="#293952"/>
+      <circle cx="23" cy="-4" r="3" fill="#293952"/>
+    </g>
+    <g id="tree" stroke="#293952" stroke-width="4">
+      <path d="M0 0v-22"/>
+      <path d="M-14-26Q-11-62 0-62T14-26C15-6-15-6-14-26Z" fill="#22816b"/>
+    </g>
+  </defs>
+  <rect width="640" height="240" fill="#f5cf9d"/>
+  <circle cx="362" cy="93" r="74" fill="#fff5c3"/>
+  <path d="M0 122 73 70l36 20 57-43 92 79 207-29 75-24 100 48v26H0Z" fill="#db9e82"/>
+  <path d="M0 120h640v120H0z" fill="#4ab7c8"/>
+  <path d="M0 154q50 29 111 19t168 12 135-3 226-13v71H0Z" fill="#277e9e"/>
+  <g stroke="#293952" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M116 154q4-30 65-42l44-40 74 32 79 1 77 43-16 21-70 13-162-6Z" fill="#79ac68"/>
+    <use href="#tree" x="195" y="115"/><use href="#tree" x="222" y="105"/>
+    <use href="#house" transform="translate(234 95) scale(.8)"/>
+    <use href="#tree" x="403" y="142"/>
+    <path d="M319 145 330 51h34l13 94z" fill="#fff6da"/>
+    <path d="m326 82 43-1 3 25h-49Z" fill="#ea5544"/>
+    <path d="M321 50h53v9h-53zm8-23h36v23h-36z" fill="#ffcf4f"/>
+    <path d="M320 27 347 7l27 20Z" fill="#ea5544"/>
+    <path d="M347 27v22m-6 94v-21h11v21" fill="#293952"/>
+    <use href="#house" x="158" y="119"/><use href="#house" x="247" y="118"/>
+    <path d="M138 166h211v13H138zM174 180v11m43-11v8m105-8v13" fill="#bc7051"/>
+    <path d="M502 165V74M449 167h110l-20 21h-74Z" fill="#ad5145"/>
+    <path d="M495 88v66h-47q34-30 47-66Zm15 8v58h38Z" fill="#fff5ca"/>
+    <path d="M503 74h32l-32 12Z" fill="#ff614c"/>
+    <path d="M70 53q12-3 18 8 4-13 17-13m313 17q11-4 17 6 3-10 15-12" fill="none"/>
+    <path d="M58 144h35m-75 51h50m19 15h40m67-10h75m-3 19h96m20-26h32m44 7h65m40-55h39m-9 69h51" stroke="#a3e6dc"/>
+  </g>
+</svg>
