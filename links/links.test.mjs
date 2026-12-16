@@ -36,6 +36,12 @@ test("a port shares the site root and profile row with the original project", ()
 });
 
 const expected = new Map([
+  ["/names", "https://names.nheer.io/#demo"],
+  ["/names/gh", "https://github.com/niklas-heer/project-name-generator"],
+  ["/pocketcasts-stats", "https://pocketcasts-stats.nheer.io/#demo"],
+  ["/pocketcasts-stats/gh", "https://github.com/niklas-heer/pocketcasts-stats"],
+  ["/the-lost-son", "https://son-game.nheer.io/#demo"],
+  ["/the-lost-son/gh", "https://github.com/niklas-heer/the-lost-son"],
   ["/lithra", "https://lithra.nheer.io/#demo"],
   ["/lithra/gh", "https://github.com/niklas-heer/lithra"],
   ["/dotfiles", "https://dotfiles.nheer.io/#demo"],

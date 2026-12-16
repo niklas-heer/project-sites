@@ -69,6 +69,45 @@
     "video": "https://youtu.be/xMgkaCNFiqE"
   },
   {
+    "slug": "names",
+    "stack": ["TypeScript", "Bun", "SQLite"],
+    "highlight": "The CLI can use a separate AI model to judge the names it generates.",
+    "title": "Project Name Generator",
+    "category": "Developer tools",
+    "platforms": ["macOS", "Linux"],
+    "summary": "Describe a project and compare three names. Switch registry profiles to see which checks each name passes in a simulation.",
+    "action": "Compare names",
+    "demo": "https://names.nheer.io/#demo",
+    "repo": "https://github.com/niklas-heer/project-name-generator",
+    "story": "https://nheer.com/projects/project-name-generator/"
+  },
+  {
+    "slug": "pocketcasts-stats",
+    "stack": ["Python", "Airtable", "GitHub Actions"],
+    "highlight": "The script compares two running totals and skips the row if nothing changed.",
+    "title": "Pocket Casts Stats",
+    "category": "Apps",
+    "platforms": ["macOS", "Linux"],
+    "summary": "Pick a day in a fictional listening diary. Adjust playback speed and see how many minutes you’d save.",
+    "action": "Explore the diary",
+    "demo": "https://pocketcasts-stats.nheer.io/#demo",
+    "repo": "https://github.com/niklas-heer/pocketcasts-stats",
+    "story": "https://nheer.com/projects/pocketcasts-stats/"
+  },
+  {
+    "slug": "the-lost-son",
+    "stack": ["JavaScript", "Phaser", "Webpack"],
+    "highlight": "Five of us made this game at Global Game Jam 2018 in Ansbach.",
+    "title": "The Lost Son",
+    "category": "Games",
+    "platforms": ["Browser"],
+    "summary": "A father and son teleport to work and land in different places. Help them find each other on the way to the office.",
+    "action": "Play the game",
+    "demo": "https://son-game.nheer.io/#demo",
+    "repo": "https://github.com/niklas-heer/the-lost-son",
+    "story": "https://nheer.com/projects/the-lost-son/"
+  },
+  {
     "slug": "lithra",
     "stack": ["Rust", "Morrow", "QEMU"],
     "highlight": "Lithra packs a bootable Linux machine and its recipe into one executable.",

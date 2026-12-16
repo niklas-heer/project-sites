@@ -80,6 +80,12 @@ Use these addresses in a talk, video or README. Each opens the destination direc
 | [nheer.me/morrow](https://nheer.me/morrow) | Change the rules of the game |
 | [nheer.me/morrow/video](https://nheer.me/morrow/video) | Watch the Morrow video |
 | [nheer.me/morrow/gh](https://nheer.me/morrow/gh) | Open the Morrow repository |
+| [nheer.me/names](https://nheer.me/names) | Compare project names |
+| [nheer.me/names/gh](https://nheer.me/names/gh) | Open the Project Name Generator repository |
+| [nheer.me/pocketcasts-stats](https://nheer.me/pocketcasts-stats) | Explore a Pocket Casts listening diary |
+| [nheer.me/pocketcasts-stats/gh](https://nheer.me/pocketcasts-stats/gh) | Open the Pocket Casts Stats repository |
+| [nheer.me/the-lost-son](https://nheer.me/the-lost-son) | Play The Lost Son |
+| [nheer.me/the-lost-son/gh](https://nheer.me/the-lost-son/gh) | Open The Lost Son repository |
 | [nheer.me/lithra](https://nheer.me/lithra) | Trace the Lithra rebuild |
 | [nheer.me/lithra/gh](https://nheer.me/lithra/gh) | Open the Lithra repository |
 | [nheer.me/dotfiles](https://nheer.me/dotfiles) | Explore both desktops |

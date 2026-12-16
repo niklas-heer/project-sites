@@ -31,6 +31,9 @@ for (const [path, { href }] of Object.entries(routes)) {
 }
 for (const path of [
   "/unknown",
+  "/names?brief=ignored",
+  "/pocketcasts-stats/day",
+  "/the-lost-son/level",
   "/lithra/build",
   "/dotfiles?file=ignored",
   "/packages/brew/gh",

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240">
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse" patternTransform="rotate(-12)">
+      <path d="M32 0H0V32" stroke="#90b0d9" stroke-width="3" fill="none"/>
+    </pattern>
+    <g id="tag">
+      <path fill="#212b43" d="M-59-38h93l41 43-41 43h-93q-12 0-12-12v-62q0-12 12-12Z"/>
+      <path fill="currentColor" d="M-62-45h93L72-2 31 41h-93q-12 0-12-12v-62q0-12 12-12Z"/>
+      <circle cx="41" cy="-2" r="8" fill="#fffdf3"/>
+    </g>
+  </defs>
+  <rect width="640" height="240" fill="#c6defc"/>
+  <rect width="640" height="240" fill="url(#grid)"/>
+  <g stroke="#212b43" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g transform="translate(345 77) rotate(15)">
+      <use href="#tag" color="#ff977b"/>
+      <path d="M-50-23h50M-50-6h30"/>
+    </g>
+    <g transform="translate(380 147) rotate(-5)">
+      <use href="#tag" color="#66d3b3"/>
+      <path d="M-13-24v44m-18-35L5 10m-36 0L5-15" stroke-width="10"/>
+    </g>
+    <g transform="translate(263 126) rotate(-16) scale(1.27)">
+      <use href="#tag" color="#fff4cc"/>
+      <path d="M-52 20h15m25 0H4m-48-1 19-44h4l18 44m-33-10h26" stroke-width="8"/>
+    </g>
+    <path d="m177 49-11-17m-3 32-19-4m340 19v27m-13-14h26m-59 94 13 14m6-29 17 2"/>
+  </g>
+</svg>

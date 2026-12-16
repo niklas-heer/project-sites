@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240">
+  <defs>
+    <pattern id="sound" width="128" height="240" patternUnits="userSpaceOnUse">
+      <path d="M8 106v28m16-52v76m16-140v204m16-165v126m16-78v30m16-51v72m16-119v166m16-118v70" stroke="#df8195" stroke-linecap="round" stroke-width="6"/>
+    </pattern>
+    <g id="cup">
+      <path d="M228 115q-40 1-40 45t45 45" fill="#fff2dd"/>
+      <rect x="218" y="106" width="43" height="105" rx="18" fill="#27243c"/>
+      <rect x="213" y="101" width="39" height="104" rx="16" fill="#f35f49"/>
+      <path d="M225 118v48" stroke="#ffb39e" stroke-width="5"/>
+    </g>
+  </defs>
+  <rect width="640" height="240" fill="#ffb8c2"/>
+  <rect width="640" height="240" fill="url(#sound)" opacity=".55"/>
+  <g stroke="#27243c" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M207 149v-18C207-19 433-19 433 131v18h-24v-18C409 11 231 11 231 131v18Z" fill="#fe7354"/>
+    <path d="M248 52Q320-6 392 52" stroke="#fff1d2" fill="none" stroke-width="6"/>
+    <use href="#cup"/>
+    <use href="#cup" transform="translate(640 0) scale(-1 1)"/>
+    <circle cx="320" cy="142" r="55" fill="#fff0d6"/>
+    <path d="M284 138v9m18-23v35m18-49v63m18-46v29m18-21v13" stroke-width="10"/>
+    <path d="M144 99V56l27-7v30m311 16h26m-13-13v26" fill="none" stroke-width="5"/>
+    <ellipse cx="136" cy="99" rx="9" ry="6"/><ellipse cx="163" cy="80" rx="9" ry="6"/>
+  </g>
+</svg>

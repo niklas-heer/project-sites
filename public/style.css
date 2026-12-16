@@ -384,6 +384,9 @@ h2 {
   letter-spacing: -0.037em;
   margin: 0;
 }
+.title {
+  gap: 12px;
+}
 .title span {
   font-size: 12px;
   font-weight: 550;
