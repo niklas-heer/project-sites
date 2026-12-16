@@ -17,7 +17,10 @@ async function check(path, status, target = null, host = origin) {
     signal: AbortSignal.timeout(15000),
   });
   assert.equal(res.status, status, path);
-  assert.equal(res.headers.get("location"), target, path);
+  // Netlify can omit the slash before a root query. Compare the resolved
+  // destination for 301s and keep the exact Location check for every alias.
+  const location = res.headers.get("location");
+  assert.equal(status === 301 ? new URL(location).href : location, target, path);
   console.log(status, path, target || "");
 }
 await check("/", 301, "https://nheer.com/");
@@ -28,11 +31,13 @@ for (const [path, { href }] of Object.entries(routes)) {
 }
 for (const path of [
   "/unknown",
+  "/zdeck/other",
+  "/zdeck?ref=test",
   "/zeile/other",
   "/zeile?url=https://example.org",
   "/zeile/video?v=other",
 ])
   await check(path, 404);
 if (origin.hostname === "nheer.me")
-  for (const path of ["/", "/yearwood", "/zeile/gh", "/?ref=test"])
+  for (const path of ["/", "/yearwood", "/zeile/gh", "/zdeck/video", "/?ref=test"])
     await check(path, 301, "https://nheer.me" + path, "https://www.nheer.me");
