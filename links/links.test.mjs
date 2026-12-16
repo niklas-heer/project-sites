@@ -36,6 +36,13 @@ test("a port shares the site root and profile row with the original project", ()
 });
 
 const expected = new Map([
+  ["/lithra", "https://lithra.nheer.io/#demo"],
+  ["/lithra/gh", "https://github.com/niklas-heer/lithra"],
+  ["/dotfiles", "https://dotfiles.nheer.io/#demo"],
+  ["/dotfiles/gh", "https://github.com/niklas-heer/dotfiles"],
+  ["/packages", "https://packages.nheer.io/#demo"],
+  ["/packages/gh", "https://github.com/niklas-heer/arch-repo"],
+  ["/packages/brew", "https://github.com/niklas-heer/homebrew-tap"],
   ["/spokn", "https://spokn.nheer.io/#demo"],
   ["/spokn/gh", "https://github.com/niklas-heer/spokn-tts"],
   ["/keywink", "https://keywink.nheer.io/#demo"],

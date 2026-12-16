@@ -80,6 +80,13 @@ Use these addresses in a talk, video or README. Each opens the destination direc
 | [nheer.me/morrow](https://nheer.me/morrow) | Change the rules of the game |
 | [nheer.me/morrow/video](https://nheer.me/morrow/video) | Watch the Morrow video |
 | [nheer.me/morrow/gh](https://nheer.me/morrow/gh) | Open the Morrow repository |
+| [nheer.me/lithra](https://nheer.me/lithra) | Trace the Lithra rebuild |
+| [nheer.me/lithra/gh](https://nheer.me/lithra/gh) | Open the Lithra repository |
+| [nheer.me/dotfiles](https://nheer.me/dotfiles) | Explore both desktops |
+| [nheer.me/dotfiles/gh](https://nheer.me/dotfiles/gh) | Open the dotfiles repository |
+| [nheer.me/packages](https://nheer.me/packages) | Find a package |
+| [nheer.me/packages/gh](https://nheer.me/packages/gh) | Open the Arch repository |
+| [nheer.me/packages/brew](https://nheer.me/packages/brew) | Open the Homebrew tap |
 | [nheer.me/spokn](https://nheer.me/spokn) | Listen to a passage in Spokn |
 | [nheer.me/spokn/gh](https://nheer.me/spokn/gh) | Open the Spokn repository |
 | [nheer.me/keywink](https://nheer.me/keywink) | Try Keywink on both desktops |

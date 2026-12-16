@@ -69,6 +69,51 @@
     "video": "https://youtu.be/xMgkaCNFiqE"
   },
   {
+    "slug": "lithra",
+    "stack": ["Rust", "Morrow", "QEMU"],
+    "highlight": "Lithra packs a bootable Linux machine and its recipe into one executable.",
+    "title": "Lithra",
+    "category": "Developer tools",
+    "platforms": ["Linux"],
+    "summary": "Ember builds Nova, then Nova builds Ember again. Follow the steps and compare the two miniature Linux images byte by byte.",
+    "action": "Trace the build",
+    "demo": "https://lithra.nheer.io/#demo",
+    "repo": "https://github.com/niklas-heer/lithra",
+    "story": "https://nheer.com/projects/lithra/"
+  },
+  {
+    "slug": "dotfiles",
+    "stack": ["chezmoi", "Zsh", "Omarchy"],
+    "highlight": "The same chezmoi repository configures both desktops.",
+    "title": "Dotfiles",
+    "category": "Developer tools",
+    "platforms": ["macOS", "Linux"],
+    "summary": "Switch between my Mac and Omarchy desktops. Open a terminal, copy a snippet and read why I chose that setup.",
+    "action": "Switch desktops",
+    "demo": "https://dotfiles.nheer.io/#demo",
+    "repo": "https://github.com/niklas-heer/dotfiles",
+    "story": "https://nheer.com/projects/dotfiles/"
+  },
+  {
+    "slug": "packages",
+    "stack": ["Homebrew", "pacman", "Bash"],
+    "highlight": "Zeile comes as a Homebrew formula, a Mac app and a signed Arch package.",
+    "title": "Packages",
+    "category": "Developer tools",
+    "platforms": ["macOS", "Linux"],
+    "summary": "Look up a tool, check its version and copy the install command for Homebrew, Arch Linux or Omarchy.",
+    "action": "Find a package",
+    "demo": "https://packages.nheer.io/#demo",
+    "repo": "https://github.com/niklas-heer/arch-repo",
+    "story": "https://nheer.com/projects/arch-repo/",
+    "port": {
+      "primary": "Arch",
+      "label": "Homebrew",
+      "slug": "brew",
+      "repo": "https://github.com/niklas-heer/homebrew-tap"
+    }
+  },
+  {
     "slug": "spokn",
     "stack": ["Swift", "AppKit", "AVFoundation"],
     "highlight": "On your Mac, select text in any app and press ⌘⇧S to hear it read aloud.",

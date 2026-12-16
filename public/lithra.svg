@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240">
+  <defs>
+    <pattern id="grid" width="72" height="36" patternUnits="userSpaceOnUse">
+      <path d="M0 0l72 36M0 36 72 0" fill="none" stroke="#8478b7" stroke-width="1.5"/>
+    </pattern>
+    <g id="machine">
+      <rect x="-68" y="-52" width="136" height="119" rx="17" fill="#26223a"/>
+      <rect x="-68" y="-60" width="136" height="119" rx="17" fill="currentColor"/>
+      <rect x="-54" y="-46" width="108" height="80" rx="9" fill="#312e52"/>
+      <path d="M-50 47h4m10 0h4m10 0h4m39 0h27"/>
+    </g>
+    <path id="arc" d="M256 43q64-58 128 0l-4-23m4 23-25 1"/>
+  </defs>
+  <rect width="640" height="240" fill="#bfaffe"/>
+  <rect width="640" height="240" fill="url(#grid)" opacity=".5"/>
+  <g stroke="#211f36" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <use href="#arc"/>
+    <use href="#arc" transform="rotate(180 320 120)"/>
+    <g transform="translate(224 120) rotate(-8)">
+      <use href="#machine" color="#ff865b"/>
+      <path fill="#ff9a49" stroke="none" d="M0 25c-24 0-35-23-20-45q0 12 8 13-4-14 9-33c0 13 24 22 17 36q7-4 8-11C37 10 18 25 0 25"/>
+      <path fill="#fff099" stroke="none" d="M0 25q-19-2-2-27 21 24 2 27"/>
+    </g>
+    <g transform="translate(416 120) rotate(8)">
+      <use href="#machine" color="#67dacb"/>
+      <path fill="#fff6c1" stroke="none" d="M0-41 7-17 23-27 12-10 38-5 12 1 24 16 6 6 0 28-7 6-24 16-12 0-38-5-12-11-24-27-6-17Z"/>
+    </g>
+    <path stroke-width="4" d="M97 97h20m-10-10v20m401 46h24m-12-12v24"/>
+  </g>
+</svg>
