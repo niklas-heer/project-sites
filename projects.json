@@ -15,9 +15,9 @@
     "title": "Zeile",
     "category": "Developer tools",
     "platforms": ["macOS", "Linux"],
-    "summary": "A native text editor you can change while it’s running. Edit the file switcher and see which files it finds.",
-    "action": "Try the editor",
-    "demo": "https://zeile.nheer.com/#studio",
+    "summary": "A native text editor you can change while it’s running. Design a plugin panel and save its Morrow source.",
+    "action": "Build a plugin",
+    "demo": "https://zeile.nheer.io/#studio",
     "repo": "https://github.com/niklas-heer/zeile",
     "story": "https://nheer.com/projects/zeile/",
     "video": "https://youtu.be/-THCfU3mV8U"

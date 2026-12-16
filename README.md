@@ -50,7 +50,7 @@ Use these addresses in a talk, video or README. Each opens the destination direc
 | Short link | Destination |
 | --- | --- |
 | [nheer.me/yearwood](https://nheer.me/yearwood) | Replay the ticket sale |
-| [nheer.me/zeile](https://nheer.me/zeile) | Try the file switcher |
+| [nheer.me/zeile](https://nheer.me/zeile) | Build a plugin |
 | [nheer.me/zeile/video](https://nheer.me/zeile/video) | Watch the Zeile video on YouTube |
 | [nheer.me/zeile/gh](https://nheer.me/zeile/gh) | Open the Zeile repository |
 

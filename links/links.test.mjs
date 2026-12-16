@@ -6,7 +6,7 @@ import worker from "./worker.mjs";
 
 const expected = new Map([
   ["/yearwood", "https://yearwood.nheer.io/#demo"],
-  ["/zeile", "https://zeile.nheer.com/#studio"],
+  ["/zeile", "https://zeile.nheer.io/#studio"],
   ["/zeile/video", "https://www.youtube.com/watch?v=-THCfU3mV8U"],
   ["/zeile/gh", "https://github.com/niklas-heer/zeile"],
 ]);
