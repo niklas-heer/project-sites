@@ -28,6 +28,37 @@
     <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
     <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></symbol>
     <symbol id="rows" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
+    <symbol id="deck" viewBox="0 0 24 24">
+      <path d="m5 17-3-11q-.4-1.6 1-2l9-2q1.6-.4 2 1"/>
+      <g transform="rotate(12 15 14)"><rect x="8" y="6" width="13" height="16" rx="2"/><path d="m14.5 10 3 4-3 4-3-4Z" fill="currentColor" stroke="none"/></g>
+    </symbol>
+    <symbol id="shuffle-icon" viewBox="0 0 24 24"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q3 0 5-4m4-5q2-3 4-3h3m-3-3 3 3-3 3"/></symbol>
+    <symbol id="pass" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="card-hills" viewBox="0 0 160 224">
+      <path d="M14 41Q20 21 41 14h78q21 7 27 27v18l-15-9-13 9-22-20-19 20-20-13-15 13-13-10-15 10Z" fill="#287569" stroke="none"/>
+      <circle cx="80" cy="33" r="13" fill="#ff8758" stroke="none"/>
+      <path d="m14 54 26-18 17 10 10-5 12 11 28-23 13 14 9-4 17 12v15H14" fill="#104b47" stroke="none"/>
+      <path d="m14 54 26-18 17 10 10-5 12 11 28-23 13 14 9-4 17 12m-48-15 6 1 4-3 5 4M15 34l8-5 5-10M145 34l-8-5-5-10"/>
+      <path d="M14 77q11-12 22-13M146 77q-11-12-22-13M52 24h6m-3-3v6m68-4h3m-1.5-1.5v3" />
+      <use href="#spark" x="21" y="50" width="12" height="12" fill="#ffda87" stroke="none"/>
+      <use href="#spark" x="127" y="50" width="12" height="12" fill="#ffda87" stroke="none"/>
+    </symbol>
+    <symbol id="card-back" viewBox="0 0 160 224" stroke-width="1.25" stroke="#ffda87">
+      <rect x="1" y="1" width="158" height="222" rx="13" fill="#104b47" stroke="#fff1cd" stroke-width="6"/>
+      <rect x="9" y="9" width="142" height="206" rx="6"/>
+      <use href="#card-hills" width="160" height="224"/>
+      <use href="#card-hills" width="160" height="224" transform="rotate(180 80 112)"/>
+      <rect x="14" y="14" width="132" height="196" rx="25"/>
+      <g transform="translate(80 112)">
+        <circle r="49" fill="#113b3a"/>
+        <circle r="44" stroke-dasharray="1 5.91" stroke-width="4"/>
+        <circle r="38" fill="#21665c"/>
+        <path d="m-26-26 26 13 26-13-13 26 13 26-26-13-26 13 13-26Z" fill="#ff905d" stroke="#113b3a" stroke-width="2"/>
+        <path d="M0-57 11-11 57 0 11 11 0 57-11 11-57 0-11-11Z" fill="#fff1cc" stroke="#113b3a" stroke-width="2.5"/>
+        <path d="M0 0v-52l10 42Zm0 0h52L10 10Zm0 0v52l-10-42Zm0 0h-52l42-10Z" fill="#ffbc59" stroke="none"/>
+        <circle r="8" fill="#113b3a"/><circle r="3" fill="#fff1cc"/>
+      </g>
+    </symbol>
     <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="8.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="15.5" cy="15.5" r="1.2" fill="currentColor" stroke="none"/></symbol>
     <symbol id="check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
@@ -129,6 +160,7 @@
           <button aria-pressed="true" aria-label="Grid view" title="Grid view" data-layout="grid"><svg aria-hidden="true"><use href="#grid"/></svg></button>
           <button aria-pressed="false" aria-label="Compact grid" title="Compact grid" data-layout="compact"><svg aria-hidden="true"><use href="#compact"/></svg></button>
           <button aria-pressed="false" aria-label="List view" title="List view" data-layout="list"><svg aria-hidden="true"><use href="#rows"/></svg></button>
+          <button id="deck-mode" aria-pressed="false" aria-label="Deck mode" aria-controls="table" title="Draw project cards" hidden><svg aria-hidden="true"><use href="#deck"/></svg><span>Deck</span></button>
         </div>
       </div>
       <div class="filters">
@@ -140,6 +172,42 @@
       </div>
     </div>
     <section class="cards" aria-label="Projects"><!--cards--></section>
+    <section id="table" aria-labelledby="table-title" hidden>
+      <div class="table-bar">
+        <h2 id="table-title"><svg aria-hidden="true"><use href="#deck"/></svg>Card table</h2>
+        <button id="shuffle"><svg aria-hidden="true"><use href="#shuffle-icon"/></svg>Shuffle</button>
+        <button id="exit-table" aria-keyshortcuts="Escape" title="Exit deck mode (Esc)"><svg aria-hidden="true"><use href="#close"/></svg>Exit</button>
+      </div>
+      <div id="playmat">
+        <button id="draw" aria-keyshortcuts="D Space">
+          <span class="pile">
+            <svg class="back" aria-hidden="true"><use href="#card-back"/></svg>
+            <svg class="recycle" aria-hidden="true"><use href="#shuffle-icon"/></svg>
+          </span>
+          <span class="pile-caption"><strong id="draw-label">Draw</strong> <kbd aria-hidden="true">D</kbd><span id="remaining"></span></span>
+        </button>
+        <div id="spot">
+          <div class="card-print">
+            <div class="face-meta"><span id="suit"></span><span id="edition"></span></div>
+            <div id="spot-art"></div>
+            <h3 id="spot-title"></h3>
+            <p id="spot-summary"></p>
+            <div class="table-actions">
+              <a id="table-peek" aria-haspopup="dialog" aria-describedby="spot-title"><svg aria-hidden="true"><use href="#expand"/></svg><span></span></a>
+              <button id="table-pass" aria-describedby="spot-title">Pass<svg aria-hidden="true"><use href="#pass"/></svg></button>
+              <div id="table-links"></div>
+            </div>
+          </div>
+        </div>
+        <div id="discards">
+          <div class="pile" aria-hidden="true"><svg><use href="#layers"/></svg></div>
+          <div class="pile-caption"><strong>Discard</strong><span id="passed"></span></div>
+        </div>
+        <div id="hand" role="group" aria-label="Your hand"></div>
+        <p id="table-hint"></p>
+      </div>
+      <div id="deal-status" class="sr" role="status" aria-atomic="true"></div>
+    </section>
     <div id="empty" hidden><h2>No projects match these filters.</h2><button>Clear filters</button></div>
   </main>
   <dialog id="peek" class="peek" aria-labelledby="peek-title">

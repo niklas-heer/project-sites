@@ -34,6 +34,8 @@ document.addEventListener("click", (e) => {
 const one = (selector) => document.querySelector(selector);
 const root = document.documentElement;
 const grid = one(".cards");
+const table = one("#table");
+const deckMode = one("#deck-mode");
 const categories = [...document.querySelectorAll("[data-filter]")];
 const platform = one('select[aria-label="Platform"]');
 const search = one("input[type=search]");
@@ -41,7 +43,7 @@ const video = one("#video");
 let category = "";
 
 function preference(group, key, initial, apply) {
-  const buttons = [...group.querySelectorAll("button")];
+  const buttons = [...group.querySelectorAll(`button[data-${key}]`)];
   const storageKey = "catalogue." + key;
   function select(value) {
     for (const button of buttons)
@@ -64,13 +66,22 @@ function preference(group, key, initial, apply) {
     };
   }
   group.hidden = false;
+  return select;
 }
 
 preference(one(".theme"), "mode", "system", value => {
   if (value === "system") delete root.dataset.theme;
   else root.dataset.theme = value;
 });
-preference(one(".layouts"), "layout", "grid", value => {
+// Deck mode is temporary. Only the three catalogue layouts are preferences.
+let catalogueLayout;
+const setLayout = preference(one(".layouts"), "layout", "grid", value => {
+  const dealing = value === "deck";
+  grid.hidden = dealing;
+  table.hidden = !dealing;
+  deckMode.setAttribute("aria-pressed", dealing);
+  if (dealing) return;
+  catalogueLayout = value;
   grid.classList.toggle("list", value === "list");
   grid.classList.toggle("compact", value === "compact");
 });
@@ -143,6 +154,7 @@ function render() {
   one("#reset").hidden = !(category || platform.value || withVideo || search.value);
   one(".results [role=status]").textContent = shown === cards.length
     ? shown + " projects" : shown + " of " + cards.length + " projects";
+  if (!table.hidden) deal("filter");
 }
 
 for (const button of categories) {
@@ -218,6 +230,10 @@ for (const { card } of cards) {
 
 document.addEventListener("keydown", (event) => {
   if (event.key !== "Escape" || peekDialog.open) return;
+  if (!table.hidden && passportPanel.hidden) {
+    exitTable();
+    return;
+  }
   clearTimeout(timer);
   for (const details of document.querySelectorAll(".facts[open]")) {
     details.open = false;
@@ -287,7 +303,7 @@ function playTone(freq, delay, duration, volume, type = "sine", endFreq = null) 
   } catch { /* Ignore audio errors in restricted environments. */ }
 }
 
-function playShimmerNoise(startFreq, endFreq, duration, volume) {
+function playShimmerNoise(startFreq, endFreq, duration, volume, delay = 0) {
   const ctx = ensureAudio();
   if (!ctx) return;
   try {
@@ -297,7 +313,7 @@ function playShimmerNoise(startFreq, endFreq, duration, volume) {
       const data = noiseBuf.getChannelData(0);
       for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
     }
-    const now = ctx.currentTime;
+    const now = ctx.currentTime + delay;
     const src = ctx.createBufferSource();
     src.buffer = noiseBuf;
     const filter = ctx.createBiquadFilter();
@@ -307,7 +323,7 @@ function playShimmerNoise(startFreq, endFreq, duration, volume) {
     filter.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
     const gain = ctx.createGain();
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(volume, now + 0.035);
+    gain.gain.exponentialRampToValueAtTime(volume, now + Math.min(.035, duration * .2));
     gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
     src.connect(filter);
     filter.connect(gain);
@@ -347,6 +363,16 @@ function playSound(kind, detail = {}) {
     const base = 1100 + x * 620;
     playShimmerNoise(2800 + x * 1400, 4400 + x * 1800, 0.18, 0.009);
     playTone(base, 0, 0.15, 0.009, "sine", base * 1.18);
+  } else if (kind === "draw") {
+    playShimmerNoise(1100, 6200, .13, .08);
+    playTone(680, .055, .05, .025, "triangle", 210);
+  } else if (kind === "shuffle") {
+    for (let i = 0; i < 10; i++)
+      playShimmerNoise(900 + i * 160, 4400, .07, .065, i * .033);
+  } else if (kind === "play") {
+    playTone(152, 0, .14, .075, "triangle", 58);
+    playTone(1174.66, .045, .18, .022);
+    playTone(1760, .08, .22, .012);
   } else if (kind === "stamp") {
     playTone(215, 0, .09, .065, "triangle", 88);
     playTone(783.99, .035, .21, .03);
@@ -371,6 +397,11 @@ if (soundBtn) {
       else localStorage.removeItem(SOUND_KEY);
     } catch { /* Keep for this page. */ }
     if (soundOn) playSound("stamp");
+    else if (audioCtx) {
+      // Stop any notes still scheduled in a shuffle or a milestone chime.
+      audioCtx.close().catch(() => {});
+      audioCtx = null;
+    }
   };
 }
 
@@ -412,10 +443,10 @@ function burst(element, gold = false) {
 
 // Rare-card 3D tilt, pop-out artwork parallax and holographic glitter for mouse pointers.
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-for (const { card } of cards) {
+function enableTilt(card) {
   let shineAnchor = null;
   card.addEventListener("pointerenter", (event) => {
-    if (event.pointerType === "mouse" && !grid.classList.contains("list")) {
+    if (event.pointerType === "mouse" && !card.closest(".list")) {
       shineAnchor = null;
       playSound("hover", {
         status: card.dataset.status || "active",
@@ -424,7 +455,7 @@ for (const { card } of cards) {
     }
   });
   card.addEventListener("pointermove", (event) => {
-    if (event.pointerType !== "mouse" || reducedMotion.matches || grid.classList.contains("list"))
+    if (event.pointerType !== "mouse" || reducedMotion.matches || card.closest(".list"))
       return;
     const rect = card.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
@@ -462,6 +493,7 @@ for (const { card } of cards) {
   card.addEventListener("pointerleave", clearTilt);
   card.addEventListener("pointercancel", clearTilt);
 }
+for (const { card } of cards) enableTilt(card);
 
 // Local-only Explorer Passport: tracks demos clicked on this device, never sent anywhere.
 const knownSlugs = new Set(cards.map(c => c.slug));
@@ -519,6 +551,7 @@ function renderPassport() {
     }
   }
 
+  if (!table.hidden) updateTableStamps();
   const gamesTotal = byCategory.get("Games") ?? 0;
   const gamesTried = triedByCategory.get("Games") ?? 0;
   const catsTouched = [...triedByCategory.values()].filter(v => v > 0).length;
@@ -565,15 +598,15 @@ function renderPassport() {
   }));
 }
 
-function stampCard(slug) {
+function stampCard(slug, sound = "stamp") {
   if (!knownSlugs.has(slug) || tried.has(slug)) return;
   tried.add(slug);
   saveTried();
   const prevEarned = earnedCount;
   renderPassport();
-  const card = one("#" + slug);
+  const card = table.hidden ? one("#" + slug) : table.querySelector(`[data-project="${slug}"]`);
   burst(card, true);
-  if (earnedCount === prevEarned) playSound("stamp");
+  if (earnedCount === prevEarned || sound === "play") playSound(sound);
 }
 
 grid.addEventListener("click", (event) => {
@@ -795,3 +828,249 @@ if (peekDialog) {
     if (showPeek(article)) event.preventDefault();
   });
 }
+
+// The first card in the hand is face up. Drawing tucks it into the fan,
+// unless it was played. A full hand drops the oldest card on the discard pile.
+const draw = one("#draw");
+const shuffle = one("#shuffle");
+const hand = one("#hand");
+const spot = one("#spot");
+const face = spot.querySelector(".card-print");
+const tablePeek = one("#table-peek");
+const playmat = one("#playmat");
+const discardPile = one("#discards .pile");
+const handLimit = 5;
+let pack = [];
+let dealt = [];
+let discarded = [];
+let played = false;
+enableTilt(face);
+
+function cardName(card) {
+  return card.querySelector("h2").textContent;
+}
+
+function updateTableStamps() {
+  for (const print of table.querySelectorAll("[data-project]")) {
+    if (tried.has(print.dataset.project)) print.dataset.tried = "true";
+    else delete print.dataset.tried;
+  }
+}
+
+// Reuse the printed illustrations and links. Keep the original articles in
+// catalogue order so filters, Peek navigation and the no-script page agree.
+function printCard(print, card, art) {
+  print.dataset.project = card.id;
+  print.dataset.status = card.dataset.status || "";
+  const picture = document.createElement("span");
+  picture.className = "art";
+  for (const layer of card.querySelector(".art").children) picture.append(layer.cloneNode(true));
+  const stamp = card.querySelector(".stamp").cloneNode(true);
+  stamp.removeAttribute("aria-hidden");
+  art.replaceChildren(picture, stamp);
+}
+
+function smallCard(card, interactive) {
+  const print = document.createElement(interactive ? "button" : "span");
+  print.className = "card-print mini";
+  const art = document.createElement("span");
+  art.className = "mini-art";
+  const title = document.createElement("strong");
+  title.textContent = cardName(card);
+  printCard(print, card, art);
+  print.append(art, title);
+  if (interactive) {
+    print.title = "Play " + title.textContent;
+    const prefix = document.createElement("span");
+    prefix.className = "sr";
+    prefix.textContent = "Play ";
+    print.prepend(prefix);
+    enableTilt(print);
+    print.onclick = () => playFromHand(card);
+  }
+  return print;
+}
+
+function showFace(card) {
+  printCard(face, card, one("#spot-art"));
+  one("#suit").replaceChildren(card.querySelector(".title span").cloneNode(true));
+  const serial = String(Number(card.dataset.rank) + 1).padStart(2, "0");
+  const status = card.dataset.status;
+  one("#edition").textContent = (status ? status + " · " : "") + "№ " + serial;
+  one("#spot-title").textContent = cardName(card);
+  one("#spot-summary").textContent = card.querySelector(".detail p").textContent;
+  tablePeek.href = card.querySelector(".action").href;
+  tablePeek.dataset.action = "demo-" + card.id;
+  tablePeek.querySelector("span").textContent = card.dataset.peek === "card" ? "Peek at card" : "Peek live demo";
+  const links = [...card.querySelectorAll(".links a:not(.action)")];
+  one("#table-links").replaceChildren(...links.map(link => link.cloneNode(true)));
+}
+
+// Measure before and after the DOM update so cards travel between their
+// actual positions, including when the fan wraps into two rows on a phone.
+function animateDeal(positions, shuffling) {
+  const stack = one("#draw .pile").getBoundingClientRect();
+  const draws = [spot.hidden ? null : spot, ...hand.children, discardPile.querySelector(".mini")].filter(Boolean);
+  for (const [i, el] of draws.entries()) {
+    const slug = el === spot ? face.dataset.project : el.dataset.project;
+    const from = shuffling ? stack : positions.get(slug) ?? stack;
+    const to = el.getBoundingClientRect();
+    const x = from.left - to.left + (from.width - to.width) / 2;
+    const y = from.top - to.top + (from.height - to.height) / 2;
+    const scale = from.width / to.width;
+    if (Math.abs(x) < 1 && Math.abs(y) < 1 && Math.abs(scale - 1) < .01) continue;
+    el.animate([
+      { transform: `translate(${x}px, ${y}px) rotate(-8deg) scale(${scale})` },
+      { transform: "none" },
+    ], { duration: 360, delay: shuffling ? 100 + i * 55 : 0, easing: "cubic-bezier(.2,.8,.25,1)", fill: "backwards" });
+  }
+  if (!shuffling) return;
+  const back = draw.querySelector(".back");
+  for (let i = 0; i < 5; i++) {
+    let x = i % 2 ? -25 : 25;
+    if (i === 0 && positions.has(discardPile)) x = positions.get(discardPile).x - stack.x;
+    const slip = back.cloneNode(true);
+    slip.classList.add("slip");
+    back.after(slip);
+    const riffle = slip.animate([
+      { transform: `translateX(${x}px) rotate(9deg)` },
+      { transform: "translateY(-16px) rotate(-7deg)" },
+      { transform: "none" },
+    ], { duration: 280, delay: i * 40, easing: "ease-out" });
+    riffle.onfinish = () => slip.remove();
+  }
+}
+
+function renderTable(action) {
+  const positions = new Map();
+  const animate = !reducedMotion.matches && action !== "filter" && !playmat.hidden;
+  if (animate) {
+    for (const el of table.querySelectorAll("[data-project]"))
+      positions.set(el.dataset.project, el.getBoundingClientRect());
+    if (discardPile.querySelector(".mini")) positions.set(discardPile, discardPile.getBoundingClientRect());
+  }
+  const [current, ...fan] = dealt;
+  spot.hidden = !current;
+  if (current) showFace(current);
+  else delete face.dataset.project;
+  hand.replaceChildren(...fan.map((card, i) => {
+    const print = smallCard(card, true);
+    print.style.setProperty("--offset", i - (fan.length - 1) / 2);
+    return print;
+  }));
+  hand.hidden = !fan.length;
+  discardPile.querySelector(".mini")?.remove();
+  if (discarded.length) discardPile.append(smallCard(discarded.at(-1), false));
+  updateTableStamps();
+  draw.classList.toggle("empty", !pack.length);
+  draw.style.setProperty("--depth", Math.min(14, pack.length * .45) + "px");
+  one("#draw-label").textContent = pack.length ? "Draw" : "Reshuffle";
+  one("#remaining").textContent = pack.length + " left";
+  one("#passed").textContent = discarded.length + (discarded.length === 1 ? " card" : " cards");
+  one("#table-hint").textContent = !current ? "That’s the whole deck. Shuffle to play again."
+    : fan.length ? "Play a card from your hand to earn a passport stamp."
+    : "Open Peek to earn a passport stamp.";
+  const message = { shuffle: "Shuffled.", filter: "Filtered.", draw: "Drew a card.", play: "Played.", pass: "Passed." };
+  const title = current ? cardName(current) + " on the table. " : "";
+  one("#deal-status").textContent = `${message[action]} ${title}${pack.length} left in the deck, ${fan.length} in hand, ${discarded.length} discarded.`;
+  if (animate) animateDeal(positions, action === "shuffle");
+}
+
+function deal(action = "shuffle") {
+  pack = visibleOrder();
+  playmat.hidden = shuffle.disabled = !pack.length;
+  discarded = [];
+  played = false;
+  for (let i = pack.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pack[i], pack[j]] = [pack[j], pack[i]];
+  }
+  // Even a small category should have something left to draw.
+  dealt = pack.splice(0, Math.min(4, Math.max(1, pack.length - 1)));
+  renderTable(action);
+  if (action === "shuffle" && !playmat.hidden) playSound("shuffle");
+}
+
+function drawCard() {
+  if (!pack.length) return deal();
+  if (played) discarded.push(dealt.shift());
+  if (dealt.length === handLimit) discarded.push(dealt.pop());
+  dealt.unshift(pack.pop());
+  played = false;
+  renderTable("draw");
+  playSound("draw");
+}
+
+function playFromHand(card) {
+  dealt.splice(dealt.indexOf(card), 1);
+  discarded.push(dealt.shift());
+  dealt.unshift(card);
+  played = true;
+  renderTable("play");
+  if (tried.has(card.id)) playSound("play");
+  else stampCard(card.id, "play");
+  tablePeek.focus();
+}
+
+one("#table-pass").onclick = () => {
+  discarded.push(dealt.shift());
+  if (!dealt.length && pack.length) dealt.push(pack.pop());
+  played = false;
+  renderTable("pass");
+  playSound("draw");
+  if (!dealt.length) draw.focus();
+};
+hand.onkeydown = event => {
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  const index = [...hand.children].indexOf(event.target);
+  const step = event.key === "ArrowRight" ? 1 : -1;
+  event.preventDefault();
+  hand.children[(index + step + hand.children.length) % hand.children.length].focus();
+};
+tablePeek.onclick = event => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  peekOpener = tablePeek;
+  if (showPeek(dealt[0])) {
+    event.preventDefault();
+    played = true;
+  }
+};
+one("#table-links").onclick = event => {
+  if (event.target.closest('[data-action="story"], [data-action="video"]')) {
+    played = true;
+    stampCard(dealt[0].id);
+  }
+};
+
+function exitTable() {
+  setLayout(catalogueLayout);
+  deckMode.focus();
+}
+
+draw.onclick = drawCard;
+shuffle.onclick = () => deal();
+one("#exit-table").onclick = exitTable;
+deckMode.hidden = false;
+deckMode.onclick = () => {
+  if (!table.hidden) return exitTable();
+  setLayout("deck");
+  deal();
+  (shuffle.disabled ? one("#exit-table") : draw).focus({ preventScroll: true });
+  table.scrollIntoView({
+    block: table.offsetHeight > window.innerHeight ? "start" : "nearest",
+    behavior: reducedMotion.matches ? "instant" : "smooth",
+  });
+};
+
+document.addEventListener("keydown", event => {
+  if (table.hidden || peekDialog.open || shuffle.disabled || event.defaultPrevented ||
+      event.altKey || event.ctrlKey || event.metaKey || event.target.closest("input, select, textarea, [contenteditable]")) return;
+  // Space retains its native action on focused buttons.
+  if (event.key.toLowerCase() === "d" || (event.key === " " && !event.target.closest("button, summary"))) {
+    event.preventDefault();
+    if (!event.repeat) {
+      draw.focus({ preventScroll: true });
+      drawCard();
+    }
+  }
+});

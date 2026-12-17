@@ -25,6 +25,8 @@ Search by name, description, technology or platform. Try `Rust Linux` to find pr
 
 The grid fits up to four cards per row. Compact grid fits up to five. List view puts one project on each row. The monitor button follows the browser’s light or dark preference. The sun and moon override it. The browser remembers those choices locally. Search text stays on the page and never goes to the counter.
 
+Choose **Deck** to shuffle the matching projects. Click the stack or press **D** to draw. You can hold five cards, including the face-up project. Drawing moves the oldest card in a full hand to the discard pile. **Pass** discards the face-up card. Play a card from your hand or open **Peek** to earn a passport stamp. **Shuffle** brings back every matching project. **Exit** or **Escape** returns to the previous layout. Reloading also leaves the table.
+
 ## Sort by activity
 
 **Latest activity** shows the most recent GitHub push first. A card with several repositories uses the newest push across them, including ports and talk sessions. Dates use UTC. A push can include a documentation edit or an automated update. Visits to a demo have no effect on the order.
@@ -42,7 +44,7 @@ Hover over a card or tab to its links to see a project fact, the tools behind it
 To test the built cards in Chromium and WebKit, run the following after `mise run check`. The browser checks use the local build and block outside requests.
 
 ```sh
-npm install --prefix browser --no-save --package-lock=false playwright@1.63.0
+npm install --prefix browser --no-save --package-lock=false playwright@1.63.0 axe-core@4.10.3
 browser/node_modules/.bin/playwright install chromium webkit
 node browser/cards.mjs
 ```
