@@ -225,34 +225,152 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
-// Subtle 3D tilt and specular glint for desktop mouse pointers when motion is allowed.
+// Optional synthesized Web Audio card sound effects (off by default, zero audio files).
+const SOUND_KEY = "catalogue.sound";
+const soundBtn = one("#sound");
+let soundOn = false;
+let audioCtx = null;
+let lastHoverSound = 0;
+
+function updateSoundUi() {
+  if (!soundBtn) return;
+  soundBtn.setAttribute("aria-pressed", String(soundOn));
+  const use = soundBtn.querySelector("use");
+  if (use) use.setAttribute("href", soundOn ? "#volume" : "#mute");
+}
+
+try {
+  soundOn = localStorage.getItem(SOUND_KEY) === "on";
+} catch { /* Keep default when storage is blocked. */ }
+updateSoundUi();
+
+function playTone(freq, delay, duration, volume, type = "sine") {
+  if (!soundOn) return;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return;
+  try {
+    if (!audioCtx) audioCtx = new Ctx();
+    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+    const now = audioCtx.currentTime + delay;
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(volume, now + 0.01);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start(now);
+    osc.stop(now + duration + 0.02);
+  } catch { /* Ignore audio errors in restricted environments. */ }
+}
+
+function playSound(kind) {
+  if (!soundOn) return;
+  if (kind === "hover") {
+    const now = performance.now();
+    if (now - lastHoverSound < 160) return;
+    lastHoverSound = now;
+    playTone(620, 0, 0.032, 0.022, "triangle");
+  } else if (kind === "stamp") {
+    playTone(523.25, 0, 0.11, 0.055, "triangle");
+    playTone(783.99, 0.06, 0.16, 0.055, "sine");
+  } else if (kind === "surprise") {
+    playTone(440, 0, 0.08, 0.045, "triangle");
+    playTone(554.37, 0.06, 0.08, 0.045, "triangle");
+    playTone(659.25, 0.12, 0.16, 0.055, "sine");
+  } else if (kind === "unlock") {
+    playTone(523.25, 0, 0.1, 0.05, "sine");
+    playTone(659.25, 0.07, 0.1, 0.05, "sine");
+    playTone(783.99, 0.14, 0.12, 0.055, "sine");
+    playTone(1046.5, 0.21, 0.24, 0.06, "sine");
+  }
+}
+
+if (soundBtn) {
+  soundBtn.onclick = () => {
+    soundOn = !soundOn;
+    updateSoundUi();
+    try {
+      if (soundOn) localStorage.setItem(SOUND_KEY, "on");
+      else localStorage.removeItem(SOUND_KEY);
+    } catch { /* Keep for this page. */ }
+    if (soundOn) playSound("stamp");
+  };
+}
+
+// Visual edge sparkle burst around a card or badge (skipped when reduced motion is enabled).
+function burst(element, gold = false) {
+  if (reducedMotion.matches || !element) return;
+  const rect = element.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  const palette = gold
+    ? ["#ffd166", "#ff9f43", "#fff3b0", "#ff6b9d"]
+    : ["#ff4d79", "#ffd166", "#52e5a5", "#3bc9ff", "#b15dff"];
+  for (let i = 0; i < 10; i++) {
+    const dot = document.createElement("span");
+    dot.className = "spark-dot";
+    const side = i % 4;
+    const x = side === 0 ? rect.left + rect.width * Math.random()
+      : side === 1 ? rect.right - 2
+      : side === 2 ? rect.left + 2
+      : rect.left + rect.width * Math.random();
+    const y = side === 0 ? rect.top - 4
+      : side === 3 ? rect.top + rect.height * 0.28
+      : rect.top + rect.height * (0.12 + Math.random() * 0.45);
+    const dx = side === 1 ? 26 + Math.random() * 28
+      : side === 2 ? -(26 + Math.random() * 28)
+      : (Math.random() - 0.5) * 72;
+    const dy = -(24 + Math.random() * 38);
+    dot.style.left = x.toFixed(1) + "px";
+    dot.style.top = y.toFixed(1) + "px";
+    dot.style.setProperty("--dx", dx.toFixed(1) + "px");
+    dot.style.setProperty("--dy", dy.toFixed(1) + "px");
+    dot.style.setProperty("--spark-color", palette[i % palette.length]);
+    document.body.append(dot);
+    setTimeout(() => dot.remove(), 680);
+  }
+}
+
+// Rare-card 3D tilt, pop-out artwork parallax and holographic glitter for mouse pointers.
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 for (const { card } of cards) {
+  card.addEventListener("pointerenter", (event) => {
+    if (event.pointerType === "mouse" && !grid.classList.contains("list"))
+      playSound("hover");
+  });
   card.addEventListener("pointermove", (event) => {
     if (event.pointerType !== "mouse" || reducedMotion.matches || grid.classList.contains("list"))
       return;
     const rect = card.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
-    const x = (event.clientX - rect.left) / rect.width;
-    const y = (event.clientY - rect.top) / rect.height;
-    const rx = ((0.5 - y) * 6).toFixed(2) + "deg";
-    const ry = ((x - 0.5) * 6).toFixed(2) + "deg";
-    const px = ((0.5 - x) * 8).toFixed(1) + "px";
-    const py = ((0.5 - y) * 6).toFixed(1) + "px";
+    const x = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+    const y = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
+    const rx = ((0.5 - y) * 10).toFixed(2) + "deg";
+    const ry = ((x - 0.5) * 10).toFixed(2) + "deg";
+    const px = ((x - 0.5) * 10).toFixed(1) + "px";
+    const py = ((y - 0.5) * 6).toFixed(1) + "px";
+    const hx = (12 + x * 76).toFixed(1) + "%";
+    const hy = (12 + y * 76).toFixed(1) + "%";
+    const sx = ((0.5 - x) * 24).toFixed(1) + "px";
+    const sy = ((0.5 - y) * 20).toFixed(1) + "px";
     card.style.setProperty("--rx", rx);
     card.style.setProperty("--ry", ry);
     card.style.setProperty("--px", px);
     card.style.setProperty("--py", py);
+    card.style.setProperty("--hx", hx);
+    card.style.setProperty("--hy", hy);
+    card.style.setProperty("--sx", sx);
+    card.style.setProperty("--sy", sy);
     card.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
     card.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
     card.classList.add("tilting");
   });
   function clearTilt() {
     card.classList.remove("tilting");
-    card.style.removeProperty("--rx");
-    card.style.removeProperty("--ry");
-    card.style.removeProperty("--px");
-    card.style.removeProperty("--py");
+    for (const prop of ["--rx", "--ry", "--px", "--py", "--hx", "--hy", "--sx", "--sy", "--gx", "--gy"])
+      card.style.removeProperty(prop);
   }
   card.addEventListener("pointerleave", clearTilt);
   card.addEventListener("pointercancel", clearTilt);
@@ -285,6 +403,7 @@ function explorerRank(n, total) {
   return "Window Shopper";
 }
 
+let earnedCount = -1;
 function renderPassport() {
   const total = cards.length;
   const n = tried.size;
@@ -322,6 +441,12 @@ function renderPassport() {
     { label: "Category Hopper", detail: "Try 4 categories", earned: catsTouched >= 4 },
     { label: "Deep Diver", detail: "Try 10 demos", earned: n >= 10 },
   ];
+  const nowEarned = milestones.filter(m => m.earned).length;
+  if (earnedCount >= 0 && nowEarned > earnedCount) {
+    playSound("unlock");
+    burst(one("#passport-btn"), true);
+  }
+  earnedCount = nowEarned;
   const badgeBox = one("#passport-badges");
   badgeBox.replaceChildren(...milestones.map(m => {
     const span = document.createElement("span");
@@ -347,7 +472,11 @@ function stampCard(slug) {
   if (!knownSlugs.has(slug) || tried.has(slug)) return;
   tried.add(slug);
   saveTried();
+  const prevEarned = earnedCount;
   renderPassport();
+  const card = one("#" + slug);
+  burst(card, true);
+  if (earnedCount === prevEarned) playSound("stamp");
 }
 
 grid.addEventListener("click", (event) => {
@@ -392,6 +521,8 @@ one("#surprise").onclick = () => {
   }
   const actionLink = pick.card.querySelector(".action");
   if (actionLink) actionLink.focus({ preventScroll: true });
+  playSound("surprise");
+  burst(pick.card, false);
   spotlightTimer = setTimeout(() => { delete pick.card.dataset.spotlight; }, 2400);
 };
 

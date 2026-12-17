@@ -201,11 +201,20 @@ async function passportAndTilt(browser) {
   const firstId = await page.locator("article").first().getAttribute("id");
   assert.equal(firstId, projects[0].slug);
 
-  // Desktop mouse pointermove tilts a card and clears on pointerleave.
+  // Desktop mouse pointermove tilts a card, pops artwork above the top edge and drives holo glitter.
   const card = page.locator("article").first();
+  const restTop = (await card.locator(".art").boundingBox()).y;
   const box = await card.boundingBox();
   await page.mouse.move(box.x + box.width * 0.2, box.y + box.height * 0.2);
-  assert.ok(await card.evaluate((el) => el.classList.contains("tilting") && Boolean(el.style.getPropertyValue("--rx"))));
+  assert.ok(await card.evaluate((el) =>
+    el.classList.contains("tilting") &&
+    Boolean(el.style.getPropertyValue("--rx")) &&
+    Boolean(el.style.getPropertyValue("--hx")) &&
+    Boolean(el.style.getPropertyValue("--sx")),
+  ));
+  await page.waitForTimeout(140);
+  const poppedTop = (await card.locator(".art").boundingBox()).y;
+  assert.ok(poppedTop < restTop - 10, `expected artwork to pop above card (${poppedTop} vs ${restTop})`);
   await page.mouse.move(0, 0);
   assert.ok(await card.evaluate((el) => !el.classList.contains("tilting")));
 
@@ -227,12 +236,17 @@ async function passportAndTilt(browser) {
   assert.equal(await page.textContent("#passport-rank"), "Curious Visitor");
   assert.equal(await page.locator("#" + projects[0].slug).getAttribute("data-tried"), "true");
 
-  // Surprise me spotlights an untried visible card and opens its Details sheet.
+  // Surprise me spotlights an untried visible card, opens its Details sheet and fires edge sparkles.
+  await page.click("#sound");
+  assert.equal(await page.locator("#sound").getAttribute("aria-pressed"), "true");
   await page.click("#surprise");
   const spotlighted = page.locator('article[data-spotlight="true"]');
   assert.equal(await spotlighted.count(), 1);
   assert.notEqual(await spotlighted.getAttribute("id"), projects[0].slug);
   assert.ok(await spotlighted.locator(".facts").evaluate((d) => d.open));
+  assert.ok(await page.locator(".spark-dot").count() > 0);
+  await page.click("#sound");
+  assert.equal(await page.locator("#sound").getAttribute("aria-pressed"), "false");
 
   // Reset clears stamps cleanly.
   await page.click("#passport-btn");
