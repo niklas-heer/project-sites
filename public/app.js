@@ -231,6 +231,8 @@ const soundBtn = one("#sound");
 let soundOn = false;
 let audioCtx = null;
 let lastHoverSound = 0;
+let lastShineSound = 0;
+let noiseBuf = null;
 
 function updateSoundUi() {
   if (!soundBtn) return;
@@ -244,35 +246,95 @@ try {
 } catch { /* Keep default when storage is blocked. */ }
 updateSoundUi();
 
-function playTone(freq, delay, duration, volume, type = "sine") {
-  if (!soundOn) return;
+function ensureAudio() {
+  if (!soundOn) return null;
   const Ctx = window.AudioContext || window.webkitAudioContext;
-  if (!Ctx) return;
+  if (!Ctx) return null;
+  if (!audioCtx) audioCtx = new Ctx();
+  if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+  return audioCtx;
+}
+
+function playTone(freq, delay, duration, volume, type = "sine", endFreq = null) {
+  const ctx = ensureAudio();
+  if (!ctx) return;
   try {
-    if (!audioCtx) audioCtx = new Ctx();
-    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
-    const now = audioCtx.currentTime + delay;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
+    const now = ctx.currentTime + delay;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
     osc.type = type;
     osc.frequency.setValueAtTime(freq, now);
+    if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(volume, now + 0.01);
+    gain.gain.exponentialRampToValueAtTime(volume, now + Math.min(0.018, duration * 0.25));
     gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
     osc.connect(gain);
-    gain.connect(audioCtx.destination);
+    gain.connect(ctx.destination);
     osc.start(now);
     osc.stop(now + duration + 0.02);
   } catch { /* Ignore audio errors in restricted environments. */ }
 }
 
-function playSound(kind) {
+function playShimmerNoise(startFreq, endFreq, duration, volume) {
+  const ctx = ensureAudio();
+  if (!ctx) return;
+  try {
+    if (!noiseBuf) {
+      const length = Math.floor(ctx.sampleRate * 0.35);
+      noiseBuf = ctx.createBuffer(1, length, ctx.sampleRate);
+      const data = noiseBuf.getChannelData(0);
+      for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
+    }
+    const now = ctx.currentTime;
+    const src = ctx.createBufferSource();
+    src.buffer = noiseBuf;
+    const filter = ctx.createBiquadFilter();
+    filter.type = "bandpass";
+    filter.Q.setValueAtTime(6.5, now);
+    filter.frequency.setValueAtTime(startFreq, now);
+    filter.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(volume, now + 0.035);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    src.start(now);
+    src.stop(now + duration + 0.02);
+  } catch { /* Ignore audio errors in restricted environments. */ }
+}
+
+function playSound(kind, detail = {}) {
   if (!soundOn) return;
   if (kind === "hover") {
     const now = performance.now();
-    if (now - lastHoverSound < 160) return;
+    if (now - lastHoverSound < 210) return;
     lastHoverSound = now;
-    playTone(620, 0, 0.032, 0.022, "triangle");
+    const { status = "active", tried: isTried = false } = detail;
+    if (status === "archived") {
+      playTone(540, 0, 0.03, 0.016, "triangle");
+      return;
+    }
+    // Delicate foil-shine swell paired with soft crystalline harmonics.
+    playShimmerNoise(2400, 5200, 0.22, 0.014);
+    if (isTried) {
+      playTone(1318.5, 0, 0.16, 0.016, "sine", 1567.98);
+      playTone(2093.0, 0.04, 0.2, 0.013, "sine", 2637.02);
+    } else if (status === "stable") {
+      playTone(987.77, 0, 0.16, 0.013, "sine", 1318.51);
+    } else {
+      playTone(1174.66, 0, 0.15, 0.015, "sine", 1567.98);
+      playTone(2349.32, 0.035, 0.18, 0.01, "sine", 2637.02);
+    }
+  } else if (kind === "shine") {
+    const now = performance.now();
+    if (now - lastShineSound < 450) return;
+    lastShineSound = now;
+    const x = Math.min(1, Math.max(0, detail.x ?? 0.5));
+    const base = 1100 + x * 620;
+    playShimmerNoise(2800 + x * 1400, 4400 + x * 1800, 0.18, 0.009);
+    playTone(base, 0, 0.15, 0.009, "sine", base * 1.18);
   } else if (kind === "stamp") {
     playTone(523.25, 0, 0.11, 0.055, "triangle");
     playTone(783.99, 0.06, 0.16, 0.055, "sine");
@@ -336,9 +398,15 @@ function burst(element, gold = false) {
 // Rare-card 3D tilt, pop-out artwork parallax and holographic glitter for mouse pointers.
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 for (const { card } of cards) {
+  let shineAnchor = null;
   card.addEventListener("pointerenter", (event) => {
-    if (event.pointerType === "mouse" && !grid.classList.contains("list"))
-      playSound("hover");
+    if (event.pointerType === "mouse" && !grid.classList.contains("list")) {
+      shineAnchor = null;
+      playSound("hover", {
+        status: card.dataset.status || "active",
+        tried: card.dataset.tried === "true",
+      });
+    }
   });
   card.addEventListener("pointermove", (event) => {
     if (event.pointerType !== "mouse" || reducedMotion.matches || grid.classList.contains("list"))
@@ -347,6 +415,13 @@ for (const { card } of cards) {
     if (!rect.width || !rect.height) return;
     const x = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
     const y = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
+    if (card.dataset.status !== "archived") {
+      if (!shineAnchor) shineAnchor = { x, y };
+      else if (Math.hypot(x - shineAnchor.x, y - shineAnchor.y) >= 0.22) {
+        shineAnchor = { x, y };
+        playSound("shine", { x });
+      }
+    }
     const rx = ((0.5 - y) * 10).toFixed(2) + "deg";
     const ry = ((x - 0.5) * 10).toFixed(2) + "deg";
     const px = ((x - 0.5) * 10).toFixed(1) + "px";
@@ -368,6 +443,7 @@ for (const { card } of cards) {
     card.classList.add("tilting");
   });
   function clearTilt() {
+    shineAnchor = null;
     card.classList.remove("tilting");
     for (const prop of ["--rx", "--ry", "--px", "--py", "--hx", "--hy", "--sx", "--sy", "--gx", "--gy"])
       card.style.removeProperty(prop);
