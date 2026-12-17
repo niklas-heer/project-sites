@@ -93,6 +93,8 @@ export function validate(projects) {
     }
     if (p.highlight.length > 90)
       throw Error("Highlight exceeds 90 characters for " + p.slug);
+    if ("peek" in p && p.peek !== "card")
+      throw Error("Invalid peek mode for " + p.slug);
     for (const key of [
       "repo",
       "demo",
@@ -118,10 +120,12 @@ export function validate(projects) {
 function card(p, rank) {
   const demo = `href="${escape(p.demo)}" data-action="demo-${p.slug}"`;
   const link = (href, event, label, symbol) =>
-    `<a href="${escape(href)}" data-action="${event}" aria-label="${escape(p.title)} ${label}">${icon(symbol)}${label}</a>`;
-  return `<!--project:${p.slug}--><article id="${p.slug}" data-rank="${rank}" data-category="${escape(p.category)}" data-stack="${escape(p.stack.join(" "))}" data-platforms="${escape(p.platforms.join("|"))}">
+    `<a href="${escape(href)}" data-action="${event}" aria-label="${escape(p.title)} ${escape(label)}" title="${escape(label)}">${icon(symbol)}<span>${escape(label)}</span></a>`;
+  return `<!--project:${p.slug}--><article id="${p.slug}" data-rank="${rank}" data-category="${escape(p.category)}" data-stack="${escape(p.stack.join(" "))}" data-platforms="${escape(p.platforms.join("|"))}"${p.peek ? ` data-peek="${escape(p.peek)}"` : ""}>
    <div class="cover">
-    <a class="art" ${demo} tabindex="-1" aria-hidden="true"><img src="/catalogue/${p.slug}.svg" alt="" width="640" height="240"></a>
+    <a class="art" ${demo} tabindex="-1" aria-hidden="true"><img src="/catalogue/${p.slug}.svg" alt="" width="640" height="240">
+     <svg class="glints" aria-hidden="true"><use href="#spark" width="17" height="17" x="16%" y="37%"/><use href="#spark" width="17" height="17" x="35%" y="15%"/><use href="#spark" width="17" height="17" x="67%" y="56%"/><use href="#spark" width="17" height="17" x="83%" y="28%"/></svg>
+    </a>
     <span class="stamp" aria-hidden="true">${icon("check")}Tried</span>
     <details class="facts">
      <summary>Details<span class="sr"> for ${escape(p.title)}</span>${icon("plus")}</summary>

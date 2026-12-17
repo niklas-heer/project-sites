@@ -139,8 +139,10 @@ function render() {
     button.querySelector("span").textContent = group ? (totals.get(group) ?? 0) : matches;
   }
   one("#empty").hidden = shown !== 0;
+  one("#surprise").disabled = shown === 0;
   one("#reset").hidden = !(category || platform.value || withVideo || search.value);
-  one("[role=status]").textContent = shown + " of " + cards.length + " projects";
+  one(".results [role=status]").textContent = shown === cards.length
+    ? shown + " projects" : shown + " of " + cards.length + " projects";
 }
 
 for (const button of categories) {
@@ -180,6 +182,7 @@ const compact = matchMedia("(max-width: 760px)");
 let timer;
 for (const { card } of cards) {
   const details = card.querySelector(".facts");
+  const detail = card.querySelector(".detail");
 
   function show() {
     if (details.open || card.hidden || (compact.matches && card.closest(".list")))
@@ -192,9 +195,11 @@ for (const { card } of cards) {
     if (details.hasAttribute("data-preview")) details.open = false;
     delete details.dataset.preview;
   }
-  card.addEventListener("pointerenter", (event) => {
+  // Leave the entire illustration visible while the pointer explores the foil.
+  detail.addEventListener("pointerenter", (event) => {
     if (event.pointerType === "mouse") timer = setTimeout(show, 170);
   });
+  detail.addEventListener("pointerleave", () => clearTimeout(timer));
   card.addEventListener("pointerleave", () => {
     clearTimeout(timer);
     if (!card.querySelector(":focus-visible")) hide();
@@ -212,7 +217,7 @@ for (const { card } of cards) {
 }
 
 document.addEventListener("keydown", (event) => {
-  if (event.key !== "Escape") return;
+  if (event.key !== "Escape" || peekDialog.open) return;
   clearTimeout(timer);
   for (const details of document.querySelectorAll(".facts[open]")) {
     details.open = false;
@@ -220,6 +225,7 @@ document.addEventListener("keydown", (event) => {
   }
   const passport = one("#passport");
   if (passport && !passport.hidden) {
+    if (passport.contains(document.activeElement)) passportBtn.focus();
     passport.hidden = true;
     one("#passport-btn")?.setAttribute("aria-expanded", "false");
   }
@@ -245,13 +251,19 @@ try {
   soundOn = localStorage.getItem(SOUND_KEY) === "on";
 } catch { /* Keep default when storage is blocked. */ }
 updateSoundUi();
+soundBtn.hidden = false;
 
 function ensureAudio() {
   if (!soundOn) return null;
   const Ctx = window.AudioContext || window.webkitAudioContext;
   if (!Ctx) return null;
-  if (!audioCtx) audioCtx = new Ctx();
-  if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+  try {
+    if (!audioCtx) audioCtx = new Ctx();
+  } catch { return null; }
+  if (audioCtx.state === "suspended") {
+    if (!navigator.userActivation?.isActive) return null;
+    audioCtx.resume().catch(() => {});
+  }
   return audioCtx;
 }
 
@@ -266,7 +278,7 @@ function playTone(freq, delay, duration, volume, type = "sine", endFreq = null) 
     osc.frequency.setValueAtTime(freq, now);
     if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, now + duration);
     gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(volume, now + Math.min(0.018, duration * 0.25));
+    gain.gain.linearRampToValueAtTime(volume, now + Math.min(.012, duration * .2));
     gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
     osc.connect(gain);
     gain.connect(ctx.destination);
@@ -329,15 +341,15 @@ function playSound(kind, detail = {}) {
     }
   } else if (kind === "shine") {
     const now = performance.now();
-    if (now - lastShineSound < 450) return;
+    if (now - lastHoverSound < 200 || now - lastShineSound < 580) return;
     lastShineSound = now;
     const x = Math.min(1, Math.max(0, detail.x ?? 0.5));
     const base = 1100 + x * 620;
     playShimmerNoise(2800 + x * 1400, 4400 + x * 1800, 0.18, 0.009);
     playTone(base, 0, 0.15, 0.009, "sine", base * 1.18);
   } else if (kind === "stamp") {
-    playTone(523.25, 0, 0.11, 0.055, "triangle");
-    playTone(783.99, 0.06, 0.16, 0.055, "sine");
+    playTone(215, 0, .09, .065, "triangle", 88);
+    playTone(783.99, .035, .21, .03);
   } else if (kind === "surprise") {
     playTone(440, 0, 0.08, 0.045, "triangle");
     playTone(554.37, 0.06, 0.08, 0.045, "triangle");
@@ -367,6 +379,8 @@ function burst(element, gold = false) {
   if (reducedMotion.matches || !element) return;
   const rect = element.getBoundingClientRect();
   if (!rect.width || !rect.height) return;
+  const scrollTop = window.scrollY;
+  const width = document.documentElement.clientWidth;
   const palette = gold
     ? ["#ffd166", "#ff9f43", "#fff3b0", "#ff6b9d"]
     : ["#ff4d79", "#ffd166", "#52e5a5", "#3bc9ff", "#b15dff"];
@@ -386,8 +400,9 @@ function burst(element, gold = false) {
       : (Math.random() - 0.5) * 72;
     const dy = -(24 + Math.random() * 38);
     dot.style.left = x.toFixed(1) + "px";
-    dot.style.top = y.toFixed(1) + "px";
-    dot.style.setProperty("--dx", dx.toFixed(1) + "px");
+    dot.style.top = (y + scrollTop).toFixed(1) + "px";
+    const travel = Math.min(width - x - 12, Math.max(12 - x, dx));
+    dot.style.setProperty("--dx", travel.toFixed(1) + "px");
     dot.style.setProperty("--dy", dy.toFixed(1) + "px");
     dot.style.setProperty("--spark-color", palette[i % palette.length]);
     document.body.append(dot);
@@ -424,16 +439,12 @@ for (const { card } of cards) {
     }
     const rx = ((0.5 - y) * 10).toFixed(2) + "deg";
     const ry = ((x - 0.5) * 10).toFixed(2) + "deg";
-    const px = ((x - 0.5) * 10).toFixed(1) + "px";
-    const py = ((y - 0.5) * 6).toFixed(1) + "px";
-    const hx = (12 + x * 76).toFixed(1) + "%";
-    const hy = (12 + y * 76).toFixed(1) + "%";
-    const sx = ((0.5 - x) * 24).toFixed(1) + "px";
-    const sy = ((0.5 - y) * 20).toFixed(1) + "px";
+    const hx = (85 - x * 70).toFixed(1) + "%";
+    const hy = (78 - y * 56).toFixed(1) + "%";
+    const sx = ((0.5 - x) * 11).toFixed(1) + "px";
+    const sy = ((0.5 - y) * 9).toFixed(1) + "px";
     card.style.setProperty("--rx", rx);
     card.style.setProperty("--ry", ry);
-    card.style.setProperty("--px", px);
-    card.style.setProperty("--py", py);
     card.style.setProperty("--hx", hx);
     card.style.setProperty("--hy", hy);
     card.style.setProperty("--sx", sx);
@@ -445,7 +456,7 @@ for (const { card } of cards) {
   function clearTilt() {
     shineAnchor = null;
     card.classList.remove("tilting");
-    for (const prop of ["--rx", "--ry", "--px", "--py", "--hx", "--hy", "--sx", "--sy", "--gx", "--gy"])
+    for (const prop of ["--rx", "--ry", "--hx", "--hy", "--sx", "--sy", "--gx", "--gy"])
       card.style.removeProperty(prop);
   }
   card.addEventListener("pointerleave", clearTilt);
@@ -489,10 +500,10 @@ function renderPassport() {
   one("#passport-bar").style.width = total ? `${Math.round((n / total) * 100)}%` : "0%";
   one("#passport-reset").hidden = n === 0;
   one("#passport-hint").textContent = n === 0
-    ? "Click any project demo to stamp your card. Stamps stay on this device."
+    ? "Open a demo, story or video to earn a stamp. Stamps stay on this device."
     : n >= total
       ? "You stamped every project in the catalogue. Thanks for exploring!"
-      : `Current rank: ${rank}. Try demos across categories to unlock every milestone. Stamps stay on this device.`;
+      : "Explore different categories to earn badges. Stamps stay on this device.";
 
   const byCategory = new Map();
   const triedByCategory = new Map();
@@ -512,10 +523,10 @@ function renderPassport() {
   const gamesTried = triedByCategory.get("Games") ?? 0;
   const catsTouched = [...triedByCategory.values()].filter(v => v > 0).length;
   const milestones = [
-    { label: "First Spark", detail: "Try 1 demo", earned: n >= 1 },
-    { label: "Arcade Regular", detail: `Try all ${gamesTotal} games`, earned: gamesTotal > 0 && gamesTried >= gamesTotal },
-    { label: "Category Hopper", detail: "Try 4 categories", earned: catsTouched >= 4 },
-    { label: "Deep Diver", detail: "Try 10 demos", earned: n >= 10 },
+    { label: "First Spark", icon: "spark", detail: "Try 1 demo", earned: n >= 1 },
+    { label: "Arcade Regular", icon: "cat-games", detail: `Try all ${gamesTotal} games`, earned: gamesTotal > 0 && gamesTried >= gamesTotal },
+    { label: "Category Hopper", icon: "layers", detail: "Try 4 categories", earned: catsTouched >= 4 },
+    { label: "Deep Diver", icon: "compass", detail: "Try 10 demos", earned: n >= 10 },
   ];
   const nowEarned = milestones.filter(m => m.earned).length;
   if (earnedCount >= 0 && nowEarned > earnedCount) {
@@ -529,7 +540,7 @@ function renderPassport() {
     span.className = "milestone";
     if (m.earned) span.dataset.earned = "true";
     span.title = m.detail;
-    span.innerHTML = `<svg aria-hidden="true"><use href="#${m.earned ? "check" : "trophy"}"/></svg>${m.label} · ${m.detail}`;
+    span.innerHTML = `<svg aria-hidden="true"><use href="#${m.icon}"/></svg><strong>${m.label}</strong><span>${m.earned ? "✓ Earned" : m.detail}</span>`;
     return span;
   }));
 
@@ -574,18 +585,21 @@ grid.addEventListener("click", (event) => {
 
 const passportBtn = one("#passport-btn");
 const passportPanel = one("#passport");
+passportBtn.hidden = false;
 passportBtn.onclick = () => {
   const open = passportPanel.hidden;
   passportPanel.hidden = !open;
   passportBtn.setAttribute("aria-expanded", String(open));
 };
 one("#passport-reset").onclick = () => {
+  passportBtn.focus({ preventScroll: true });
   tried.clear();
   saveTried();
   renderPassport();
 };
 
 let spotlightTimer;
+let spotlightObserver;
 let lastSurprise = "";
 one("#surprise").onclick = () => {
   const visible = cards.filter(c => !c.card.hidden);
@@ -597,7 +611,11 @@ one("#surprise").onclick = () => {
   const pick = pool[Math.floor(Math.random() * pool.length)];
   lastSurprise = pick.slug;
   clearTimeout(spotlightTimer);
-  for (const { card } of cards) delete card.dataset.spotlight;
+  spotlightObserver?.disconnect();
+  for (const { card } of cards) {
+    delete card.dataset.spotlight;
+    card.classList.remove("revealed");
+  }
   pick.card.dataset.spotlight = "true";
   pick.card.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "center" });
   const details = pick.card.querySelector(".facts");
@@ -608,8 +626,154 @@ one("#surprise").onclick = () => {
   const actionLink = pick.card.querySelector(".action");
   if (actionLink) actionLink.focus({ preventScroll: true });
   playSound("surprise");
-  burst(pick.card, false);
-  spotlightTimer = setTimeout(() => { delete pick.card.dataset.spotlight; }, 2400);
+  // Celebrate when the chosen card arrives, even after a long scroll.
+  if (!reducedMotion.matches) {
+    burst(one("#surprise"));
+    spotlightObserver = new IntersectionObserver(([entry], observer) => {
+      if (!entry.isIntersecting || !pick.card.dataset.spotlight) return;
+      observer.disconnect();
+      pick.card.classList.add("revealed");
+      burst(pick.card);
+    }, { rootMargin: "-60px 0px" });
+    spotlightObserver.observe(pick.card);
+  }
+  spotlightTimer = setTimeout(() => {
+    spotlightObserver?.disconnect();
+    delete pick.card.dataset.spotlight;
+    pick.card.classList.remove("revealed");
+  }, 2400);
 };
 
 renderPassport();
+
+// Ardia-style Peek viewer: preview a project inside a floating window, flip between
+// visible projects, or expand it into a full native browser window.
+const peekDialog = one("#peek");
+const peekFrame = one("#peek-frame");
+const peekLoading = one("#peek-loading");
+const peekCard = one("#peek-card");
+const peekTitle = one("#peek-title");
+const peekHost = one("#peek-host");
+const peekOpen = one("#peek-open");
+const peekPrev = one("#peek-prev");
+const peekNext = one("#peek-next");
+let peekSlug = "";
+let peekOpener = null;
+
+function visibleOrder() {
+  return [...grid.querySelectorAll("article")].filter((el) => !el.hidden);
+}
+
+function showPeek(card) {
+  if (!peekDialog || typeof peekDialog.showModal !== "function") return false;
+  const slug = card.id;
+  const title = card.querySelector("h2").textContent;
+  const demoHref = card.querySelector(".action").href;
+  const sourceLink = card.querySelector('[data-action="github"]');
+  const storyLink = card.querySelector('[data-action="story"]');
+  const url = new URL(demoHref);
+  peekSlug = slug;
+  peekTitle.textContent = title;
+  peekHost.textContent = url.host + (url.pathname === "/" ? "" : url.pathname) + url.search + url.hash;
+  peekOpen.href = demoHref;
+  peekHost.title = demoHref;
+
+  const list = visibleOrder();
+  const idx = list.indexOf(card);
+  peekPrev.disabled = idx <= 0;
+  peekNext.disabled = idx < 0 || idx >= list.length - 1;
+
+  if (card.dataset.peek === "card") {
+    peekFrame.hidden = true;
+    peekFrame.removeAttribute("src");
+    peekLoading.hidden = true;
+    peekCard.hidden = false;
+    peekCard.scrollTop = 0;
+    one("#peek-category").textContent = card.dataset.category;
+    one("#peek-name").textContent = title;
+    one("#peek-art").src = card.querySelector(".art img").src;
+    one("#peek-art").alt = `${title} illustration`;
+    one("#peek-highlight").textContent = card.querySelector(".sheet p").textContent;
+    one("#peek-summary").textContent = card.querySelector(".detail p").textContent;
+    one("#peek-specs").replaceChildren(card.querySelector(".specs").cloneNode(true));
+    one("#peek-card-launch").href = demoHref;
+    one("#peek-card-source").href = sourceLink ? sourceLink.href : demoHref;
+    one("#peek-card-story").href = storyLink ? storyLink.href : demoHref;
+  } else {
+    peekCard.hidden = true;
+    one("#loading-art").src = card.querySelector(".art img").src;
+    peekFrame.hidden = false;
+    peekLoading.hidden = false;
+    peekFrame.title = `${title} interactive demo`;
+    peekFrame.src = demoHref;
+  }
+
+  if (!peekDialog.open) peekDialog.showModal();
+  stampCard(slug);
+  return true;
+}
+
+function closePeek() {
+  if (!peekDialog || !peekDialog.open) return;
+  if (peekDialog.classList.contains("closing")) return;
+  if (reducedMotion.matches) return peekDialog.close();
+  peekDialog.classList.add("closing");
+  const exit = one(".peek-shell").getAnimations()[0];
+  const finish = () => {
+    peekDialog.classList.remove("closing");
+    peekDialog.close();
+  };
+  if (exit) exit.finished.then(finish, finish);
+  else finish();
+}
+
+if (peekDialog) {
+  peekDialog.addEventListener("cancel", event => {
+    event.preventDefault();
+    closePeek();
+  });
+  peekFrame.addEventListener("load", () => {
+    peekLoading.hidden = true;
+  });
+  peekDialog.addEventListener("close", () => {
+    peekFrame.removeAttribute("src");
+    peekLoading.hidden = true;
+    peekSlug = "";
+    peekOpener?.focus({ preventScroll: true });
+    peekOpener = null;
+  });
+  peekDialog.addEventListener("click", (event) => {
+    if (event.target === peekDialog) closePeek();
+  });
+  one("#peek-close").onclick = closePeek;
+  peekPrev.onclick = () => {
+    const list = visibleOrder();
+    const idx = list.findIndex((el) => el.id === peekSlug);
+    if (idx > 0) showPeek(list[idx - 1]);
+  };
+  peekNext.onclick = () => {
+    const list = visibleOrder();
+    const idx = list.findIndex((el) => el.id === peekSlug);
+    if (idx >= 0 && idx < list.length - 1) showPeek(list[idx + 1]);
+  };
+  document.addEventListener("keydown", (event) => {
+    if (!peekDialog.open || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    if (event.key === "ArrowLeft" && !peekPrev.disabled) {
+      event.preventDefault();
+      peekPrev.click();
+    } else if (event.key === "ArrowRight" && !peekNext.disabled) {
+      event.preventDefault();
+      peekNext.click();
+    }
+  });
+  grid.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+      return;
+    const link = event.target.closest('a[data-action^="demo-"]');
+    if (!link) return;
+    const article = link.closest("article");
+    if (!article) return;
+    peekOpener = link;
+    if (showPeek(article)) event.preventDefault();
+  });
+}

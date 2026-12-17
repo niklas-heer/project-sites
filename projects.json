@@ -56,6 +56,7 @@
   },
   {
     "slug": "morrow",
+    "peek": "card",
     "stack": ["Rust", "WebAssembly"],
     "highlight": "Change a single rule in the demo and two survivors can become five.",
     "title": "Morrow",
@@ -83,6 +84,7 @@
   },
   {
     "slug": "php7-check",
+    "peek": "card",
     "stack": ["Docker", "Makefile", "PHP"],
     "highlight": "The Docker image bundles PHPCompatibility, php7cc and PhpCodeFixer behind one Makefile.",
     "title": "PHP7 Compatibility Checker",
@@ -96,6 +98,7 @@
   },
   {
     "slug": "tasks-evolved",
+    "peek": "card",
     "stack": ["JavaScript", "CoffeeScript", "Chrome"],
     "highlight": "The toolbar badge counts unfinished tasks across every list, not just the default.",
     "title": "Google Tasks Evolved",
@@ -318,6 +321,7 @@
   },
   {
     "slug": "hafenkrone",
+    "peek": "card",
     "stack": ["TypeScript", "Three.js", "WebGL"],
     "highlight": "Play offline on an iPad or desktop, in German or English.",
     "title": "Hafenkrone",

@@ -1,5 +1,5 @@
 /*
-  Content-Security-Policy: default-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; frame-src https://*.nheer.io https://morrow-lang.org https://hafenkrone.heer.family https://www.kipferl.dev https://sideporch.app https://www.quirl.dev; base-uri 'none'; frame-ancestors 'none'; form-action 'none'; object-src 'none'
   Referrer-Policy: no-referrer
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY

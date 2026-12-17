@@ -8,6 +8,9 @@ import { withActivity } from "../worker.mjs";
 const projects = JSON.parse(readFileSync("projects.json", "utf8"));
 const origin = "https://nheer.io";
 const errors = [];
+const headers = {
+  "Content-Security-Policy": readFileSync("_headers", "utf8").match(/Content-Security-Policy: (.+)/)[1],
+};
 
 async function open(browser, width, options = {}, dates) {
   const page = await browser.newPage({
@@ -24,9 +27,10 @@ async function open(browser, width, options = {}, dates) {
       return route.abort();
     }
     if (pathname === "/" && dates) return route.fulfill({
-      contentType: "text/html", body: withActivity(readFileSync("dist/index.html", "utf8"), dates),
+      headers, contentType: "text/html", body: withActivity(readFileSync("dist/index.html", "utf8"), dates),
     });
     return route.fulfill({
+      headers: pathname === "/" ? headers : {},
       path: "dist" + (pathname === "/" ? "/index.html" : pathname),
     });
   });
@@ -41,6 +45,8 @@ async function desktop(browser) {
   const panel = card.locator(".sheet");
   await card.locator("h2").hover();
   await panel.waitFor();
+  assert.ok(await card.evaluate(el => !el.classList.contains("tilting") &&
+    getComputedStyle(el.querySelector(".art")).transform === "none"));
   await panel.hover();
   await page.keyboard.press("Escape");
   assert.ok(await panel.isHidden());
@@ -141,6 +147,7 @@ async function controls(browser) {
   await page.click('[data-filter="Games"]');
   assert.deepEqual(await results(), []);
   assert.ok(await page.isVisible("#empty"));
+  assert.ok(await page.locator("#surprise").isDisabled());
   await page.click("#empty button");
   assert.equal((await results()).length, projects.length);
   assert.ok(await query.evaluate(el => document.activeElement === el));
@@ -203,6 +210,7 @@ async function passportAndTilt(browser) {
 
   // Desktop mouse pointermove tilts a card, pops artwork above the top edge and drives holo glitter.
   const card = page.locator("article").first();
+  assert.equal(await page.locator("#sound").getAttribute("aria-pressed"), "false");
   const restTop = (await card.locator(".art").boundingBox()).y;
   const box = await card.boundingBox();
   await page.mouse.move(box.x + box.width * 0.2, box.y + box.height * 0.2);
@@ -215,6 +223,11 @@ async function passportAndTilt(browser) {
   await page.waitForTimeout(140);
   const poppedTop = (await card.locator(".art").boundingBox()).y;
   assert.ok(poppedTop < restTop - 10, `expected artwork to pop above card (${poppedTop} vs ${restTop})`);
+  // The foil stays visible until the pointer moves to the copy.
+  await page.waitForTimeout(120);
+  assert.ok(await card.locator(".sheet").isHidden());
+  await card.locator("h2").hover();
+  await card.locator(".sheet").waitFor();
   await page.mouse.move(0, 0);
   assert.ok(await card.evaluate((el) => !el.classList.contains("tilting")));
 
@@ -225,7 +238,7 @@ async function passportAndTilt(browser) {
     });
   });
   assert.equal(await page.textContent("#passport-rank"), "Window Shopper");
-  await card.locator(".action").click();
+  await card.locator('[data-action="story"]').click();
   assert.equal(await card.getAttribute("data-tried"), "true");
   assert.equal(await page.textContent("#passport-rank"), "Curious Visitor");
   assert.equal(await page.textContent("#passport-count"), `1 / ${projects.length} tried`);
@@ -258,12 +271,78 @@ async function passportAndTilt(browser) {
   await page.close();
 }
 
+async function peekViewer(browser) {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+  page.setDefaultTimeout(4000);
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.route("**/*", (route) => {
+    const req = route.request();
+    const { origin: host, pathname } = new URL(req.url());
+    if (pathname.startsWith("/_events/")) return route.abort();
+    if (host === origin) {
+      return route.fulfill({
+        headers: pathname === "/" ? headers : {},
+        path: "dist" + (pathname === "/" ? "/index.html" : pathname),
+      });
+    }
+    if (req.resourceType() === "document") {
+      return route.fulfill({ contentType: "text/html", body: "<!doctype html><html><body><h1>Mock demo</h1></body></html>" });
+    }
+    return route.abort();
+  });
+  await page.goto(origin);
+  await page.evaluate(() => document.fonts.ready);
+
+  // Escape should close the foreground viewer only.
+  await page.click("#passport-btn");
+  // Live iframe peek
+  await page.locator("#" + projects[0].slug + " .action").click();
+  assert.ok(await page.locator("#peek[open]").isVisible());
+  assert.equal(await page.textContent("#peek-title"), projects[0].title);
+  assert.equal(await page.locator("#peek-open").getAttribute("href"), projects[0].demo);
+  assert.equal(await page.locator("#peek-frame").isVisible(), true);
+  assert.equal(await page.locator("#" + projects[0].slug).getAttribute("data-tried"), "true");
+
+  // Step to next visible project inside Peek
+  await page.click("#peek-next");
+  assert.equal(await page.textContent("#peek-title"), projects[1].title);
+  assert.equal(await page.locator("#peek-open").getAttribute("href"), projects[1].demo);
+
+  await page.keyboard.press("ArrowLeft");
+  assert.equal(await page.textContent("#peek-title"), projects[0].title);
+  await page.keyboard.press("ArrowRight");
+  assert.equal(await page.textContent("#peek-title"), projects[1].title);
+  assert.equal(await page.locator(".spark-dot").count(), 0);
+
+  // Close with Escape
+  await page.keyboard.press("Escape");
+  assert.ok(await page.locator("#peek").isHidden());
+
+  assert.ok(await page.isVisible("#passport"));
+  await page.keyboard.press("Escape");
+  assert.ok(await page.isHidden("#passport"));
+
+  // Card-mode peek (archived project without framing)
+  await page.locator("#php7-check .action").click();
+  assert.ok(await page.locator("#peek[open]").isVisible());
+  assert.ok(await page.locator("#peek-card").isVisible());
+  assert.ok(await page.locator("#peek-frame").isHidden());
+  assert.equal(await page.locator("#peek-card-launch").getAttribute("href"), "https://php7-check.nheer.io/#demo");
+  assert.equal(await page.textContent("#peek-name"), await page.textContent("#peek-title"));
+  await page.setViewportSize({ width: 320, height: 640 });
+  assert.ok(await page.locator("#peek-card").evaluate(el => el.scrollWidth <= el.clientWidth));
+  await page.click("#peek-close");
+  assert.ok(await page.locator("#peek").isHidden());
+  await page.close();
+}
+
 for (const engine of [chromium, webkit]) {
   const browser = await engine.launch();
   try {
     await ordering(browser);
     await controls(browser);
     await passportAndTilt(browser);
+    await peekViewer(browser);
     await desktop(browser);
     await touch(browser, true);
     await touch(browser, false);
