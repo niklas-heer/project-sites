@@ -659,12 +659,14 @@ const peekPrev = one("#peek-prev");
 const peekNext = one("#peek-next");
 let peekSlug = "";
 let peekOpener = null;
+let peekChromeFocus = one("#peek-close");
+let peekGuardUntil = 0;
 
 function visibleOrder() {
   return [...grid.querySelectorAll("article")].filter((el) => !el.hidden);
 }
 
-function showPeek(card) {
+function showPeek(card, focusControl = one("#peek-close")) {
   if (!peekDialog || typeof peekDialog.showModal !== "function") return false;
   const slug = card.id;
   const title = card.querySelector("h2").textContent;
@@ -682,6 +684,8 @@ function showPeek(card) {
   const idx = list.indexOf(card);
   peekPrev.disabled = idx <= 0;
   peekNext.disabled = idx < 0 || idx >= list.length - 1;
+  peekChromeFocus = focusControl && !focusControl.disabled ? focusControl : one("#peek-close");
+  peekGuardUntil = performance.now() + 900;
 
   if (card.dataset.peek === "card") {
     peekFrame.hidden = true;
@@ -734,11 +738,25 @@ if (peekDialog) {
   });
   peekFrame.addEventListener("load", () => {
     peekLoading.hidden = true;
+    // Keep keyboard shortcuts (Esc, arrows) working when an embedded demo calls autofocus on load.
+    if (peekDialog.open && document.activeElement === peekFrame && performance.now() < peekGuardUntil) {
+      peekChromeFocus?.focus({ preventScroll: true });
+    }
+  });
+  window.addEventListener("blur", () => {
+    if (peekDialog.open && document.activeElement === peekFrame && performance.now() < peekGuardUntil) {
+      setTimeout(() => {
+        if (peekDialog.open && document.activeElement === peekFrame && performance.now() < peekGuardUntil) {
+          peekChromeFocus?.focus({ preventScroll: true });
+        }
+      }, 0);
+    }
   });
   peekDialog.addEventListener("close", () => {
     peekFrame.removeAttribute("src");
     peekLoading.hidden = true;
     peekSlug = "";
+    peekGuardUntil = 0;
     peekOpener?.focus({ preventScroll: true });
     peekOpener = null;
   });
@@ -749,12 +767,12 @@ if (peekDialog) {
   peekPrev.onclick = () => {
     const list = visibleOrder();
     const idx = list.findIndex((el) => el.id === peekSlug);
-    if (idx > 0) showPeek(list[idx - 1]);
+    if (idx > 0) showPeek(list[idx - 1], peekPrev);
   };
   peekNext.onclick = () => {
     const list = visibleOrder();
     const idx = list.findIndex((el) => el.id === peekSlug);
-    if (idx >= 0 && idx < list.length - 1) showPeek(list[idx + 1]);
+    if (idx >= 0 && idx < list.length - 1) showPeek(list[idx + 1], peekNext);
   };
   document.addEventListener("keydown", (event) => {
     if (!peekDialog.open || event.metaKey || event.ctrlKey || event.shiftKey) return;
