@@ -18,6 +18,16 @@ const escape = (s) =>
 const unique = (values) => [...new Set(values)];
 const icon = (name) =>
   `<svg aria-hidden="true" width="18" height="18"><use href="#${name}"/></svg>`;
+const categoryIcons = {
+  "": "cat-all",
+  Databases: "cat-databases",
+  "Developer tools": "cat-developer-tools",
+  Languages: "cat-languages",
+  Apps: "cat-apps",
+  Learning: "cat-learning",
+  Games: "cat-games",
+};
+const categoryIcon = (category) => icon(categoryIcons[category] ?? "cat-all");
 const required = [
   "title",
   "summary",
@@ -125,7 +135,7 @@ function card(p, rank) {
     </details>
    </div>
    <div class="detail">
-    <div class="title"><h2>${escape(p.title)}</h2><span>${escape(p.category)}</span></div>
+    <div class="title"><h2>${escape(p.title)}</h2><span>${categoryIcon(p.category)}${escape(p.category)}</span></div>
     <!--pushed-->
     <p>${escape(p.summary)}</p>
     <span class="support">${escape(p.platforms.join(" · "))}</span>
@@ -141,7 +151,7 @@ export function build(projects) {
   const platforms = unique(projects.flatMap((p) => p.platforms));
   const groups = ["", ...categories].map(
     (c) =>
-      `<button data-filter="${escape(c)}" aria-pressed="${!c}">${escape(c || "All")}</button>`,
+      `<button data-filter="${escape(c)}" aria-pressed="${!c}">${categoryIcon(c)}${escape(c || "All")}</button>`,
   );
   const options = platforms.map((s) => `<option>${escape(s)}</option>`);
   return readFileSync("index.html", "utf8")

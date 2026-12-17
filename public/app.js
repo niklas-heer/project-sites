@@ -457,13 +457,23 @@ function renderPassport() {
     return span;
   }));
 
+  const categoryIcons = {
+    Databases: "cat-databases",
+    "Developer tools": "cat-developer-tools",
+    Languages: "cat-languages",
+    Apps: "cat-apps",
+    Learning: "cat-learning",
+    Games: "cat-games",
+  };
   const catBox = one("#passport-cats");
   catBox.replaceChildren(...[...byCategory.entries()].map(([cat, countTotal]) => {
     const countDone = triedByCategory.get(cat) ?? 0;
     const chip = document.createElement("span");
     chip.className = "cat-chip";
     if (countDone >= countTotal) chip.dataset.complete = "true";
-    chip.textContent = `${cat} ${countDone}/${countTotal}`;
+    const sym = categoryIcons[cat] ?? "cat-all";
+    chip.innerHTML = `<svg aria-hidden="true"><use href="#${sym}"/></svg>`;
+    chip.append(`${cat} ${countDone}/${countTotal}`);
     return chip;
   }));
 }
