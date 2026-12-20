@@ -2,8 +2,11 @@
   "name": "nheer-short-links",
   "compatibility_date": "2026-12-01",
   "main": "./worker.mjs",
-  "workers_dev": true,
+  "workers_dev": false,
   "preview_urls": false,
+  "routes": [
+    { "pattern": "nheer.me", "custom_domain": true }
+  ],
   "ratelimits": [
     { "name": "LIMIT", "namespace_id": "16122027", "simple": { "limit": 120, "period": 60 } }
   ]

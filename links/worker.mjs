@@ -35,13 +35,11 @@ export default {
         headers: { Allow: "GET, HEAD" },
       });
     const h = request.headers;
-    const isProductionHost =
-      url.hostname === "nheer.me" || h.get("X-Short-Link-Host") === "nheer.me";
     if (
       env.COUNTERS &&
       request.method === "GET" &&
-      isProductionHost &&
-      // A proxy can turn a HEAD probe into a GET. Count page navigations only.
+      url.hostname === "nheer.me" &&
+      // Count page navigations only.
       h.get("Sec-Fetch-Mode") === "navigate" &&
       h.get("Sec-Fetch-Dest") === "document" &&
       h.get("DNT") !== "1" &&
