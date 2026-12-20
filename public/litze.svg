@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240">
+  <defs>
+    <pattern id="lines" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
+      <path d="M0 0v22" stroke="#f0e1bd" stroke-width="4"/>
+    </pattern>
+    <path id="h" d="M-59.5 -50H-58C-54.8 -50 -51.6 -49.4 -48.3 -48.3C-45.1 -47.2 -41.9 -45.5 -38.7 -43.3C-35.4 -41.1 -32.2 -38.4 -29 -35.4C-25.8 -32.3 -22.6 -28.7 -19.3 -25C-16.1 -21.3 -12.9 -17.1 -9.7 -12.9C-6.4 -8.8 -3.2 -4.3 0 0C3.2 4.3 6.4 8.8 9.7 12.9C12.9 17.1 16.1 21.3 19.3 25C22.6 28.7 25.8 32.3 29 35.4C32.2 38.4 35.4 41.1 38.7 43.3C41.9 45.5 45.1 47.2 48.3 48.3C51.6 49.4 54.8 50 58 50H59.5"/>
+    <g id="r"><use href="#h" stroke="#2b2230" stroke-width="31"/><use href="#h" stroke-width="23"/><use href="#h" stroke="currentColor" stroke-width="20"/><use href="#h" stroke-width="17"/><use href="#h" stroke="currentColor" stroke-width="14"/><use href="#h" stroke-width="11"/><use href="#h" stroke="currentColor" stroke-width="8"/><use href="#h" stroke-width="5"/><use href="#h" stroke="currentColor" stroke-width="2"/></g>
+  </defs>
+  <rect width="640" height="240" fill="#fbf4e2"/>
+  <rect width="640" height="240" fill="url(#lines)"/>
+  <g fill="none" stroke="#2b2230" stroke-width="31">
+    <g transform="translate(6 9)"><use href="#h" transform="translate(116 120) scale(1 -1)"/><use href="#h" transform="translate(348 120) scale(1 -1)"/><use href="#h" transform="translate(580 120) scale(1 -1)"/><use href="#h" transform="translate(38.7 120) scale(1 -1)"/><use href="#h" transform="translate(270.7 120) scale(1 -1)"/><use href="#h" transform="translate(502.7 120) scale(1 -1)"/><use href="#h" transform="translate(-38.7 120) scale(1 -1)"/><use href="#h" transform="translate(193.3 120) scale(1 -1)"/><use href="#h" transform="translate(425.3 120) scale(1 -1)"/><use href="#h" transform="translate(657.3 120) scale(1 -1)"/><use href="#h" transform="translate(0 120)"/><use href="#h" transform="translate(232 120)"/><use href="#h" transform="translate(464 120)"/><use href="#h" transform="translate(696 120)"/><use href="#h" transform="translate(-77.3 120)"/><use href="#h" transform="translate(154.7 120)"/><use href="#h" transform="translate(386.7 120)"/><use href="#h" transform="translate(618.7 120)"/><use href="#h" transform="translate(77.3 120)"/><use href="#h" transform="translate(309.3 120)"/><use href="#h" transform="translate(541.3 120)"/></g>
+    <use href="#r" color="#a9191f" stroke="#e8352e" transform="translate(116 120) scale(1 -1)"/>
+    <use href="#r" color="#a9191f" stroke="#e8352e" transform="translate(348 120) scale(1 -1)"/>
+    <use href="#r" color="#a9191f" stroke="#e8352e" transform="translate(580 120) scale(1 -1)"/>
+    <use href="#r" color="#c98a06" stroke="#f8bb1d" transform="translate(38.7 120) scale(1 -1)"/>
+    <use href="#r" color="#c98a06" stroke="#f8bb1d" transform="translate(270.7 120) scale(1 -1)"/>
+    <use href="#r" color="#c98a06" stroke="#f8bb1d" transform="translate(502.7 120) scale(1 -1)"/>
+    <use href="#r" color="#15379c" stroke="#2252d8" transform="translate(-38.7 120) scale(1 -1)"/>
+    <use href="#r" color="#15379c" stroke="#2252d8" transform="translate(193.3 120) scale(1 -1)"/>
+    <use href="#r" color="#15379c" stroke="#2252d8" transform="translate(425.3 120) scale(1 -1)"/>
+    <use href="#r" color="#15379c" stroke="#2252d8" transform="translate(657.3 120) scale(1 -1)"/>
+    <use href="#r" color="#e8352e" stroke="#ff9a7d" transform="translate(0 120)"/>
+    <use href="#r" color="#e8352e" stroke="#ff9a7d" transform="translate(232 120)"/>
+    <use href="#r" color="#e8352e" stroke="#ff9a7d" transform="translate(464 120)"/>
+    <use href="#r" color="#e8352e" stroke="#ff9a7d" transform="translate(696 120)"/>
+    <use href="#r" color="#f8bb1d" stroke="#fff0a8" transform="translate(-77.3 120)"/>
+    <use href="#r" color="#f8bb1d" stroke="#fff0a8" transform="translate(154.7 120)"/>
+    <use href="#r" color="#f8bb1d" stroke="#fff0a8" transform="translate(386.7 120)"/>
+    <use href="#r" color="#f8bb1d" stroke="#fff0a8" transform="translate(618.7 120)"/>
+    <use href="#r" color="#2252d8" stroke="#8fb0ff" transform="translate(77.3 120)"/>
+    <use href="#r" color="#2252d8" stroke="#8fb0ff" transform="translate(309.3 120)"/>
+    <use href="#r" color="#2252d8" stroke="#8fb0ff" transform="translate(541.3 120)"/>
+  </g>
+</svg>

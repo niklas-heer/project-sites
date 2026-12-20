@@ -36,6 +36,7 @@ export const actions = new Set([
   "demo-focal",
   "demo-overhead-overdrive",
   "demo-shoalow",
+  "demo-litze",
   "github",
   "story",
   "video",

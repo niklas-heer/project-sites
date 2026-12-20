@@ -469,5 +469,18 @@
     "demo": "https://shoalow.nheer.io/",
     "repo": "https://github.com/niklas-heer/shoalow",
     "story": "https://nheer.com/projects/shoalow/"
+  },
+  {
+    "slug": "litze",
+    "stack": ["Rust"],
+    "highlight": "Workspaces edit one snapshot in private. File conflicts come back as structured data.",
+    "title": "Litze",
+    "category": "Developer tools",
+    "platforms": ["Linux"],
+    "summary": "A version control prototype for parallel work. Combine two retry changes that each meet a six-second limit but together take nine.",
+    "action": "Combine two edits",
+    "demo": "https://litze.nheer.io/#demo",
+    "repo": "https://github.com/niklas-heer/litze",
+    "story": "https://nheer.com/projects/litze/"
   }
 ]
