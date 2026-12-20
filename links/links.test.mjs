@@ -137,14 +137,19 @@ const expected = new Map([
 
 function dispatch(
   path,
-  { method = "GET", headers = {}, success = true, offline = false } = {},
+  {
+    method = "GET",
+    headers = {},
+    success = true,
+    offline = false,
+    origin = "https://nheer.me",
+  } = {},
 ) {
   const calls = [];
   const tasks = [];
-  const req = new Request("https://nheer.me" + path, {
+  const req = new Request(origin + path, {
     method,
     headers: {
-      "X-Short-Link-Host": "nheer.me",
       "Sec-Fetch-Mode": "navigate",
       "Sec-Fetch-Dest": "document",
       ...headers,
@@ -165,6 +170,20 @@ function dispatch(
   );
   return Promise.all(tasks).then(() => ({ res, calls }));
 }
+
+test("the root redirects to nheer.com with query string preserved and without counting", async () => {
+  for (const [path, target] of [
+    ["/", "https://nheer.com/"],
+    ["/?ref=test", "https://nheer.com/?ref=test"],
+  ]) {
+    const { res, calls } = await dispatch(path);
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.get("Location"), target);
+    assert.deepEqual(calls, []);
+  }
+  const { res } = await dispatch("/", { method: "POST" });
+  assert.equal(res.status, 405);
+});
 
 test("the Worker and generated redirect list agree on both spellings of every link", async () => {
   const actual = readFileSync(
@@ -214,13 +233,13 @@ test("redirect without counting on privacy signals, automated traffic or counter
     { headers: { "Sec-Fetch-Dest": "image" } },
     { success: false },
     { offline: true },
+    { origin: "https://preview.example" },
     ...[
       { DNT: "1" },
       { "Sec-GPC": "1" },
       { "User-Agent": "ExampleBot" },
       { Purpose: "prefetch" },
       { "Sec-Purpose": "prefetch;prerender" },
-      { "X-Short-Link-Host": "preview" },
     ].map((headers) => ({ headers })),
   ]) {
     const { res, calls } = await dispatch("/yearwood", options);

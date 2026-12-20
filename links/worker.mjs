@@ -12,6 +12,19 @@ async function count(env, event) {
 export default {
   fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === "/") {
+      if (!["GET", "HEAD"].includes(request.method))
+        return new Response(null, {
+          status: 405,
+          headers: { Allow: "GET, HEAD" },
+        });
+      return new Response(null, {
+        status: 301,
+        headers: {
+          Location: "https://nheer.com/" + url.search,
+        },
+      });
+    }
     const path = url.pathname.replace(/\/$/, "");
     const route = routes[path];
     if (!route || url.search)
@@ -22,10 +35,12 @@ export default {
         headers: { Allow: "GET, HEAD" },
       });
     const h = request.headers;
+    const isProductionHost =
+      url.hostname === "nheer.me" || h.get("X-Short-Link-Host") === "nheer.me";
     if (
       env.COUNTERS &&
       request.method === "GET" &&
-      h.get("X-Short-Link-Host") === "nheer.me" &&
+      isProductionHost &&
       // A proxy can turn a HEAD probe into a GET. Count page navigations only.
       h.get("Sec-Fetch-Mode") === "navigate" &&
       h.get("Sec-Fetch-Dest") === "document" &&
