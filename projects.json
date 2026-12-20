@@ -473,11 +473,11 @@
   {
     "slug": "litze",
     "stack": ["Rust"],
-    "highlight": "Workspaces edit one snapshot in private. File conflicts come back as structured data.",
+    "highlight": "Litze keeps each agent’s edits separate. Try the fix without losing the first version.",
     "title": "Litze",
     "category": "Developer tools",
     "platforms": ["Linux"],
-    "summary": "A version control prototype for parallel work. Combine two retry changes that each meet a six-second limit but together take nine.",
+    "summary": "Test two agents’ edits together before you merge. Find out why a warehouse ships one order twice and try the fix.",
     "action": "Combine two edits",
     "demo": "https://litze.nheer.io/#demo",
     "repo": "https://github.com/niklas-heer/litze",
