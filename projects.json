@@ -322,7 +322,7 @@
   {
     "slug": "hafenkrone",
     "peek": "card",
-    "stack": ["TypeScript", "Three.js", "WebGL"],
+    "stack": ["Rust", "TypeScript", "WebGPU"],
     "highlight": "Play offline on an iPad or desktop, in German or English.",
     "title": "Hafenkrone",
     "category": "Games",
