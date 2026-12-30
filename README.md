@@ -151,6 +151,8 @@ Use these addresses in a talk, video or README. Each opens the destination direc
 | [nheer.me/repot](https://nheer.me/repot) | Preview a sync in repot |
 | [nheer.me/repot/video](https://nheer.me/repot/video) | Watch the repot video |
 | [nheer.me/repot/gh](https://nheer.me/repot/gh) | Open the repot repository |
+| [nheer.me/besuch](https://nheer.me/besuch) | Switch a script’s permissions in Besuch |
+| [nheer.me/besuch/gh](https://nheer.me/besuch/gh) | Open the Besuch repository |
 | [nheer.me/sceno](https://nheer.me/sceno) | Repair a diagram in Sceno |
 | [nheer.me/sceno/gh](https://nheer.me/sceno/gh) | Open the Sceno repository |
 | [nheer.me/takewise](https://nheer.me/takewise) | Compare takes in Takewise |

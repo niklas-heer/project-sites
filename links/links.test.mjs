@@ -99,6 +99,8 @@ const expected = new Map([
   ["/repot", "https://repot.nheer.io/#demo"],
   ["/repot/video", "https://nheer.com/assets/projects/repot/demo.mp4"],
   ["/repot/gh", "https://github.com/niklas-heer/repot"],
+  ["/besuch", "https://besuch.nheer.io/#demo"],
+  ["/besuch/gh", "https://github.com/morrow-lang/besuch"],
   ["/sceno", "https://sceno.nheer.io/#demo"],
   ["/sceno/gh", "https://github.com/niklas-heer/sceno"],
   ["/takewise", "https://takewise.nheer.io/#demo"],

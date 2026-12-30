@@ -58,6 +58,8 @@
   { "path": "/repot", "target": "demo" },
   { "path": "/repot/video", "target": "video" },
   { "path": "/repot/gh", "target": "repo" },
+  { "path": "/besuch", "target": "demo" },
+  { "path": "/besuch/gh", "target": "repo" },
   { "path": "/sceno", "target": "demo" },
   { "path": "/sceno/gh", "target": "repo" },
   { "path": "/takewise", "target": "demo" },

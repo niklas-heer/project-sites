@@ -482,5 +482,18 @@
     "demo": "https://litze.nheer.io/#demo",
     "repo": "https://github.com/niklas-heer/litze",
     "story": "https://nheer.com/projects/litze/"
+  },
+  {
+    "slug": "besuch",
+    "stack": ["Rust", "Morrow"],
+    "highlight": "Turn on git in the sample script and the danger jumps from low to high.",
+    "title": "Besuch",
+    "category": "Developer tools",
+    "platforms": ["macOS", "Linux"],
+    "summary": "Run a script from GitHub and choose what it may do. Switch its permissions and watch the danger change before you start it.",
+    "action": "Switch permissions",
+    "demo": "https://besuch.nheer.io/#demo",
+    "repo": "https://github.com/morrow-lang/besuch",
+    "story": "https://nheer.com/projects/besuch/"
   }
 ]

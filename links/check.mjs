@@ -52,6 +52,7 @@ for (const path of [
   "/hafenkrone/video",
   "/kipferl?script=ignored",
   "/repot/sync",
+  "/besuch?script=ignored",
   "/sceno/video",
   "/takewise?take=ignored",
   "/vrdx/decision",
