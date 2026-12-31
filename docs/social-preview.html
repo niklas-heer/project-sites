@@ -1,0 +1,57 @@
+<!doctype html>
+<!-- Source of social-preview.png, the 1280 by 640 image GitHub shows when someone shares this repository.
+     It uses the site's own font, colours and illustrations. README.md explains how to render it. -->
+<html lang="en">
+<meta charset="utf-8">
+<title>Preview image for the project catalogue</title>
+<style>
+  @font-face {
+    font-family: Bricolage;
+    src: url(../public/bricolage-grotesque.woff2) format("woff2");
+    font-weight: 200 800;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    position: relative;
+    width: 1280px;
+    height: 640px;
+    overflow: hidden;
+    background: #f8f8f4;
+    color: #20201e;
+    font-family: Bricolage, sans-serif;
+  }
+  .text { position: absolute; left: 72px; top: 72px; width: 560px; height: 496px; display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 16px; font-size: 32px; font-weight: 750; letter-spacing: -.04em; }
+  .brand img { width: 60px; height: 60px; border-radius: 50%; background: #ffdfad; object-fit: cover; }
+  h1 { margin-top: auto; font-size: 108px; font-weight: 750; line-height: .94; letter-spacing: -.048em; }
+  h1 img { width: 76px; height: 76px; margin-left: 20px; vertical-align: .06em; }
+  p { margin: 26px 0 auto; font-size: 33px; line-height: 1.28; letter-spacing: -.02em; color: #545551; }
+  .url { align-self: flex-start; padding: 13px 24px 15px; border-radius: 16px; background: #20201e; color: #f8f8f4; font-size: 32px; font-weight: 650; letter-spacing: -.02em; }
+  .cards { position: absolute; left: 676px; top: -58px; display: flex; gap: 22px; transform: rotate(-6deg); }
+  .column { display: grid; gap: 22px; align-content: start; }
+  .column + .column { margin-top: -64px; }
+  .card { width: 312px; overflow: hidden; border: 1px solid #deded6; border-radius: 24px; background: #fff; box-shadow: 0 3px 10px #20201e1a; }
+  .card img { display: block; width: 100%; height: 146px; object-fit: cover; }
+  .card h2 { padding: 11px 18px 15px; font-size: 29px; font-weight: 750; line-height: 1.06; letter-spacing: -.045em; }
+</style>
+<div class="text">
+  <div class="brand"><img src="../public/niklas.png" alt="">Niklas Heer</div>
+  <h1>Project<img src="../public/spark.svg" alt=""><br>catalogue</h1>
+  <p>Software I build, with demos you can try in your browser.</p>
+  <div class="url">nheer.io</div>
+</div>
+<div class="cards">
+  <div class="column">
+    <div class="card"><img src="../public/yearwood.svg" alt=""><h2>Yearwood</h2></div>
+    <div class="card"><img src="../public/zeile.svg" alt=""><h2>Zeile</h2></div>
+    <div class="card"><img src="../public/hafenkrone.svg" alt=""><h2>Hafenkrone</h2></div>
+    <div class="card"><img src="../public/zdeck.svg" alt=""><h2>zdeck</h2></div>
+  </div>
+  <div class="column">
+    <div class="card"><img src="../public/sceno.svg" alt=""><h2>Sceno</h2></div>
+    <div class="card"><img src="../public/kipferl.svg" alt=""><h2>Kipferl</h2></div>
+    <div class="card"><img src="../public/shoalow.svg" alt=""><h2>Shoalow</h2></div>
+    <div class="card"><img src="../public/focal.svg" alt=""><h2>Focal</h2></div>
+  </div>
+</div>
+</html>

@@ -1,5 +1,7 @@
 # Niklas Heer’s project catalogue
 
+[![The project catalogue at nheer.io, with illustrated cards for Yearwood, Zeile, Hafenkrone, Kipferl and Shoalow](docs/social-preview.png)](https://nheer.io/)
+
 [**nheer.io**](https://nheer.io/) collects interactive demos, source code and videos. [nheer.com/projects/](https://nheer.com/projects/) has the stories behind the projects.
 
 [projects.json](projects.json) holds one entry per public project. Keep the slug stable. Check the project’s supported platforms, open the demo at the exact link and confirm that the repository is public. Describe one thing a reader can try. Include a video when one is available.
@@ -65,6 +67,16 @@ For a talk with its own repository, add its `slug` and `repo` to the archive’s
 Set **About → Website** to the live site root, such as [yearwood.nheer.io](https://yearwood.nheer.io/). Keep a project’s own domain when it has one. In the [GitHub profile README](https://github.com/niklas-heer/niklas-heer), link the project name to its repository. Link the action to the catalogue demo, including any fragment. For Yearwood, that opens the [ticket sale replay](https://yearwood.nheer.io/#demo).
 
 After pushing the profile change, run `mise run github:verify` with an authenticated GitHub CLI. It reads the published profile and repository websites for all entries in [projects.json](projects.json). It reports missing or mismatched links and makes no changes.
+
+## Preview image
+
+GitHub shows [docs/social-preview.png](docs/social-preview.png) when someone shares this repository. It is built from [docs/social-preview.html](docs/social-preview.html) with the site’s own font and illustrations. To change it, edit the HTML, install the browsers from [Card details](#card-details) and render it again.
+
+```sh
+browser/node_modules/.bin/playwright screenshot --viewport-size=1280,640 "file://$PWD/docs/social-preview.html" docs/social-preview.png
+```
+
+Upload the new file under **Settings → General → Social preview**. GitHub has no command for this step.
 
 ## Deploy
 
