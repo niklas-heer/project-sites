@@ -17,7 +17,7 @@ async function check(path, status, target = null, host = origin) {
     signal: AbortSignal.timeout(15000),
   });
   assert.equal(res.status, status, path);
-  // Netlify can omit the slash before a root query. Compare the resolved
+  // A 301 can omit the slash before a root query. Compare the resolved
   // destination for 301s and keep the exact Location check for every alias.
   const location = res.headers.get("location");
   assert.equal(status === 301 ? new URL(location).href : location, target, path);
