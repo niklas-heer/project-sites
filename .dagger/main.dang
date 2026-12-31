@@ -10,6 +10,7 @@ type ProjectSites {
       .from("node:24.21.0-bookworm-slim")
       .withWorkdir("/site")
       .withDirectory("/site", source)
+      .withExec(["node", "--check", "public/theme.js"])
       .withExec(["node", "--check", "public/app.js"])
       .withExec(["node", "build.mjs"])
       .withExec(["node", "links/build.mjs"])
