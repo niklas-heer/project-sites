@@ -29,13 +29,13 @@ Choose **Deck** to shuffle the matching projects. Click the stack or press **D**
 
 ## Sort by activity
 
-**Latest activity** shows the most recent GitHub push first. A card with several repositories uses the newest push across them, including ports and talk sessions. Dates use UTC. A push can include a documentation edit or an automated update. Visits to a demo have no effect on the order.
+**Most active** is the default. Active projects come first, then stable ones, then archived ones. The project with the most public commits in the last 30 days leads the active group. The newest GitHub push decides between equal counts and orders the other two groups. A card with several repositories uses the newest push across them, including ports and talk sessions. Dates use UTC. A push can include a documentation edit or an automated update. Visits to a demo have no effect on the order.
 
-**Featured** follows the order in [projects.json](projects.json). It also breaks ties and keeps projects without dates together at the end of the activity view. **Name A–Z** sorts by title. The browser remembers the choice locally. Clearing filters keeps the chosen order.
+**Featured** follows the order in [projects.json](projects.json). It also breaks ties and keeps projects without dates together at the end of the Most active view. **Name A–Z** sorts by title. The browser remembers the choice locally. Clearing filters keeps the chosen order.
 
-The homepage Worker calls `CatalogueActivity.latest()` over a private service binding. The service reads the hourly GitHub snapshot and returns UTC timestamps keyed by reviewed project slugs. The Worker can reuse a response for ten minutes. The Worker sorts the built cards before sending the HTML, so the first view also works without JavaScript. If the private service fails or takes over 900 ms, the page opens in Featured order. Local builds and unbound previews use the same fallback.
+The homepage Worker calls `CatalogueActivity.snapshot()` over a private service binding, or `latest()` if the service has no `snapshot()`. The service reads the hourly GitHub snapshot. For each reviewed project slug it returns the latest push in UTC, the status and the number of recent commits. A service that returns only push dates still works. The Worker can reuse a response for ten minutes. The Worker sorts the built cards before sending the HTML, so the first view also works without JavaScript. If the private service fails or takes over 900 ms, the page opens in Featured order. Local builds and unbound previews use the same fallback.
 
-Morrow belongs to a separate organization outside that snapshot. For this card the Worker checks the public GitHub repository directly, allowing an hour of caching. The lookup uses a fixed URL, sends no browser headers or credentials and stops after 600 ms. If GitHub cannot confirm the public repository’s identity, the card stays in the catalogue without a date.
+Morrow belongs to a separate organization outside that snapshot. For this card the Worker checks the public GitHub repository directly, allowing an hour of caching. A second request counts its commits in the last 30 days, up to 100. Both requests use fixed URLs, send no browser headers or credentials and stop after 600 ms. If GitHub cannot confirm the public repository’s identity, the card stays in the catalogue without a date.
 
 ## Card details
 
@@ -78,7 +78,7 @@ npx wrangler@4.173.1 deploy -c .wrangler/preview.json
 
 Check the preview, then set `COUNTER_SERVICE` to the Worker that exposes the private `CatalogueMetrics` and `CatalogueActivity` entrypoints. Run `mise run publish`. Keep generated configuration out of Git. Remove the temporary preview with `npx wrangler@4.173.1 delete -c .wrangler/preview.json`.
 
-Check that the first card has the newest push date and that choosing Featured restores the reviewed order. Check the homepage with JavaScript disabled and verify that old links still redirect.
+Check that the first card shows the most commits in the last 30 days and that choosing Featured restores the reviewed order. Check the homepage with JavaScript disabled and verify that old links still redirect.
 
 Cloudflare serves the homepage and static assets on the `nheer.io/*` route. The zone redirects HTTP and www to the HTTPS root, preserving paths and queries. The Worker forwards old paths such as `/posts/?ref=test` to the matching page on nheer.com. A missing file under `/catalogue/` returns 404. Leave the existing proxied DNS records in place. Roll back a release by deploying the last working commit. Restore the original zone redirect before removing the route.
 
